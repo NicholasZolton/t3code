@@ -79,6 +79,8 @@ class T3NativeControlsModule : Module() {
       }
     }
 
+    defineAndroidFileDownloads { appContext.reactContext }
+
     OnActivityResult { _, (requestCode) ->
       if (requestCode == 7343) {
         filePreviewPromise?.resolve(null)

@@ -70,6 +70,7 @@ import { SourceFileSurface } from "./SourceFileSurface";
 import { ThreadFileNavigatorPane } from "./thread-file-navigator-pane";
 import { AppBar } from "../../components/ui/AppBar";
 import { useContentTopInset } from "../../components/ui/useBarInset";
+import { useWorkspaceFileDownload } from "../../fork/useWorkspaceFileDownload";
 import { WorkspaceFileImagePreview } from "./WorkspaceFileImagePreview";
 import { WorkspaceFilePreviewError } from "./WorkspaceFilePreviewError";
 import { WorkspaceFileVideoPreview } from "./WorkspaceFileVideoPreview";
@@ -128,6 +129,7 @@ function FileHeader(props: {
     readonly title: string;
     readonly icon: string;
     readonly inline: boolean;
+    readonly disabled?: boolean;
     readonly onPress: () => unknown;
   }>;
 }) {
@@ -631,6 +633,7 @@ export function ThreadFilesTreeScreen(props: ThreadFilesRouteScreenProps) {
       <ScreenContent>
         <FileTreeBrowser
           key={JSON.stringify([environmentId, cwd])}
+          downloadTarget={{ environmentId, cwd }}
           revealSelection={entriesQuery.revealSelection}
           expandedPaths={entriesQuery.expandedPaths}
           setExpandedPaths={entriesQuery.setExpandedPaths}
@@ -690,6 +693,11 @@ export function ThreadFileScreen(props: ThreadFileRouteScreenProps) {
   );
   const metadataPending = !metadata.isSuccess && metadata.error === null;
   const directoryPath = metadata.data?.kind === "directory" ? targetPath : null;
+  const download = useWorkspaceFileDownload(
+    canReadFiles && environmentId !== null && cwd !== null && directoryPath === null
+      ? { environmentId, cwd }
+      : null,
+  );
   const [searchQuery, setSearchQuery] = useState("");
   const entriesQuery = useFileTreeEntries({
     environmentId,
@@ -941,6 +949,16 @@ export function ThreadFileScreen(props: ThreadFileRouteScreenProps) {
             onPress: () => setModeOverride({ path: relativePath, mode: "source" }),
           } as const)
         : null,
+      download
+        ? {
+            id: download.id,
+            title: download.title,
+            icon: download.icon,
+            inline: false,
+            disabled: download.disabled,
+            onPress: () => download.run(relativePath),
+          }
+        : null,
       resolvedActiveMode === "source"
         ? ({
             id: "word-wrap",
@@ -961,12 +979,11 @@ export function ThreadFileScreen(props: ThreadFileRouteScreenProps) {
         : null,
       ...(mediaSource
         ? mediaActions.actions
-            .filter(({ id }) => id !== "open-file")
+            .filter(({ id }) => id !== "open-file" && id !== "save")
             .map((action) => ({
               id: action.id,
               title: action.title,
-              icon:
-                action.id === "save" ? ("square.and.arrow.up" as const) : ("doc.on.doc" as const),
+              icon: "doc.on.doc",
               inline: false,
               onPress: action.run,
             }))
@@ -1112,6 +1129,7 @@ export function ThreadFileScreen(props: ThreadFileRouteScreenProps) {
         <ScreenContent>
           <FileTreeBrowser
             key={JSON.stringify([environmentId, directoryPath])}
+            downloadTarget={{ environmentId, cwd: directoryPath }}
             revealSelection={entriesQuery.revealSelection}
             expandedPaths={entriesQuery.expandedPaths}
             setExpandedPaths={entriesQuery.setExpandedPaths}

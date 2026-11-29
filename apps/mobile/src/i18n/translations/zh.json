@@ -78,6 +78,7 @@
   "dfdaa6255a416140": "{turns, plural, one {最近 {turns} 轮的概要} other {最近 {turns} 轮的概要}}，{textTurns, plural, =0 {不含消息文本} one {包含最后一轮的消息文本} other {包含最近 {textTurns} 轮的消息文本}}{truncated, select, yes {，已缩短以符合长度限制} other {}}",
   "afac52a5cc2dc801": "无法发送你的回答。请重试。",
   "79d776428f4d0650": "无法加载文件。请重新连接后重试。",
+  "0d50b5bfe7151ece": "无法下载文件",
   "3ea34cbb1ca5ba9b": "预览已取消。",
   "7c0af279ecb3da3a": "此运行时不支持流式文件预览。",
   "b9b44ab15899825c": "以“{reason}”关闭了此 issue",

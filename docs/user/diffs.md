@@ -21,6 +21,9 @@ Open files from agent file links, the file picker, or the Diff pane to read or e
 
 - Supports syntax-highlighted code/JSON, rendered and raw views for Markdown, HTML, CSV, and TSV, PDF previews, and ZIP browsing up to 50 MB.
 - Files outside the workspace open read-only.
+- On mobile, touch and hold a file or file link and choose **Download**, or choose it from the file viewer's menu. You can download the original even when it can't be previewed.
+  - Android 10 and later saves to **Files → Downloads**. Check the notification shade for progress.
+  - On iOS and older Android devices, the share sheet lets you choose where to send the file.
 
 ## Inline review comments
 

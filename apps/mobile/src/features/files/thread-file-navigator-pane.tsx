@@ -59,6 +59,7 @@ export function ThreadFileNavigatorPane(props: {
   const fileTree = (
     <FileTreeBrowser
       key={workspaceKey}
+      downloadTarget={canReadFiles ? { environmentId: props.environmentId, cwd: props.cwd } : null}
       revealSelection={entriesQuery.revealSelection}
       expandedPaths={entriesQuery.expandedPaths}
       setExpandedPaths={entriesQuery.setExpandedPaths}

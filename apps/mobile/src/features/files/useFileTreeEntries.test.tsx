@@ -181,7 +181,9 @@ vi.mock("../../components/ui/Button", () => ({
 vi.mock("../../components/ui/AppActivityIndicator", () => ({ AppActivityIndicator: Nothing }));
 vi.mock("../../components/ui/AppSymbol", () => ({ SymbolView: Nothing }));
 vi.mock("../../components/ui/AppText", () => ({ AppText: Children }));
+vi.mock("../../components/ui/Menu", () => ({ Menu: Children }));
 vi.mock("../../components/PierreEntryIcon", () => ({ PierreEntryIcon: Nothing }));
+vi.mock("../../fork/useWorkspaceFileDownload", () => ({ useWorkspaceFileDownload: () => null }));
 vi.mock("../../lib/cn", () => ({ cn: () => "" }));
 
 import { FileTreeBrowser } from "./FileTreeBrowser";
@@ -220,6 +222,7 @@ function setup(withBrowser = false) {
     return withBrowser ? (
       <FileTreeBrowser
         key={JSON.stringify([input.environmentId, input.cwd])}
+        downloadTarget={null}
         {...result}
         selectedPath={controlledSelection ?? result.selectedPath}
         searchQuery=""
