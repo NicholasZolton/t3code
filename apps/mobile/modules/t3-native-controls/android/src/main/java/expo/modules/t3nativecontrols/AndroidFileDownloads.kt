@@ -7,10 +7,21 @@ import android.os.Build
 import android.os.Environment
 import android.webkit.MimeTypeMap
 import androidx.annotation.RequiresApi
+import expo.modules.kotlin.modules.ModuleDefinitionBuilder
 import java.io.File
 import java.util.Locale
 
-internal object AndroidFileDownloads {
+internal fun ModuleDefinitionBuilder.defineAndroidFileDownloads(context: () -> Context?) {
+  AsyncFunction("downloadToDownloads") { url: String, name: String, mimeType: String? ->
+    check(Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+      "Saving to Downloads needs Android 10 or later."
+    }
+    val activeContext = context() ?: error("The app is not active.")
+    AndroidFileDownloads.enqueue(activeContext, url, name, mimeType)
+  }
+}
+
+private object AndroidFileDownloads {
   @RequiresApi(Build.VERSION_CODES.Q)
   @Synchronized
   fun enqueue(context: Context, url: String, name: String, mimeType: String?) {
@@ -31,7 +42,9 @@ internal object AndroidFileDownloads {
 
   private fun pendingDownloadNames(manager: DownloadManager): Set<String> {
     val query = DownloadManager.Query().setFilterByStatus(
-      DownloadManager.STATUS_PENDING or DownloadManager.STATUS_RUNNING or DownloadManager.STATUS_PAUSED
+      DownloadManager.STATUS_PENDING or
+        DownloadManager.STATUS_RUNNING or
+        DownloadManager.STATUS_PAUSED
     )
     return manager.query(query)?.use { downloads ->
       val title = downloads.getColumnIndexOrThrow(DownloadManager.COLUMN_TITLE)
@@ -47,7 +60,10 @@ private val invalidFilenameCharacter = Regex("""[\x00-\x1f\x7f-\x9f\\/:*?"<>|]""
 private val filenameExtension = Regex("""\.[a-zA-Z0-9]{1,16}$""")
 
 internal fun availableDownloadName(requested: String, isTaken: (String) -> Boolean): String {
-  val name = requested.replace(invalidFilenameCharacter, "_").trim().trimEnd('.', ' ').ifEmpty { "download" }
+  val name = requested.replace(invalidFilenameCharacter, "_")
+    .trim()
+    .trimEnd('.', ' ')
+    .ifEmpty { "download" }
   val extension = filenameExtension.find(name)?.takeIf { it.range.first > 0 }?.value.orEmpty()
   val stem = name.removeSuffix(extension)
   return generateSequence(0) { it + 1 }.firstNotNullOf { index ->
