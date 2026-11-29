@@ -78,6 +78,7 @@
   "dfdaa6255a416140": "Outline of {turns, plural, one {{turns} recent turn} other {{turns} recent turns}}, {textTurns, plural, =0 {no message text} one {message text of the last turn} other {message text of the last {textTurns} turns}}{truncated, select, yes {, shortened to fit} other {}}",
   "afac52a5cc2dc801": "Could not send your answer. Try again.",
   "79d776428f4d0650": "The file could not be loaded. Reconnect and try again.",
+  "0d50b5bfe7151ece": "Could not download file",
   "3ea34cbb1ca5ba9b": "Preview cancelled.",
   "7c0af279ecb3da3a": "Streaming file previews are unavailable in this runtime.",
   "b9b44ab15899825c": "closed this as {reason}",

@@ -8,9 +8,15 @@ import { T, useGT } from "gt-react-native";
 import { useEffect, useRef, useState } from "react";
 import { Platform, Pressable, View } from "react-native";
 import { RefreshControl } from "../../components/ui/RefreshControl";
+import { Menu } from "../../components/ui/Menu";
 
 import { AppText as Text } from "../../components/ui/AppText";
 import { PierreEntryIcon } from "../../components/PierreEntryIcon";
+import {
+  useWorkspaceFileDownload,
+  type WorkspaceFileDownloadAction,
+  type WorkspaceFileDownloadTarget,
+} from "../../fork/useWorkspaceFileDownload";
 import { cn } from "../../lib/cn";
 import { useContentBottomInset, useContentTopInset } from "../../components/ui/useBarInset";
 import {
@@ -38,17 +44,22 @@ const FileTreeRow = function FileTreeRow(props: {
   readonly selected: boolean;
   readonly expanded: boolean;
   readonly loading: boolean;
+  readonly download: WorkspaceFileDownloadAction | null;
   readonly onPressDirectory: (path: string, expand: boolean) => void;
   readonly onPreviewFile?: (path: string) => void;
   readonly onPressFile: (path: string) => void;
 }) {
   const { node, depth } = props.item;
   const gt = useGT();
+  const download = node.kind === "file" ? props.download : null;
 
-  return (
+  const row = (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={node.path}
+      accessibilityHint={
+        download === null ? undefined : gt("Double tap to open. Touch and hold for quick actions.")
+      }
       accessibilityState={{ selected: props.selected }}
       onPressIn={() => {
         if (node.kind === "file") {
@@ -100,9 +111,30 @@ const FileTreeRow = function FileTreeRow(props: {
       ) : null}
     </Pressable>
   );
+  if (download === null) return row;
+  return (
+    <Menu
+      shouldOpenOnLongPress
+      title={node.name}
+      actions={[
+        {
+          id: download.id,
+          title: download.title,
+          image: download.icon,
+          attributes: { disabled: download.disabled },
+        },
+      ]}
+      onPressAction={({ nativeEvent }) => {
+        if (nativeEvent.event === download.id) void download.run(node.path);
+      }}
+    >
+      {row}
+    </Menu>
+  );
 };
 
 export function FileTreeBrowser(props: {
+  readonly downloadTarget: WorkspaceFileDownloadTarget | null;
   readonly revealSelection: (path: string | null) => void;
   readonly expandedPaths: ReadonlySet<string>;
   readonly setExpandedPaths: (
@@ -124,6 +156,7 @@ export function FileTreeBrowser(props: {
 }) {
   const { expandedPaths, setExpandedPaths } = props;
   const gt = useGT();
+  const download = useWorkspaceFileDownload(props.downloadTarget);
   const [pendingSelection, setPendingSelection] = useState<{
     readonly path: string;
     readonly selectedPathAtPress: string | null;
@@ -210,13 +243,14 @@ export function FileTreeBrowser(props: {
       selected={item.node.kind === "file" && item.node.path === selectedPath}
       expanded={expandedPaths.has(item.node.path)}
       loading={loadingDirectories.has(item.node.path)}
+      download={download}
       onPressDirectory={toggleDirectory}
       onPreviewFile={onPreviewFile}
       onPressFile={handleSelectFile}
     />
   );
 
-  const extraData = { expandedPaths, loadingDirectories, selectedPath };
+  const extraData = { expandedPaths, loadingDirectories, selectedPath, download };
 
   // Keep the list as direct screen content so UIKit can apply header insets.
   return (

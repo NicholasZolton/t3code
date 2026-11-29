@@ -79,6 +79,12 @@ class T3NativeControlsModule : Module() {
       }
     }
 
+    AsyncFunction("downloadToDownloads") { url: String, name: String, mimeType: String? ->
+      check(Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) { "Saving to Downloads needs Android 10 or later." }
+      val context = appContext.reactContext ?: error("The app is not active.")
+      AndroidFileDownloads.enqueue(context, url, name, mimeType)
+    }
+
     OnActivityResult { _, (requestCode) ->
       if (requestCode == 7343) {
         filePreviewPromise?.resolve(null)

@@ -283,7 +283,11 @@ import { htmlRenderRowHeight, ThreadHtmlRender } from "./HtmlRenderWebView";
 import { ThreadMcpApp } from "./McpAppWebView";
 import { assetEnvironment, useAssetUrl, useRefreshAssetUrl } from "../../state/assets";
 import { useAtomQueryRunner } from "../../state/use-atom-query-runner";
-import { readEnvironmentScope, usePreparedConnection } from "../../state/session";
+import {
+  readEnvironmentScope,
+  useEnvironmentScope,
+  usePreparedConnection,
+} from "../../state/session";
 import { environmentProjects, projectEnvironment } from "../../state/projects";
 import {
   agentWorkingDirectories,
@@ -328,7 +332,10 @@ import {
 import { waitForThreadShell } from "./threadForkNavigation";
 import { resolveUserMessageIntentBadge } from "./userMessageIntentBadge";
 import { fileChipClipboardPath, fileChipMenu, resolveFileChipTarget } from "./fileChipMenu";
-import { useFileChipShare } from "./useFileChipShare";
+import {
+  useWorkspaceFileDownload,
+  WORKSPACE_FILE_DOWNLOAD_ID,
+} from "../../fork/useWorkspaceFileDownload";
 import { useOpenLinkedThread } from "./useOpenLinkedThread";
 import { useOpenThreadLink } from "./useOpenThreadLink";
 import {
@@ -3225,9 +3232,13 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
   const closeVideoPreview = () =>
     setPreview((current) => (current === null ? null : { ...current, video: null }));
   const fileShareSourceIdentifier = useId();
-  const shareFileChip = useFileChipShare(
-    props.environmentId,
-    props.threadId,
+  const canDownload = useEnvironmentScope(props.environmentId, AuthFilesystemReadScope);
+  const download = useWorkspaceFileDownload(
+    !canDownload
+      ? null
+      : props.workspaceRoot
+        ? { environmentId: props.environmentId, cwd: props.workspaceRoot }
+        : { environmentId: props.environmentId, threadId: props.threadId },
     fileShareSourceIdentifier,
   );
   const horizontalPadding = splitLayout ? 20 : 16;
@@ -3554,7 +3565,7 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
         };
       }
       const target = resolveFileChipTarget(href, props.workspaceRoot);
-      return target ? fileChipMenu(target) : undefined;
+      return target ? fileChipMenu(target, download, m) : undefined;
     },
     onFileContextMenuAction: (href, actionId, reply) => {
       const skill = enrichedSkillReference(href, props.skills);
@@ -3584,6 +3595,7 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
       const target = resolveFileChipTarget(href, props.workspaceRoot);
       if (!target) return;
       switch (actionId) {
+        case WORKSPACE_FILE_DOWNLOAD_ID:
         case "copy-full-path":
         case "copy-relative-path": {
           const presentation = resolveMarkdownLinkPresentation(href);
@@ -3592,6 +3604,12 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
               ? resolveFileLinkPath(props.workspaceRoot, presentation.path)
               : null;
           if (presentation.kind !== "file" || path === null) return;
+          if (actionId === WORKSPACE_FILE_DOWNLOAD_ID) {
+            void download?.run((signal) =>
+              findFileLinkTarget(presentation.path, path, signal, reply),
+            );
+            return;
+          }
           markdownLinkRequest.current?.abort();
           const request = new AbortController();
           markdownLinkRequest.current = request;
@@ -3621,9 +3639,6 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
         }
         case "open-file":
           onMarkdownLinkPress(href, false, reply);
-          return;
-        case "save":
-          shareFileChip(target);
           return;
       }
     },
