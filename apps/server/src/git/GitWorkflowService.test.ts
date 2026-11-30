@@ -81,28 +81,53 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("GitWorkflowServi
     ),
   );
 
-  it.effect("removes a registered Git worktree from a colocated Jujutsu project", () =>
+  it.effect("creates and removes Git worktrees from a colocated Jujutsu project", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const parent = yield* fs.makeTempDirectoryScoped({ prefix: "t3-remove-colocated-" });
       const cwd = path.join(parent, "repo");
       const target = path.join(parent, "worktree");
+      const remotePath = path.join(parent, "remote.git");
       yield* fs.makeDirectory(cwd);
       const git = yield* GitVcsDriver.GitVcsDriver;
       for (const args of [
         ["init", "-b", "main"],
         ["-c", "user.email=t@t", "-c", "user.name=t", "commit", "--allow-empty", "-m", "init"],
-        ["worktree", "add", "--detach", target],
+        ["init", "--bare", remotePath],
+        ["remote", "add", "origin", remotePath],
+        ["push", "origin", "main"],
       ]) {
         yield* git.execute({ operation: "test.setupRepo", cwd, args });
       }
       yield* fs.makeDirectory(path.join(cwd, ".jj"));
-      yield* fs.makeDirectory(path.join(target, ".jj"));
-      yield* fs.writeFileString(path.join(target, ".jj", "state"), "legacy workspace");
+      yield* fs.makeDirectory(path.join(cwd, ".t3code"));
+      yield* fs.writeFileString(path.join(cwd, ".t3code", "vcs.json"), '{"vcs":{"kind":"jj"}}');
 
       const workflow = yield* GitWorkflowService.GitWorkflowService;
-      assert.isNull(yield* workflow.repositoryRoot(cwd));
+      const refName = "main";
+      const remote = yield* workflow.resolveWorktreeBaseRemote({ cwd, refName });
+      assert.deepEqual(remote, { remoteName: "origin", branchName: refName });
+      if (remote === null) return assert.fail("expected an origin base");
+      const base = yield* workflow.fetchWorktreeBaseCommit({ cwd, refName, remote });
+      if (base === null) return assert.fail("expected a fetched base commit");
+      yield* workflow.createWorktree({
+        cwd,
+        path: target,
+        refName: base.commitSha,
+        newRefName: "feature",
+      });
+      const checkedOut = yield* git.execute({
+        operation: "test.readWorktreeHead",
+        cwd: target,
+        args: ["rev-parse", "HEAD"],
+      });
+      assert.equal(checkedOut.stdout.trim(), base.commitSha);
+      assert.isTrue(yield* fs.exists(path.join(target, ".git")));
+      assert.isFalse(yield* fs.exists(path.join(target, ".jj")));
+
+      yield* fs.makeDirectory(path.join(target, ".jj"));
+      yield* fs.writeFileString(path.join(target, ".jj", "state"), "legacy workspace");
       yield* workflow.removeWorktree({ cwd, path: target, force: true });
       assert.isFalse(yield* fs.exists(target));
       assert.isTrue(yield* fs.exists(path.join(cwd, ".jj")));
@@ -117,7 +142,13 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("GitWorkflowServi
       Effect.provide(
         GitWorkflowService.layer.pipe(
           Layer.provide(VcsDriverRegistry.layer),
-          Layer.provide(Layer.mock(GitManager.GitManager)({})),
+          Layer.provide(
+            Layer.unwrap(
+              Effect.map(GitVcsDriver.GitVcsDriver, (driver) =>
+                Layer.mock(GitManager.GitManager)({ createWorktree: driver.createWorktree }),
+              ),
+            ),
+          ),
           Layer.provideMerge(GitVcsDriver.layer),
           Layer.provideMerge(VcsProcess.layer),
           Layer.provideMerge(

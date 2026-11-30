@@ -10,7 +10,7 @@ import * as Path from "effect/Path";
 import type { VcsDriverKind, VcsError, VcsRepositoryIdentity } from "@t3tools/contracts";
 import { VcsUnsupportedOperationError } from "@t3tools/contracts";
 import * as GitVcsDriver from "./GitVcsDriver.ts";
-import { isLegacyJjWorkspace, legacyJjWorkspaceMessage } from "./JjRepo.ts";
+import { isJjOnlyWorkspace, jjOnlyWorkspaceMessage } from "./JjRepo.ts";
 import * as VcsProjectConfig from "./VcsProjectConfig.ts";
 import * as VcsDriver from "./VcsDriver.ts";
 
@@ -39,6 +39,10 @@ export class VcsDriverRegistry extends Context.Service<
     readonly resolve: (input: VcsDriverResolveInput) => Effect.Effect<VcsDriverHandle, VcsError>;
   }
 >()("t3/vcs/VcsDriverRegistry") {}
+
+function gitFallbackKind(kind: VcsDriverKind | "auto" = "auto"): VcsDriverKind | "auto" {
+  return kind === "jj" ? "git" : kind;
+}
 
 function detectionCacheKey(input: {
   readonly cwd: string;
@@ -133,7 +137,7 @@ export const make = Effect.gen(function* () {
 
   const readDiskState = (cwd: string, repository: VcsRepositoryIdentity) =>
     Effect.all({
-      legacyJj: isLegacyJjWorkspace(fileSystem, path, cwd),
+      jjOnly: isJjOnlyWorkspace(fileSystem, path, cwd),
       gitEntries: Effect.forEach(foldersBelowRoot(cwd, repository.rootPath), (folder) =>
         fileSystem.exists(path.join(folder, ".git")),
       ),
@@ -169,15 +173,14 @@ export const make = Effect.gen(function* () {
 
   const detect: VcsDriverRegistry["Service"]["detect"] = Effect.fn("VcsDriverRegistry.detect")(
     function* (input) {
-      const requestedKind = yield* projectConfig.resolveKind(input);
-      if (requestedKind === "jj") return null;
+      const requestedKind = gitFallbackKind(yield* projectConfig.resolveKind(input));
       const key = detectionCacheKey({ cwd: input.cwd, requestedKind });
       const cached = yield* Cache.get(detectionCache, key);
       if (cached === null) return null;
       const disk = yield* readDiskState(input.cwd, cached.handle.repository);
       if (
         disk?.repositoryOnDisk &&
-        !disk.legacyJj &&
+        !disk.jjOnly &&
         disk.gitEntries.length === cached.gitEntries.length &&
         disk.gitEntries.every((exists, index) => exists === cached.gitEntries[index])
       ) {
@@ -195,17 +198,14 @@ export const make = Effect.gen(function* () {
         return detected;
       }
 
-      if (
-        (yield* projectConfig.resolveKind(input)) === "jj" ||
-        (yield* isLegacyJjWorkspace(fileSystem, path, input.cwd))
-      ) {
+      if (yield* isJjOnlyWorkspace(fileSystem, path, input.cwd)) {
         return yield* new VcsUnsupportedOperationError({
           operation: "VcsDriverRegistry.resolve",
           kind: "jj",
-          detail: legacyJjWorkspaceMessage,
+          detail: jjOnlyWorkspaceMessage,
         });
       }
-      const requestedKind = input.requestedKind ?? "auto";
+      const requestedKind = gitFallbackKind(input.requestedKind);
       return yield* new VcsUnsupportedOperationError({
         operation: "VcsDriverRegistry.resolve",
         kind: requestedKind === "auto" ? "unknown" : requestedKind,

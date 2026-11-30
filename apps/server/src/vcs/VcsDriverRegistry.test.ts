@@ -26,7 +26,7 @@ const normalizeGitArgs = (args: ReadonlyArray<string>): ReadonlyArray<string> =>
 const DETECT_COMMAND = "rev-parse --is-inside-work-tree --show-toplevel --git-common-dir";
 
 describe("VcsDriverRegistry", () => {
-  it.effect("does not route a colocated Jujutsu workspace to Git", () => {
+  it.effect("does not route a Jujutsu-only workspace to Git", () => {
     let processCalls = 0;
     const layer = Layer.effect(VcsDriverRegistry.VcsDriverRegistry, VcsDriverRegistry.make).pipe(
       Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
@@ -53,7 +53,6 @@ describe("VcsDriverRegistry", () => {
       const created = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-jj-registry-" });
       const root = yield* fileSystem.realPath(created);
       yield* fileSystem.makeDirectory(path.join(root, ".jj", "repo"), { recursive: true });
-      yield* fileSystem.makeDirectory(path.join(root, ".git"), { recursive: true });
 
       assert.isNull(yield* registry.detect({ cwd: root }));
       assert.isNull(yield* registry.detect({ cwd: root, requestedKind: "git" }));
@@ -155,7 +154,7 @@ describe("VcsDriverRegistry", () => {
     }).pipe(Effect.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))),
   );
 
-  it.effect("stops routing a cached Git checkout after it gains a Jujutsu marker", () =>
+  it.effect("keeps routing colocated Git but not a nested Jujutsu-only workspace", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
@@ -170,9 +169,12 @@ describe("VcsDriverRegistry", () => {
         assert.equal((yield* registry.detect({ cwd: nested }))?.kind, "git");
 
         yield* fs.makeDirectory(path.join(root, ".jj"));
+        assert.equal((yield* registry.detect({ cwd: nested }))?.repository.rootPath, root);
+
+        yield* fs.makeDirectory(path.join(nested, ".jj"));
         assert.isNull(yield* registry.detect({ cwd: nested }));
 
-        yield* fs.makeDirectory(path.join(nested, ".git"));
+        yield* fs.writeFileString(path.join(nested, ".git"), "gitdir: worktree-admin\n");
         assert.equal((yield* registry.detect({ cwd: nested }))?.repository.rootPath, nested);
       }).pipe(Effect.provide(makeDiskBackedLayer(root, calls)));
     }).pipe(Effect.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))),

@@ -5,19 +5,19 @@ import * as Effect from "effect/Effect";
 import type * as FileSystem from "effect/FileSystem";
 import type * as Path from "effect/Path";
 
-import { GitCommandError, type VcsError, VcsRepositoryDetectionError } from "@t3tools/contracts";
+import {
+  GitCommandError,
+  type VcsError,
+  VcsRepositoryDetectionError,
+  VcsUnsupportedOperationError,
+} from "@t3tools/contracts";
 
-export const legacyJjWorkspaceMessage =
-  "T3 Code no longer manages Jujutsu workspaces. Use jj directly, or open a separate Git checkout.";
+export const jjOnlyWorkspaceMessage =
+  "This Jujutsu workspace has no Git checkout. Use jj directly, or open a separate Git checkout.";
 
-export type VcsMarker = "jj" | "git";
+const jjCheckpointUnsupportedMessage = "T3 Code does not manage checkpoints in Jujutsu workspaces.";
 
-export interface VcsMarkerRoot {
-  /** Nearest ancestor of `cwd` (inclusive) holding `.jj` or `.git`. Realpath-normalised. */
-  readonly root: string;
-  /** `"jj"` when that directory holds `.jj` (colocated or not); `"git"` when it holds only `.git`. */
-  readonly marker: VcsMarker;
-}
+type VcsMarker = "jj-only" | "colocated" | "git";
 
 export interface JjRepoPaths {
   /** Workspace root for `cwd`, the directory holding the `.jj` this cwd belongs to. */
@@ -41,11 +41,11 @@ const exists = (fileSystem: FileSystem.FileSystem, candidate: string) =>
 
 // The nearest marker owns cwd, including Git worktrees nested inside a Jujutsu repository.
 // Missing directories must not resolve to an unrelated repository above them.
-const findVcsMarkerRoot = Effect.fn("JjRepo.findVcsMarkerRoot")(function* (
+const findVcsMarker = Effect.fn("JjRepo.findVcsMarker")(function* (
   fileSystem: FileSystem.FileSystem,
   path: Path.Path,
   cwd: string,
-): Effect.fn.Return<VcsMarkerRoot | null, never> {
+): Effect.fn.Return<VcsMarker | null, never> {
   if (!(yield* isDirectory(fileSystem, cwd))) {
     return null;
   }
@@ -53,12 +53,11 @@ const findVcsMarkerRoot = Effect.fn("JjRepo.findVcsMarkerRoot")(function* (
   let current = yield* fileSystem.realPath(cwd).pipe(Effect.orElseSucceed(() => cwd));
 
   for (;;) {
+    const hasGit = yield* exists(fileSystem, path.join(current, ".git"));
     if (yield* isDirectory(fileSystem, path.join(current, ".jj"))) {
-      return { root: current, marker: "jj" };
+      return hasGit ? "colocated" : "jj-only";
     }
-    if (yield* exists(fileSystem, path.join(current, ".git"))) {
-      return { root: current, marker: "git" };
-    }
+    if (hasGit) return "git";
 
     const parent = path.dirname(current);
     if (parent === current) {
@@ -72,23 +71,44 @@ export const isLegacyJjWorkspace = (
   fileSystem: FileSystem.FileSystem,
   path: Path.Path,
   cwd: string,
-) => findVcsMarkerRoot(fileSystem, path, cwd).pipe(Effect.map((root) => root?.marker === "jj"));
+) =>
+  findVcsMarker(fileSystem, path, cwd).pipe(
+    Effect.map((marker) => marker === "jj-only" || marker === "colocated"),
+  );
 
-export const requireNonJjWorkspace = Effect.fn("JjRepo.requireNonJjWorkspace")(function* (
+export const isJjOnlyWorkspace = (
+  fileSystem: FileSystem.FileSystem,
+  path: Path.Path,
+  cwd: string,
+) => findVcsMarker(fileSystem, path, cwd).pipe(Effect.map((marker) => marker === "jj-only"));
+
+export const requireNotJjOnlyWorkspace = Effect.fn("JjRepo.requireNotJjOnlyWorkspace")(function* (
   fileSystem: FileSystem.FileSystem,
   path: Path.Path,
   operation: string,
   cwd: string,
 ) {
-  if (yield* isLegacyJjWorkspace(fileSystem, path, cwd)) {
+  if (yield* isJjOnlyWorkspace(fileSystem, path, cwd)) {
     return yield* new GitCommandError({
       operation,
       command: "git",
       cwd,
-      detail: legacyJjWorkspaceMessage,
+      detail: jjOnlyWorkspaceMessage,
     });
   }
 });
+
+export const requireNonJjCheckpointWorkspace = Effect.fn("JjRepo.requireNonJjCheckpointWorkspace")(
+  function* (fileSystem: FileSystem.FileSystem, path: Path.Path, operation: string, cwd: string) {
+    if (yield* isLegacyJjWorkspace(fileSystem, path, cwd)) {
+      return yield* new VcsUnsupportedOperationError({
+        operation,
+        kind: "jj",
+        detail: jjCheckpointUnsupportedMessage,
+      });
+    }
+  },
+);
 
 /**
  * PURE. `<workspaceRoot>/.jj/repo` in a secondary workspace is a pointer to the main repo's

@@ -51,7 +51,11 @@ import {
 import * as CheckoutCloner from "./CheckoutCloner.ts";
 import * as CheckpointCaptureIndex from "./checkpointCaptureIndex.ts";
 import * as VcsDriver from "./VcsDriver.ts";
-import { isLegacyJjWorkspace, legacyJjWorkspaceMessage } from "./JjRepo.ts";
+import {
+  isJjOnlyWorkspace,
+  jjOnlyWorkspaceMessage,
+  requireNonJjCheckpointWorkspace,
+} from "./JjRepo.ts";
 import * as VcsProcess from "./VcsProcess.ts";
 
 export interface ExecuteGitInput {
@@ -736,18 +740,6 @@ export const makeVcsDriverShape = Effect.fn("makeGitVcsDriverShape")(function* (
   const vcsProcess = yield* VcsProcess.VcsProcess;
   const random = yield* SecureRandom.SecureRandom;
   const hostPlatform = yield* HostProcess.Platform;
-  const ensureNotJjWorkspace = Effect.fn("GitVcsDriver.ensureNotJjWorkspace")(function* (
-    operation: string,
-    cwd: string,
-  ) {
-    if (yield* isLegacyJjWorkspace(fileSystem, path, cwd)) {
-      return yield* new VcsUnsupportedOperationError({
-        operation,
-        kind: "jj",
-        detail: legacyJjWorkspaceMessage,
-      });
-    }
-  });
   // Returns stdout, or null when there is no work tree. A non-repository exits 128 like a broken
   // one, so only Git's message (pinned to the C locale) or a missing cwd tells them apart.
   const probeWorkTree = Effect.fn("GitVcsDriver.probeWorkTree")(function* (
@@ -827,7 +819,7 @@ export const makeVcsDriverShape = Effect.fn("makeGitVcsDriverShape")(function* (
   const detectRepository: VcsDriver.VcsDriver["Service"]["detectRepository"] = Effect.fn(
     "detectRepository",
   )(function* (cwd) {
-    if (yield* isLegacyJjWorkspace(fileSystem, path, cwd)) return null;
+    if (yield* isJjOnlyWorkspace(fileSystem, path, cwd)) return null;
     // One spawn answers all three; outside a work tree it exits non-zero or prints "false".
     const stdout = yield* probeWorkTree(
       "GitVcsDriver.detectRepository",
@@ -1006,7 +998,13 @@ export const makeVcsDriverShape = Effect.fn("makeGitVcsDriverShape")(function* (
     "GitVcsDriver.initRepository",
   )(function* (input) {
     const operation = "GitVcsDriver.initRepository";
-    yield* ensureNotJjWorkspace(operation, input.cwd);
+    if (yield* isJjOnlyWorkspace(fileSystem, path, input.cwd)) {
+      return yield* new VcsUnsupportedOperationError({
+        operation,
+        kind: "jj",
+        detail: jjOnlyWorkspaceMessage,
+      });
+    }
     yield* gitCommand(vcsProcess, operation, input.cwd, ["init"], {
       timeoutMs: 10_000,
       maxOutputBytes: 64 * 1024,
@@ -2286,7 +2284,7 @@ export const makeVcsDriverShape = Effect.fn("makeGitVcsDriverShape")(function* (
 
     restoreCheckpoint: Effect.fn("GitVcsDriver.checkpoints.restoreCheckpoint")(function* (input) {
       const operation = "GitVcsDriver.checkpoints.restoreCheckpoint";
-      yield* ensureNotJjWorkspace(operation, input.cwd);
+      yield* requireNonJjCheckpointWorkspace(fileSystem, path, operation, input.cwd);
 
       let commitOid = yield* resolveCheckpointCommit(input.cwd, input.checkpointRef);
 

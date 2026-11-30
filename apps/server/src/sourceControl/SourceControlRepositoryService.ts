@@ -33,7 +33,7 @@ import {
   type GitCloneProgressLine,
 } from "../project/gitCloneProgress.ts";
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
-import { isLegacyJjWorkspace, legacyJjWorkspaceMessage } from "../vcs/JjRepo.ts";
+import { isJjOnlyWorkspace, jjOnlyWorkspaceMessage } from "../vcs/JjRepo.ts";
 import * as SourceControlProvider from "@t3tools/source-control-core/server/SourceControlProvider";
 import * as SourceControlProviderRegistry from "./SourceControlProviderRegistry.ts";
 import * as HostProcess from "@t3tools/shared/HostProcess";
@@ -530,11 +530,11 @@ export const make = Effect.gen(function* () {
 
   const publishRepository = Effect.fn("SourceControlRepositoryService.publishRepository")(
     function* (input: SourceControlPublishRepositoryInput) {
-      if (yield* isLegacyJjWorkspace(fileSystem, path, input.cwd)) {
+      if (yield* isJjOnlyWorkspace(fileSystem, path, input.cwd)) {
         return yield* new SourceControlRepositoryError({
           operation: "publishRepository",
           provider: input.provider,
-          detail: legacyJjWorkspaceMessage,
+          detail: jjOnlyWorkspaceMessage,
         });
       }
       const providerKind = yield* ensureConcreteProvider({

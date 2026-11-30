@@ -1453,6 +1453,14 @@ it.effect.each([true, false])(
   },
 );
 
+it.effect("recognizes a Git project even when it cannot use checkpoints", () => {
+  const harness = makeHarness({ supportsCheckpoints: () => Effect.succeed(false) });
+  return Effect.gen(function* () {
+    const launches = yield* ThreadLaunch.ThreadLaunchService;
+    assert.isFalse(yield* launches.isNonGitProject(projectId));
+  }).pipe(Effect.provide(harness.layer));
+});
+
 it.effect("runs a Scratch scheduled task saved with a worktree in its own folder", () => {
   const harness = scratchHarness();
   return Effect.gen(function* () {
