@@ -536,9 +536,14 @@ const make = Effect.gen(function* () {
       .getById(projectId)
       .pipe(Effect.orElseSucceed(() => Option.none()));
     if (Option.isNone(project)) return false;
+    const cwd = project.value.workspaceRoot;
     // Unlike `git.repositoryRoot`, this fails on a repository Git cannot read, which is not "no repository".
-    return yield* checkpointStore.supportsCheckpoints(project.value.workspaceRoot).pipe(
-      Effect.map((isRepository) => !isRepository),
+    return yield* checkpointStore.supportsCheckpoints(cwd).pipe(
+      Effect.flatMap((supported) =>
+        supported
+          ? Effect.succeed(false)
+          : git.repositoryRoot(cwd).pipe(Effect.map((root) => root === null)),
+      ),
       Effect.orElseSucceed(() => false),
     );
   });

@@ -95,8 +95,9 @@ Open **Issues** from the sidebar utility row or **Open issues** in the command p
 
 ## Existing Jujutsu workspaces
 
-T3 Code no longer creates Jujutsu workspaces or restores their checkpoints. Use `jj` to manage
-them, or open a separate Git checkout to start new worktree threads.
+T3 Code uses Git for source control and new worktrees in checkouts that have both `.git` and `.jj`.
+Use `jj` to manage Jujutsu-only workspaces. T3 Code does not manage checkpoints in Jujutsu
+workspaces, even when they also have `.git`.
 
 If an old workspace is also registered as a Git worktree, normal worktree removal can delete
 the whole folder, including `.jj`. Keep the worktree if you still need its files.

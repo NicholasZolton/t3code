@@ -1,9 +1,12 @@
 import { type CheckpointRef } from "@t3tools/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
+import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
+import * as Path from "effect/Path";
 
 import type { CheckpointStoreError } from "./Errors.ts";
+import { isLegacyJjWorkspace, requireNonJjCheckpointWorkspace } from "../vcs/JjRepo.ts";
 import type {
   VcsCheckpointOps,
   VcsCheckpointRange,
@@ -120,11 +123,19 @@ export class CheckpointStore extends Context.Service<
 
 /** @public */
 export const make = Effect.gen(function* () {
+  const fileSystem = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
   const vcsRegistry = yield* VcsDriverRegistry.VcsDriverRegistry;
 
   const resolveCheckpoints = Effect.fn("CheckpointStore.resolveCheckpoints")(function* (
     cwd: string,
   ) {
+    yield* requireNonJjCheckpointWorkspace(
+      fileSystem,
+      path,
+      "CheckpointStore.resolveCheckpoints",
+      cwd,
+    );
     const handle = yield* vcsRegistry.resolve({ cwd });
     return handle.driver.checkpoints satisfies VcsCheckpointOps;
   });
@@ -136,9 +147,11 @@ export const make = Effect.gen(function* () {
     if (handle === null) {
       // The registry treats an unreadable Git repository as absent; checkpoints need its failure.
       const git = yield* vcsRegistry.get("git");
-      return (yield* git.detectRepository(cwd)) !== null;
+      if ((yield* git.detectRepository(cwd)) === null) return false;
+    } else if (handle.driver.checkpoints === undefined) {
+      return false;
     }
-    return handle.driver.checkpoints !== undefined;
+    return !(yield* isLegacyJjWorkspace(fileSystem, path, cwd));
   });
 
   const captureCheckpoint: CheckpointStore["Service"]["captureCheckpoint"] = Effect.fn(

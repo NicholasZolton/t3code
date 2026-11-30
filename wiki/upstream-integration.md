@@ -6,7 +6,7 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: opencode/gpt-6.2-sol
-  at: 2026-11-28T04:03:04+00:00
+  at: 2026-11-30T20:18:24+00:00
 verified:
   - by: opencode/gpt-6.2-sol
     at: 2026-11-28T04:03:04+00:00
@@ -1128,7 +1128,9 @@ automatic Go usage recovery does not start an OpenCode server to look up the Cod
 
 The November 28 retirement removes the native backend
 ported from [upstream #13816](https://github.com/pingdotgg/t3code/pull/13816). Keep `jj` as a CLI
-workflow. T3 uses Git for new worktree threads.[^upstream-jujutsu][^fork-jujutsu]
+workflow. The fork uses Git for colocated checkouts, including those with a leftover `jj` project
+setting. A Jujutsu-only folder stays unsupported even if it sits inside a Git checkout. Revisit
+this fallback when upstream supports Jujutsu again.[^upstream-jujutsu][^fork-jujutsu]
 
 Use upstream Git recovery, worktree management, and menus. Keep the fork's temporary branch
 prefixes, folder grouping, and opt-in PR approval waits. The full sync includes the Effect

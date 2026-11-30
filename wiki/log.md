@@ -1,5 +1,9 @@
 # Wiki update log
 
+## 2026-11-30
+
+- Updated the [Jujutsu fallback](upstream-integration.md#jujutsu-retirement): colocated checkouts use Git, and Jujutsu checkpoint protection stays in place.
+
 ## 2026-11-28
 
 - Recorded [PR #97's integration candidate](upstream-integration.md) through `3d05b8a3d3`, with all 191 incoming commits and the native Jujutsu retirement in one branch.
