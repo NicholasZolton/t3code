@@ -412,7 +412,7 @@ interface ScheduledTaskRowActions {
 }
 
 export function ScheduledTasksSettings(target: {
-  readonly environmentId?: EnvironmentId;
+  readonly environmentId?: EnvironmentId | undefined;
   readonly taskId?: ScheduledTaskId | undefined;
 }) {
   const setting = useSearchableSetting();

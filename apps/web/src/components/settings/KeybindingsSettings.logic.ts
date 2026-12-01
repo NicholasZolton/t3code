@@ -154,6 +154,11 @@ export function parseWhenExpressionDraft(
   return { ok: true, value: ast };
 }
 
+export const KEYBINDING_SOURCE_LABELS = {
+  Custom: msg("Custom", { $context: "keybinding source badge" }),
+  Project: msg("Project", { $context: "keybinding source badge" }),
+};
+
 function sourceForBinding(binding: ResolvedKeybindingRule): KeybindingSource {
   if (String(binding.command).startsWith("script.")) {
     const source: KeybindingSource = "Project";
@@ -399,6 +404,9 @@ export function filterKeybindingRows(
     { value: formatShortcutLabel(row.binding.shortcut, platform), weight: 100, fuzzy: false },
     { value: row.key, weight: 100 },
     { value: row.when, weight: 200, fuzzy: false },
+    ...(row.source !== "Default"
+      ? [{ value: resolve(KEYBINDING_SOURCE_LABELS[row.source]), weight: 200 }]
+      : []),
     { value: row.source, weight: 200 },
   ]);
 }
@@ -590,11 +598,12 @@ function recordedLayoutShortcutKey(
 ): string {
   const physicalKey = shortcutKeyFromEvent(event, platform);
   const layoutKey = event.key.toLowerCase();
-  if (event.altKey || layoutKey.length !== 1) return physicalKey;
+  if (layoutKey.length !== 1 || (event.altKey && isMacPlatform(platform))) return physicalKey;
   // A non-Latin letter (Cyrillic, Greek, ...) stops matching once the user switches to a Latin layout.
   if (/^\p{L}$/u.test(layoutKey) && !/\p{Script=Latin}/u.test(layoutKey)) {
     return /^Key[A-Z]$/.test(event.code) ? event.code.slice(3).toLowerCase() : physicalKey;
   }
+  if (event.altKey) return physicalKey;
   // Normalize only US shifted glyphs at their US position. Other layouts can
   // produce the same glyph without Shift or at a different position.
   const unshiftedKey = event.shiftKey ? US_SHIFTED_TO_UNSHIFTED_KEYS.get(layoutKey) : undefined;

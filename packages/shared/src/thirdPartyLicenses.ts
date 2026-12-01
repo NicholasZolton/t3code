@@ -98,11 +98,13 @@ export function decodeThirdPartyLicenseManifest(
 export function filterThirdPartyLicenseEntries(
   entries: ReadonlyArray<ThirdPartyLicenseEntry>,
   query: string,
+  resolve: MFunctionType = mFallback,
 ): ReadonlyArray<ThirdPartyLicenseEntry> {
   return searchItems(entries, query, (entry) => [
     entry.name,
     { value: entry.license, weight: 100 },
     { value: entry.version ?? "", weight: 200, fuzzy: false },
+    { value: formatLicenseBundles(entry.bundles, resolve), weight: 200 },
     ...entry.bundles.map((value) => ({ value, weight: 200 })),
   ]);
 }
