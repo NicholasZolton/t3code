@@ -7,8 +7,6 @@ import { MarkedText } from "../errors/translatable.ts";
 const ConnectionTargetBase = {
   environmentId: EnvironmentId,
   label: Schema.String,
-  // Discovery may refresh the host label, but must not overwrite a name chosen on this client.
-  labelSource: Schema.optionalKey(Schema.Literal("user")),
 };
 
 export class PrimaryConnectionTarget extends Schema.TaggedClass<PrimaryConnectionTarget>()(
@@ -170,6 +168,7 @@ export interface PreparedConnection {
   readonly label: string;
   readonly httpBaseUrl: string;
   readonly socketUrl: string;
+  readonly socketHeaders?: Readonly<Record<string, string>>;
   readonly httpAuthorization: PreparedHttpAuthorization | null;
   readonly target: ConnectionTarget;
   /** What the server said about itself while this connection was prepared. */

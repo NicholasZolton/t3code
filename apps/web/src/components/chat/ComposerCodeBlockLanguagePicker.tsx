@@ -1,13 +1,13 @@
 import { T, useGT, useMessages } from "gt-react";
 import { CheckIcon, ChevronDownIcon } from "lucide-react";
 import { useState } from "react";
-import { searchItems } from "@t3tools/shared/weightedSearch";
 
 import {
   CODE_BLOCK_LANGUAGES,
   type CodeBlockLanguage,
   codeLanguageEntry,
   codeLanguageLabel,
+  filterCodeLanguages,
 } from "~/composer-code-languages";
 import { syntheticFileNameForLanguageId } from "~/pierre-icons";
 
@@ -47,7 +47,7 @@ export function ComposerCodeBlockLanguagePicker(props: {
   const items: CodeBlockLanguage[] = languages.some((entry) => entry.id === current)
     ? languages
     : [{ id: current, label: current }, ...languages];
-  const filteredItems = searchItems(items, query, (entry) => [entry.label, entry.id]);
+  const filteredItems = filterCodeLanguages(items, query);
   const selected = items.find((entry) => entry.id === current) ?? null;
 
   return (

@@ -86,7 +86,7 @@ class PairedAgentNotificationsTest : AgentNotificationFixture() {
     AgentNotifications.dismiss(context)
     AgentNotifications.clear(context)
     AgentNotifications.receivePairedActivity(context, "paired", data)
-    assertEquals("t3-paired-alert:paired", manager.activeNotifications.single().tag)
+    assertEquals("t3-paired-alert:paired-thread:environment/thread", manager.activeNotifications.single().tag)
   }
 
   @Test
@@ -155,7 +155,7 @@ class PairedAgentNotificationsTest : AgentNotificationFixture() {
     AgentNotifications.receivePairedActivity(context, "first", update("first", true))
     AgentNotifications.receivePairedActivity(context, "second", update("second", true))
     AgentNotifications.configurePaired(context, listOf("second"), "t3code-dev", false)
-    assertEquals("t3-paired-alert:second", manager.activeNotifications.single().tag)
+    assertEquals("t3-paired-alert:second-thread:environment/thread", manager.activeNotifications.single().tag)
     AgentNotifications.configurePaired(context, listOf("second"), "t3code-dev", true)
     assertEquals(2, manager.activeNotifications.size)
     AgentNotifications.configurePaired(context, emptyList(), "t3code-dev")
@@ -174,9 +174,9 @@ class PairedAgentNotificationsTest : AgentNotificationFixture() {
     AgentNotifications.receivePairedActivity(
       context,
       "paired",
-      update("older", false) + ("updated_at" to (now - 1000).toString())
+      update("older", false) + mapOf("alert_group" to "another-thread", "updated_at" to (now - 1000).toString())
     )
     assertEquals(1, manager.activeNotifications.count { it.tag == "t3-agent-activity" })
-    assertEquals(2, manager.activeNotifications.count { it.tag == "t3-paired-alert:paired" })
+    assertEquals(2, manager.activeNotifications.count { it.tag.startsWith("t3-paired-alert:paired-thread:") })
   }
 }
