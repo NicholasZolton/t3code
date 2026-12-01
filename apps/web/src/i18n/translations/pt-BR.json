@@ -10241,7 +10241,6 @@
   "ae3a141bcd5f923a": "Atividade em segundo plano",
   "d24e3cd7bcf08490": "Manter ativo enquanto os agentes trabalham",
   "4aa5b903c1dfaa34": "Modo de nova thread",
-  "ed85b885e759dfb9": "Novos worktrees começam do remoto",
   "c286809ec2e3d9b2": "Diretório base para adicionar projetos",
   "4a970c9c8a36b838": "Clonar em pastas por host",
   "7e4d81ca21a72019": "Confirmação ao desafixar",
@@ -12214,7 +12213,6 @@
       "v": "v"
     }
   ],
-  "4b53176b7af3d87a": "Adiar thread",
   "9f20632581a1de90": "Fixar",
   "fcd14f3717170dae": "Desafixar",
   "8e800a9dfe7f9487": "Concluir",
@@ -13330,7 +13328,6 @@
   "0aa32f68d6d58531": "Não foi possível parar o encaminhamento automático. Tente novamente.",
   "c68cc0598240894f": "Editor: excluir palavra anterior",
   "b07ba04ba380df58": "Conversa: editar mensagem anterior (manter alterações)",
-  "686327092eaea273": "Renomear...",
   "32ce00149a0a8fad": "Copiado para...",
   "8b4895f9d93f3427": "Copiado para {machine}",
   "5811fdf7743c5544": "Copiar tarefa",

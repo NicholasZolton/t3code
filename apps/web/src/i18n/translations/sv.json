@@ -10249,7 +10249,6 @@
   "ae3a141bcd5f923a": "Bakgrundsaktivitet",
   "d24e3cd7bcf08490": "Håll vaken medan agenter arbetar",
   "4aa5b903c1dfaa34": "Läge för nya trådar",
-  "ed85b885e759dfb9": "Nya worktrees startar från fjärrgrenen",
   "c286809ec2e3d9b2": "Baskatalog för att lägga till projekt",
   "4a970c9c8a36b838": "Klona till värdmappar",
   "7e4d81ca21a72019": "Bekräftelse vid lossning",
@@ -12222,7 +12221,6 @@
       "v": "v"
     }
   ],
-  "4b53176b7af3d87a": "Snooza tråd",
   "9f20632581a1de90": "Fäst",
   "fcd14f3717170dae": "Lossa",
   "8e800a9dfe7f9487": "Markera som klar",
@@ -13337,7 +13335,6 @@
   "0aa32f68d6d58531": "Det gick inte att stoppa den automatiska vidarebefordran. Försök igen.",
   "c68cc0598240894f": "Inmatningsfält: ta bort föregående ord",
   "b07ba04ba380df58": "Tråd: redigera föregående meddelande (behåll ändringar)",
-  "686327092eaea273": "Rename...",
   "32ce00149a0a8fad": "Kopiera till...",
   "8b4895f9d93f3427": "Kopierad till {machine}",
   "5811fdf7743c5544": "Kopiera uppgift",

@@ -10242,7 +10242,6 @@
   "ae3a141bcd5f923a": "Hintergrundaktivität",
   "d24e3cd7bcf08490": "Wach halten, während Agenten arbeiten",
   "4aa5b903c1dfaa34": "Modus für neue Threads",
-  "ed85b885e759dfb9": "Neue Worktrees starten vom Remote",
   "c286809ec2e3d9b2": "Basisverzeichnis zum Hinzufügen von Projekten",
   "4a970c9c8a36b838": "In Host-Ordner klonen",
   "7e4d81ca21a72019": "Loslösen bestätigen",
@@ -12216,7 +12215,6 @@
       "v": "v"
     }
   ],
-  "4b53176b7af3d87a": "Thread zurückstellen",
   "9f20632581a1de90": "Anheften",
   "fcd14f3717170dae": "Loslösen",
   "8e800a9dfe7f9487": "Erledigen",
@@ -13330,7 +13328,6 @@
   "0aa32f68d6d58531": "Die automatische Weiterleitung konnte nicht beendet werden. Versuche es erneut.",
   "c68cc0598240894f": "Eingabefeld: Vorheriges Wort löschen",
   "b07ba04ba380df58": "Thread: Vorherige Nachricht bearbeiten (Änderungen beibehalten)",
-  "686327092eaea273": "Umbenennung...",
   "32ce00149a0a8fad": "Kopieren Sie bis ...",
   "8b4895f9d93f3427": "Kopiert auf {machine}",
   "5811fdf7743c5544": "Kopieraufgabe",

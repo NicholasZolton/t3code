@@ -5,21 +5,20 @@ description: Main and branch integration boundaries and fork compatibility excep
 tags: [upstream, fork, integration]
 status: stable
 generated:
-  by: opencode/gpt-6.2-sol
-  at: 2026-11-30T20:18:24+00:00
+  by: opencode/gpt-6.2-astra
+  at: 2026-12-01T17:07:05+00:00
 verified:
-  - by: opencode/gpt-6.2-sol
-    at: 2026-11-28T04:03:04+00:00
+  - by: opencode/gpt-6.2-astra
+    at: 2026-12-01T17:07:05+00:00
 snapshot:
-  at: 2026-11-28T04:03:04+00:00
-  fork_main: 78652ff272a042fa645dbce0ec4f59a5ca9e3ea2
-  upstream_main: 3d05b8a3d3498edc47703baa8e3666c444a4eb23
-  shared_baseline: 2c019f21ecbdf4b6cae9dfbfe13a3b002f28eba6
-  last_main_integration: 6b24ab644b8afb0c9f191eb1928ca40302775589
-  last_main_upstream: 2c019f21ecbdf4b6cae9dfbfe13a3b002f28eba6
-  missing_upstream_on_main: 191
-  branch_integration: ae91e78ea3fa887916c4ea143c83b93d40ad198f
-  branch_code_tip: ae91e78ea3fa887916c4ea143c83b93d40ad198f
+  at: 2026-12-01T17:07:05+00:00
+  fork_main: 95ef9eca69d948561764e9f0d37a16c6a1f7ccd8
+  upstream_main: 6043feb8203aa03124c7e98327fdc28e665867a9
+  shared_baseline: 3d05b8a3d3498edc47703baa8e3666c444a4eb23
+  last_main_integration: 474271c5c36e32d8f471967b810f18b22630a31e
+  last_main_upstream: 3d05b8a3d3498edc47703baa8e3666c444a4eb23
+  missing_upstream_on_main: 1067
+  branch_integration: a5c0e1030267d852a8c4895de3dfbe62bc32ebfa
   missing_upstream_on_branch: 0
 sources:
   - id: november-28-upstream
@@ -452,11 +451,13 @@ sources:
 
 # Upstream integration
 
-[PR #97](https://github.com/NicholasZolton/t3code/pull/97) preserves upstream ancestry and
-combines all 191 commits through `3d05b8a3d3` with the
-[native Jujutsu retirement](#jujutsu-retirement). Merge `fba52d2a05` incorporates `22cd21bad5`;
-merges `985216ee39` and `ae91e78ea3` include eight newer commits. At the snapshot above,
-fork `main` has not incorporated the candidate.[^november-28-upstream][^november-28-pr]
+## December 1 sync
+
+The candidate merges [upstream `6043feb820`](https://github.com/pingdotgg/t3code/commit/6043feb8203aa03124c7e98327fdc28e665867a9) into fork `95ef9eca69`. Saved environment names now use upstream's local rename command; T3 Connect owns relay names. Pinned port forwards still require the requested port. Manual forwards can use upstream's IPv6-aware fallback. Android replaces older alerts for the same thread within each paired registration, so unpairing one server leaves other servers' alerts alone.
+
+## November 28 sync
+
+[PR #97](https://github.com/NicholasZolton/t3code/pull/97) merged all 191 commits through `3d05b8a3d3` and the [native Jujutsu retirement](#jujutsu-retirement) into fork `main` at `474271c5c3`.[^november-28-upstream][^november-28-pr]
 
 ## November 27 sync
 

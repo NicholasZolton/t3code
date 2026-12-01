@@ -1916,6 +1916,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                   >
                     {showSnoozeButton ? (
                       <SnoozeMenuButton
+                        count={snoozeCount}
                         open={snoozeMenuOpen}
                         onOpenChange={setSnoozeMenuOpen}
                         onSnooze={handleSnoozePreset}

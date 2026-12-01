@@ -10239,7 +10239,6 @@
   "ae3a141bcd5f923a": "Actividad en segundo plano",
   "d24e3cd7bcf08490": "Mantener activo mientras trabajan los agentes",
   "4aa5b903c1dfaa34": "Modo de los hilos nuevos",
-  "ed85b885e759dfb9": "Los worktrees nuevos parten del remoto",
   "c286809ec2e3d9b2": "Directorio base para añadir proyectos",
   "4a970c9c8a36b838": "Clonar en carpetas por host",
   "7e4d81ca21a72019": "Confirmación al desfijar",
@@ -12209,7 +12208,6 @@
       "v": "v"
     }
   ],
-  "4b53176b7af3d87a": "Posponer hilo",
   "9f20632581a1de90": "Fijar",
   "fcd14f3717170dae": "Desfijar",
   "8e800a9dfe7f9487": "Resolver",
@@ -13325,7 +13323,6 @@
   "0aa32f68d6d58531": "No se pudo detener el reenvío automático. Inténtalo de nuevo.",
   "c68cc0598240894f": "Redactor: Eliminar la palabra anterior",
   "b07ba04ba380df58": "Hilo: editar el mensaje anterior (conservar cambios)",
-  "686327092eaea273": "Renombre...",
   "32ce00149a0a8fad": "Copiado para...",
   "8b4895f9d93f3427": "Copiado a {machine}",
   "5811fdf7743c5544": "Copiar la tarea",

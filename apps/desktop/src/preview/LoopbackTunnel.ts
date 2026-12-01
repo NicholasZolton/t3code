@@ -661,10 +661,12 @@ const make = Effect.gen(function* () {
           message: "Every ephemeral port tried is already served over IPv6 here.",
         });
       });
-      const binding = pinned
-        ? bindPinnedPort(remotePort, ipv6Busy, bind)
-        : (ipv6Busy ? bindEphemeral : bind(remotePort)).pipe(Effect.catch(() => bindEphemeral));
-      const server = yield* binding.pipe(
+      const server = yield* Effect.gen(function* () {
+        if (pinned) return yield* bindPinnedPort(remotePort, ipv6Busy, bind);
+        return yield* (ipv6Busy ? bindEphemeral : bind(remotePort)).pipe(
+          Effect.catch(() => bindEphemeral),
+        );
+      }).pipe(
         Effect.onError(() => Scope.close(scope, Exit.void)),
         Effect.mapError((cause) =>
           cause._tag === "LoopbackTunnelPortInUseError"

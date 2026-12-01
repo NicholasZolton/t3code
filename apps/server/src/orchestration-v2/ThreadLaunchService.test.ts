@@ -4394,7 +4394,8 @@ it.effect.each(["origin/master", ":/initial"])(
 it.effect("runs a person's worktree request in a plain folder with nothing to check out", () =>
   Effect.gen(function* () {
     const harness = makeHarness({
-      isGitRepository: (cwd) => Effect.succeed(cwd !== project.workspaceRoot),
+      supportsCheckpoints: () => Effect.succeed(false),
+      git: { repositoryRoot: (cwd) => Effect.succeed(cwd === project.workspaceRoot ? null : cwd) },
     });
     yield* Effect.gen(function* () {
       const launches = yield* ThreadLaunch.ThreadLaunchService;

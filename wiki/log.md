@@ -1,5 +1,9 @@
 # Wiki update log
 
+## 2026-12-01
+
+- Recorded the [upstream candidate](upstream-integration.md#december-1-sync), including the switch to upstream environment renaming and how per-thread alerts work with paired Android servers.
+
 ## 2026-11-30
 
 - Updated the [Jujutsu fallback](upstream-integration.md#jujutsu-retirement): colocated checkouts use Git, and Jujutsu checkpoint protection stays in place.

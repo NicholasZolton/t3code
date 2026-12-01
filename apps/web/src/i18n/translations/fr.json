@@ -10241,7 +10241,6 @@
   "ae3a141bcd5f923a": "Activité en arrière-plan",
   "d24e3cd7bcf08490": "Empêcher la mise en veille pendant que les agents travaillent",
   "4aa5b903c1dfaa34": "Mode des nouveaux fils",
-  "ed85b885e759dfb9": "Les nouveaux worktrees partent du distant",
   "c286809ec2e3d9b2": "Répertoire de base pour l’ajout de projets",
   "4a970c9c8a36b838": "Cloner dans des dossiers par hôte",
   "7e4d81ca21a72019": "Confirmation avant de désépingler",
@@ -12214,7 +12213,6 @@
       "v": "v"
     }
   ],
-  "4b53176b7af3d87a": "Reporter le fil",
   "9f20632581a1de90": "Épingler",
   "fcd14f3717170dae": "Désépingler",
   "8e800a9dfe7f9487": "Clore",
@@ -13330,7 +13328,6 @@
   "0aa32f68d6d58531": "Impossible d’arrêter la redirection automatique. Réessayez.",
   "c68cc0598240894f": "Éditeur : supprimer le mot précédent",
   "b07ba04ba380df58": "Fil : modifier le message précédent (conserver les modifications)",
-  "686327092eaea273": "Renommer...",
   "32ce00149a0a8fad": "Copier sur...",
   "8b4895f9d93f3427": "Copié à {machine}",
   "5811fdf7743c5544": "Copier la tâche",
