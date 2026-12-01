@@ -20,6 +20,8 @@ vi.mock("../../i18n/I18nProvider", () => ({
   I18nProvider: Children,
 }));
 vi.mock("gt-react-native", () => ({
+  msg: (text: string) => text,
+  useMessages: () => (text: string) => text,
   useGT: () => (text: string) => text,
 }));
 vi.mock("@clerk/expo", () => ({
@@ -51,7 +53,10 @@ vi.mock("../layout/workspace/workspace-tab-navigation", () => ({
 vi.mock("../layout/workspace/useSelectWorkspaceTab", () => ({
   useSelectWorkspaceTab: () => vi.fn(),
 }));
-vi.mock("../layout/workspace/WorkspaceTabsContext", () => ({ useWorkspaceTabs: () => null }));
+vi.mock("../layout/workspace/WorkspaceTabsContext", () => ({
+  useWorkspaceTabControls: () => null,
+  useWorkspaceTabsSelector: () => "",
+}));
 vi.mock("../layout/adaptive-workspace-context", () => ({
   useAdaptiveWorkspaceLayout: () => ({ layout: { usesSplitView: false } }),
 }));

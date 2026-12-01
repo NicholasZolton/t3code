@@ -54,6 +54,7 @@ vi.mock("../../state/use-selected-thread-worktree", () => ({
 }));
 vi.mock("../../state/assets", () => ({ useFreshAssetUrl: () => ({ _tag: "Initial" }) }));
 vi.mock("../../state/mediaActions", () => ({ useMediaActions: () => ({ actions: [] }) }));
+vi.mock("../../fork/saveWorkspaceFile", () => ({ saveWorkspaceFile: vi.fn() }));
 vi.mock("../layout/AdaptiveWorkspaceLayout", () => ({
   Inspector: stub,
   useAdaptiveWorkspaceLayout: () => ({ toggleAuxiliaryPane: () => {} }),
