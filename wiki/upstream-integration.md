@@ -6,19 +6,19 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: opencode/gpt-6.2-astra
-  at: 2026-12-01T17:07:05+00:00
+  at: 2026-12-02T17:09:00+00:00
 verified:
   - by: opencode/gpt-6.2-astra
-    at: 2026-12-01T17:07:05+00:00
+    at: 2026-12-02T17:09:00+00:00
 snapshot:
-  at: 2026-12-01T17:07:05+00:00
-  fork_main: 95ef9eca69d948561764e9f0d37a16c6a1f7ccd8
-  upstream_main: 6043feb8203aa03124c7e98327fdc28e665867a9
-  shared_baseline: 3d05b8a3d3498edc47703baa8e3666c444a4eb23
-  last_main_integration: 474271c5c36e32d8f471967b810f18b22630a31e
-  last_main_upstream: 3d05b8a3d3498edc47703baa8e3666c444a4eb23
-  missing_upstream_on_main: 1067
-  branch_integration: a5c0e1030267d852a8c4895de3dfbe62bc32ebfa
+  at: 2026-12-02T17:09:00+00:00
+  fork_main: 23a0d9c54498eded867cdb3333d516f5597e3f99
+  upstream_main: f75db5be1bbb369727fe83c3882b34b6a9cce3df
+  shared_baseline: 6043feb8203aa03124c7e98327fdc28e665867a9
+  last_main_integration: 23a0d9c54498eded867cdb3333d516f5597e3f99
+  last_main_upstream: 6043feb8203aa03124c7e98327fdc28e665867a9
+  missing_upstream_on_main: 314
+  branch_integration: 8d513a8d4162a96e98ea52d40dbddd48bf5394cb
   missing_upstream_on_branch: 0
 sources:
   - id: november-28-upstream
@@ -451,9 +451,13 @@ sources:
 
 # Upstream integration
 
+## December 2 sync
+
+The candidate includes all 314 upstream commits through [`f75db5be1b`](https://github.com/pingdotgg/t3code/commit/f75db5be1bbb369727fe83c3882b34b6a9cce3df). Fork messages use General Translation v12 and retain their existing translations. A PR watch stopped during its initial read uses upstream’s stop ordering and reports the fork’s approval preference from the surviving watch.
+
 ## December 1 sync
 
-The candidate merges [upstream `6043feb820`](https://github.com/pingdotgg/t3code/commit/6043feb8203aa03124c7e98327fdc28e665867a9) into fork `95ef9eca69`. Saved environment names now use upstream's local rename command; T3 Connect owns relay names. Pinned port forwards still require the requested port. Manual forwards can use upstream's IPv6-aware fallback. Android replaces older alerts for the same thread within each paired registration, so unpairing one server leaves other servers' alerts alone.
+[PR #101](https://github.com/NicholasZolton/t3code/pull/101) merged [upstream `6043feb820`](https://github.com/pingdotgg/t3code/commit/6043feb8203aa03124c7e98327fdc28e665867a9) into fork `main` at `23a0d9c544`. Saved environment names now use upstream's local rename command; T3 Connect owns relay names. Pinned port forwards still require the requested port. Manual forwards can use upstream's IPv6-aware fallback. Android replaces older alerts for the same thread within each paired registration, so unpairing one server leaves other servers' alerts alone.
 
 ## November 28 sync
 

@@ -184,7 +184,13 @@ const make = Effect.gen(function* () {
     }
     if (watching && (stoppedBy.get(callKey) ?? 0) > call) {
       const current = yield* requireThread(thread.id);
-      return { ...target, watching: watchedLink(current)?.watch !== undefined, wasWatching };
+      const watch = watchedLink(current)?.watch;
+      return {
+        ...target,
+        watching: watch !== undefined,
+        wasWatching,
+        waitForApproval: watch?.waitForApproval ?? false,
+      };
     }
     // Clients stop watches without this service, so the engine refuses the start when the link
     // was stopped since this call looked, unless by an earlier stop from this service.
