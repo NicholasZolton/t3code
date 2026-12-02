@@ -1820,7 +1820,7 @@ it("groups a truncated attachment's byte count in the app language, not the brow
   try {
     startI18n();
     await setLanguage("de");
-    const file = new Blob(["a".repeat(2_345_678)], { type: "text/markdown" });
+    const file = new Blob(["# Notes\n".padEnd(2_345_678, "\n")], { type: "text/markdown" });
     await using screen = await render(
       <I18nProvider>
         <AttachmentFilePreview
