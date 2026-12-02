@@ -7,7 +7,7 @@ import type {
 import { formatDuration } from "@t3tools/shared/orchestrationTimingCopy";
 import * as DateTime from "effect/DateTime";
 import { mFallback, msg } from "gt-i18n";
-import type { MFunctionType } from "gt-i18n/types";
+import type { M } from "gt-i18n";
 
 interface RunOutputRate {
   readonly elapsedMs: number;
@@ -67,13 +67,10 @@ const rateFormatter = new Intl.NumberFormat(undefined, { maximumFractionDigits: 
 
 export function formatRunOutputRateLabel(
   rate: RunOutputRate | undefined,
-  resolve: MFunctionType = mFallback,
+  resolve: M = mFallback,
 ): string | undefined {
   if (rate === undefined) return undefined;
   return resolve(
-    msg("Worked for {duration} · {rate} tok/s avg", {
-      duration: formatDuration(rate.elapsedMs, resolve),
-      rate: rateFormatter.format(rate.tokensPerSecond),
-    }),
+    msg`Worked for ${{ duration: formatDuration(rate.elapsedMs, resolve) }} · ${{ rate: rateFormatter.format(rate.tokensPerSecond) }} tok/s avg`,
   );
 }

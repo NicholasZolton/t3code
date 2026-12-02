@@ -58,7 +58,7 @@ const FileTreeRow = function FileTreeRow(props: {
       accessibilityRole="button"
       accessibilityLabel={node.path}
       accessibilityHint={
-        download === null ? undefined : gt("Double tap to open. Touch and hold for quick actions.")
+        download === null ? undefined : gt`Double tap to open. Touch and hold for quick actions.`
       }
       accessibilityState={{ selected: props.selected }}
       onPressIn={() => {
@@ -106,7 +106,7 @@ const FileTreeRow = function FileTreeRow(props: {
       {node.kind === "directory" && props.expanded && props.loading ? (
         <AppActivityIndicator
           size="small"
-          accessibilityLabel={gt("Loading {name}", { name: node.name })}
+          accessibilityLabel={gt`Loading ${{ name: node.name }}`}
         />
       ) : null}
     </Pressable>
@@ -304,7 +304,7 @@ export function FileTreeBrowser(props: {
               </Text>
               <View className="mt-3">
                 <Button
-                  label={gt("Try again")}
+                  label={gt`Try again`}
                   tone="secondary"
                   onPress={props.onRefresh}
                   disabled={props.isPending}
@@ -320,8 +320,8 @@ export function FileTreeBrowser(props: {
               </Text>
               <Text className="mt-1 text-xs leading-normal text-foreground-muted">
                 {props.searchQuery.trim().length > 0
-                  ? gt("Try a different search.")
-                  : gt("The workspace is empty.")}
+                  ? gt`Try a different search.`
+                  : gt`The workspace is empty.`}
               </Text>
             </>
           )}

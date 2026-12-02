@@ -74,6 +74,7 @@ vi.mock("expo-audio", () => ({
   setIsAudioActiveAsync: audio.setActive,
 }));
 vi.mock("@react-navigation/native", () => ({
+  createNavigationContainerRef: () => ({ isReady: () => false }),
   useIsFocused: () => true,
   useNavigation: () => ({ navigate: audio.navigate }),
   useRoute: () => ({ name: "Thread", params: {} }),
@@ -334,7 +335,6 @@ vi.mock("../features/layout/AdaptiveWorkspaceLayout", () => ({
   useWorkspacePaneState: () => ({ fileInspector: { supported: false } }),
 }));
 vi.mock("../features/threads/thread-workflow-opening", () => ({ useWorkflowOpening: () => null }));
-vi.mock("../features/threads/useFileChipShare", () => ({ useFileChipShare: () => vi.fn() }));
 vi.mock("../features/threads/ZoomableImagePressable", async () => {
   const { Pressable } = await import("react-native");
   return { ZoomableImagePressable: Pressable };

@@ -11,7 +11,7 @@ import {
 } from "@t3tools/client-runtime/source-control-clients";
 import { DEFAULT_KEYBINDINGS } from "@t3tools/shared/keybindings";
 import * as Schema from "effect/Schema";
-import { decodeMsg, decodeOptions, msg, useMessages } from "gt-react";
+import { mFallback, msg, useMessages, type Msg } from "gt-react";
 import { TYPOGRAPHY_ADVANCED_STORAGE_KEY } from "../../appearanceFonts";
 import { writeLocalStorageValue } from "../../hooks/useLocalStorage";
 import type { MessageResolver } from "../../i18n/messages";
@@ -54,7 +54,7 @@ export type SettingsSearchScope =
 
 export interface SettingsSearchItem {
   readonly id: string;
-  readonly title: string;
+  readonly title: string | Msg;
   readonly to: SettingsPath;
   readonly targetId?: string;
   readonly searchTerms?: ReadonlyArray<string>;
@@ -126,12 +126,10 @@ export const SETTINGS_SECTION_LABELS: Readonly<Record<SettingsPath, string>> = {
 };
 
 /** Sidebar labels; an entry of its own lets a translator shorten one below its page title. */
-export const SETTINGS_NAV_LABELS: Readonly<Record<SettingsPath, string>> = {
+export const SETTINGS_NAV_LABELS: Readonly<Record<SettingsPath, string | Msg>> = {
   ...SETTINGS_SECTION_LABELS,
-  "/settings/source-control": msg("Source control & issues", {
-    $context: "settings navigation item",
-  }),
-  "/settings/access": msg("Sharing & access", { $context: "settings navigation item" }),
+  "/settings/source-control": msg({ context: "settings navigation item" })`Source control & issues`,
+  "/settings/access": msg({ context: "settings navigation item" })`Sharing & access`,
 };
 
 type SettingsNavGroup = {
@@ -233,8 +231,8 @@ export function sourceControlHostSearchItems(
       {
         id: sourceControlHostSettingsSearchId(definition.kind),
         title: credentials
-          ? msg("{label} accounts and token", { label: definition.label })
-          : msg("{label} credentials", { label: definition.label }),
+          ? msg`${{ label: definition.label }} accounts and token`
+          : msg`${{ label: definition.label }} credentials`,
         to: "/settings/source-control" as const,
         searchTerms: [
           credentials
@@ -1733,7 +1731,7 @@ export function isSettingsSearchScopeAvailable(
 
 function searchableSetting(id: SettingsSearchItemId): {
   readonly id: string;
-  readonly title: string;
+  readonly title: string | Msg;
 } {
   const { id: anchorId, title } = SEARCH_ITEMS_BY_ID.get(id)!;
   return { id: anchorId, title };
@@ -1786,15 +1784,10 @@ export function settingsForThisPlatform(
   );
 }
 
-// Plain catalog labels may contain a colon; decodeMsg alone treats it as metadata.
-function sourceLabel(message: string): string {
-  return decodeOptions(message)?.$_source ? decodeMsg(message) : message;
-}
-
 export function searchSettings(
   query: string,
   items: ReadonlyArray<SettingsSearchItem> = SETTINGS_SEARCH_ITEMS,
-  translate: (message: string) => string = sourceLabel,
+  translate: (message: string | Msg) => string = mFallback,
 ): ReadonlyArray<SettingsSearchItem> {
   const normalizedQuery = normalizeSearchText(query);
   if (normalizedQuery.length === 0) return [];
@@ -1805,15 +1798,15 @@ export function searchSettings(
       const displayedNavLabel = translate(navLabel);
       const score = scoreSearchFields(
         [
-          sourceLabel(item.title),
+          mFallback(item.title),
           {
-            value: sourceLabel(SETTINGS_SECTION_LABELS[item.to]),
+            value: mFallback(SETTINGS_SECTION_LABELS[item.to]),
             weight: SEARCH_SECONDARY_FIELD_WEIGHT,
             fuzzy: false,
           },
           translate(item.title),
           {
-            value: displayedNavLabel === navLabel ? sourceLabel(navLabel) : displayedNavLabel,
+            value: displayedNavLabel === navLabel ? mFallback(navLabel) : displayedNavLabel,
             weight: SEARCH_SECONDARY_FIELD_WEIGHT,
             fuzzy: false,
           },
@@ -1823,7 +1816,7 @@ export function searchSettings(
             fuzzy: false,
           },
           ...(item.searchTerms ?? [])
-            .flatMap((term) => [sourceLabel(term), translate(term)])
+            .flatMap((term) => [mFallback(term), translate(term)])
             .map((value) => ({
               value,
               weight: SEARCH_SECONDARY_FIELD_WEIGHT,

@@ -32,12 +32,12 @@ export function EnvironmentPortForwards(props: {
   const stop = async (remotePort: number): Promise<void> => {
     const result = await settlePromise(() => unpinPortForward(props.environmentId, remotePort));
     if (result._tag === "Failure") {
-      toastManager.add({ type: "error", title: gt("Could not stop auto-forwarding. Try again.") });
+      toastManager.add({ type: "error", title: gt`Could not stop auto-forwarding. Try again.` });
     }
   };
 
   return (
-    <ul className="mt-2 grid list-none gap-2 text-xs" aria-label={gt("Auto-forwards")}>
+    <ul className="mt-2 grid list-none gap-2 text-xs" aria-label={gt`Auto-forwards`}>
       {pins.map((pin) => {
         const label = pinnedPortLabel(pin, messages);
         const status = pinnedPortStatusText(pin, props.environmentLabel, messages);
@@ -60,11 +60,11 @@ export function EnvironmentPortForwards(props: {
                   <InlineButton
                     onClick={() => retryPinnedPortForward(props.environmentId, pin.remotePort)}
                   >
-                    {gt("Retry auto-forward")}
+                    {gt`Retry auto-forward`}
                   </InlineButton>
                 ) : null}
                 <InlineButton tone="muted" onClick={() => void stop(pin.remotePort)}>
-                  {gt("Stop auto-forwarding")}
+                  {gt`Stop auto-forwarding`}
                 </InlineButton>
               </div>
             </div>

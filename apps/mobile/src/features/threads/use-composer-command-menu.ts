@@ -9,13 +9,16 @@ import type {
 } from "@t3tools/contracts";
 import {
   type ComposerEnvironmentCandidate,
+  type ComposerProjectCandidate,
   matchComposerEnvironmentItems,
+  matchComposerProjectItems,
   matchComposerThreadItems,
 } from "@t3tools/client-runtime/composerThreadItems";
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
 
 const EMPTY_THREAD_SHELLS: ReadonlyArray<EnvironmentThreadShell> = [];
 const EMPTY_ENVIRONMENTS: ReadonlyArray<ComposerEnvironmentCandidate> = [];
+const EMPTY_PROJECTS: ReadonlyArray<ComposerProjectCandidate> = [];
 const NO_LINKED_ENVIRONMENTS: ReadonlyMap<EnvironmentId, string> = new Map();
 import { COMPOSER_CONTEXT_MAX_RECORDS, DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts";
 import {
@@ -117,9 +120,9 @@ export function resolveComposerMenuSelection(input: {
 }
 
 const PULL_REQUEST_STATE_LABELS = {
-  open: msg("open", { $context: "pull request state" }),
-  closed: msg("closed", { $context: "pull request state" }),
-  merged: msg("merged", { $context: "pull request state" }),
+  open: msg({ context: "pull request state" })`open`,
+  closed: msg({ context: "pull request state" })`closed`,
+  merged: msg({ context: "pull request state" })`merged`,
 } as const;
 
 export function buildComposerSlashCommandItems(
@@ -288,6 +291,7 @@ export function useComposerCommandMenu({
   ownerKey,
   environmentId,
   threadShells = EMPTY_THREAD_SHELLS,
+  projects = EMPTY_PROJECTS,
   environments = EMPTY_ENVIRONMENTS,
   linkedEnvironments = NO_LINKED_ENVIRONMENTS,
   currentThreadId = null,
@@ -312,6 +316,7 @@ export function useComposerCommandMenu({
   readonly ownerKey: string | null;
   readonly environmentId: EnvironmentId | null;
   readonly threadShells?: ReadonlyArray<EnvironmentThreadShell>;
+  readonly projects?: ReadonlyArray<ComposerProjectCandidate>;
   readonly environments?: ReadonlyArray<ComposerEnvironmentCandidate>;
   /** The machines `environmentId` links to, by name, whose threads the picker also offers. */
   readonly linkedEnvironments?: ReadonlyMap<EnvironmentId, string>;
@@ -451,7 +456,7 @@ export function useComposerCommandMenu({
           isDraft: entry.isDraft,
         },
         label: `#${entry.number}`,
-        description: `${entry.isDraft ? gt("Draft", { $context: "pull request state" }) : messages(PULL_REQUEST_STATE_LABELS[entry.state])} · ${
+        description: `${entry.isDraft ? gt({ context: "pull request state" })`Draft` : messages(PULL_REQUEST_STATE_LABELS[entry.state])} · ${
           entry.repository.toLowerCase() === pullRequestRepository?.toLowerCase()
             ? ""
             : `${entry.repository} · `
@@ -537,6 +542,11 @@ export function useComposerCommandMenu({
         ...threadItems,
         ...environmentItems,
         ...modelItems,
+        ...(environmentId
+          ? matchComposerProjectItems({ projects, environmentId, query: trigger.query }).map(
+              (item) => ({ ...item, kind: "directory" as const }),
+            )
+          : []),
         ...pathSearch.entries.map((entry) => {
           const parts = entry.path.normalize("NFC").split("/");
           return {
@@ -571,7 +581,7 @@ export function useComposerCommandMenu({
             ? await resolvePromptEnvironment({ environmentId, input: { name: item.name } })
             : null;
         if (environment !== null && environment._tag !== "Success") {
-          Dialog.alert(gt("Could not insert prompt"), gt("Could not read the host environment."));
+          Dialog.alert(gt`Could not insert prompt`, gt`Could not read the host environment.`);
           return;
         }
         const replacement = expandSavedPrompt(item.body, environment?.value ?? {}, clipboard);
@@ -593,8 +603,8 @@ export function useComposerCommandMenu({
         onChangeDraftMessage(result.text);
       })().catch((error: unknown) => {
         Dialog.alert(
-          gt("Could not insert prompt"),
-          error instanceof Error ? error.message : gt("Try again."),
+          gt`Could not insert prompt`,
+          error instanceof Error ? error.message : gt`Try again.`,
         );
       });
       return;
@@ -606,8 +616,8 @@ export function useComposerCommandMenu({
       const alreadyAttached = existing.some((entry) => entry.contextId === record.contextId);
       if (!alreadyAttached && existing.length >= COMPOSER_CONTEXT_MAX_RECORDS) {
         Dialog.alert(
-          gt("Too many context items"),
-          gt("Remove some context from the draft and try again."),
+          gt`Too many context items`,
+          gt`Remove some context from the draft and try again.`,
         );
         return;
       }
@@ -641,8 +651,8 @@ export function useComposerCommandMenu({
       const alreadyAttached = existing.some((entry) => entry.contextId === record.contextId);
       if (!alreadyAttached && existing.length >= COMPOSER_CONTEXT_MAX_RECORDS) {
         Dialog.alert(
-          gt("Too many context items"),
-          gt("Remove some context from the draft and try again."),
+          gt`Too many context items`,
+          gt`Remove some context from the draft and try again.`,
         );
         return;
       }
@@ -676,8 +686,8 @@ export function useComposerCommandMenu({
         COMPOSER_CONTEXT_MAX_RECORDS
       ) {
         Dialog.alert(
-          gt("Too many context items"),
-          gt("Remove some context from the draft and try again."),
+          gt`Too many context items`,
+          gt`Remove some context from the draft and try again.`,
         );
         return;
       }
@@ -736,7 +746,7 @@ export function useComposerCommandMenu({
     error:
       trigger?.kind === "pull-request"
         ? pullRequestProjectId === null || pullRequestRepository === null
-          ? gt("Pull requests are unavailable for this project.")
+          ? gt`Pull requests are unavailable for this project.`
           : pullRequestSearch.error
         : null,
     onSelect,

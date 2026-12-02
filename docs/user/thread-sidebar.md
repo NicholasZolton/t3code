@@ -21,18 +21,14 @@ Threads don't require a project. Pick **No project** (or press `mod+alt+n` on we
 - **Background start** (web/desktop): Press `Cmd+Enter` (macOS) or `Ctrl+Enter` (Windows/Linux) in a new thread to submit it and immediately open another draft with the same workspace mode and base branch.
 - **Same prompt, multiple models** (web/desktop, Git projects): `Shift`-click models in a new thread's model picker to select several. Sending starts a separate thread and worktree for each model.
 
-### Let an agent coordinate threads
+## Move a thread on the same machine
 
-An agent running in T3 Code can use the `t3-code` MCP tools to list and read
-threads, start a thread with a prompt, send follow-ups, interrupt a running turn,
-and wait for a turn to finish or ask for input. Agents can inspect pending permission requests and
-questions in other threads, then approve, decline, or answer them using their
-request IDs. Thread reads can page through older messages and fetch the rest of a long response.
-Ask it to delegate a separate task if you want to keep
-working in your current thread. New agent-started threads use their own Git
-worktree by default; for a non-Git project or a shared checkout, the agent can
-request `worktree=false`. They appear in your thread list on every connected
-client.
+Choose **Move to project…** from an idle thread's menu or the command palette. The thread keeps its conversation and link. The next message runs in the destination project folder. Files stay in the folder where you left them.
+
+If a turn fails because its workspace folder is missing, T3 pauses sending and shows recovery options at the end of the conversation. If you restore the folder yourself, use **Check again** to re-enable sending.
+
+- **Change project folder** opens the folder picker on the thread's machine. Threads that use the project folder pick up the new path. For a thread in a missing worktree, **Choose folder** changes that thread's workspace.
+- **Continue without project** moves only this thread to an empty folder managed by T3 Code. Use **Move to project…** when you want to attach it to a project again.
 
 ## Sidebar layout and organization
 
