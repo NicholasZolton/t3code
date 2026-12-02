@@ -4,7 +4,7 @@ import type { MessageResolver } from "~/i18n/messages";
 import type { PinnedPortForwardState } from "~/state/pinnedPortForwards";
 
 export function pinnedPortLabel(pin: PinnedPortForward, resolve: MessageResolver): string {
-  return pin.label ?? resolve(msg("Port {port}", { port: pin.remotePort }));
+  return pin.label ?? resolve(msg`Port ${{ port: pin.remotePort }}`);
 }
 
 export function pinnedPortMapping(
@@ -13,9 +13,7 @@ export function pinnedPortMapping(
   resolve: MessageResolver,
 ): string {
   const address = `:${port}`;
-  return resolve(
-    msg("{environment} {port} → This computer {port}", { environment, port: address }),
-  );
+  return resolve(msg`${{ environment }} ${{ port: address }} → This computer ${{ port: address }}`);
 }
 
 export function pinnedPortStatusText(
@@ -25,13 +23,13 @@ export function pinnedPortStatusText(
 ): string {
   switch (pin.status) {
     case "waiting":
-      return resolve(msg("Waiting for {environment}", { environment }));
+      return resolve(msg`Waiting for ${{ environment }}`);
     case "starting":
       return resolve(msg("Starting forward…"));
     case "forwarded":
       return resolve(msg("Forwarded"));
     case "port-in-use":
-      return resolve(msg("Blocked: local port {port} is in use", { port: pin.remotePort }));
+      return resolve(msg`Blocked: local port ${{ port: pin.remotePort }} is in use`);
     case "tunnel-disabled":
       return resolve(msg("Blocked: preview tunnel unavailable"));
     case "access-required":

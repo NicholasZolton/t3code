@@ -1,5 +1,9 @@
 # Wiki update log
 
+## 2026-12-02
+
+- Verified the December 1 merge on fork `main` and recorded the [December 2 candidate](upstream-integration.md#december-2-sync) through `f75db5be1b`.
+
 ## 2026-12-01
 
 - Recorded the [upstream candidate](upstream-integration.md#december-1-sync), including the switch to upstream environment renaming and how per-thread alerts work with paired Android servers.

@@ -76,8 +76,8 @@ function PinPortForwardDialog(props: {
     }
     toastManager.add({
       type: "success",
-      title: gt("Auto-forward saved"),
-      description: gt("Check Forwarded ports for its status."),
+      title: gt`Auto-forward saved`,
+      description: gt`Check Forwarded ports for its status.`,
     });
     props.onClose();
   };
@@ -86,11 +86,9 @@ function PinPortForwardDialog(props: {
     <Dialog open onOpenChange={(open) => !open && !saving && props.onClose()}>
       <DialogPopup showCloseButton={!saving}>
         <DialogHeader>
-          <DialogTitle>{gt("Always forward on this computer")}</DialogTitle>
+          <DialogTitle>{gt`Always forward on this computer`}</DialogTitle>
           <DialogDescription>
-            {gt("Apps on this computer can reach this port while {environment} is connected.", {
-              environment: environmentLabel,
-            })}
+            {gt`Apps on this computer can reach this port while ${{ environment: environmentLabel }} is connected.`}
           </DialogDescription>
         </DialogHeader>
         <DialogPanel>
@@ -104,27 +102,27 @@ function PinPortForwardDialog(props: {
           >
             <p className="text-sm font-medium text-foreground">{mapping}</p>
             <label className="grid gap-2">
-              <span className="text-sm font-medium">{gt("Name (optional)")}</span>
+              <span className="text-sm font-medium">{gt`Name (optional)`}</span>
               <Input
                 value={label}
-                placeholder={gt("e.g. {example}", { example: "Portless" })}
+                placeholder={gt`e.g. ${{ example: "Portless" }}`}
                 disabled={saving}
                 onChange={(event) => setLabel(event.target.value)}
               />
             </label>
             {failed ? (
               <p role="alert" className="text-sm text-destructive">
-                {gt("Could not save the auto-forward. Try again.")}
+                {gt`Could not save the auto-forward. Try again.`}
               </p>
             ) : null}
           </form>
         </DialogPanel>
         <DialogFooter>
           <DialogClose disabled={saving} render={<Button variant="outline" />}>
-            {gt("Cancel")}
+            {gt`Cancel`}
           </DialogClose>
           <Button type="submit" form={formId} disabled={saving}>
-            {saving ? gt("Saving…") : gt("Save auto-forward")}
+            {saving ? gt`Saving…` : gt`Save auto-forward`}
           </Button>
         </DialogFooter>
       </DialogPopup>

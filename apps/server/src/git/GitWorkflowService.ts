@@ -520,7 +520,7 @@ export const make = Effect.gen(function* () {
         );
       },
     ),
-    // Git verifies the registration itself; legacy colocated checkouts still have one.
+    // A bare project has no work tree to resolve; the driver checks the worktree belongs to `cwd`.
     removeWorktree: git.removeWorktree,
     pruneWorktrees: Effect.fn("GitWorkflowService.pruneWorktrees")(function (input) {
       return ensureGitCommand("GitWorkflowService.pruneWorktrees", input.cwd).pipe(

@@ -39,7 +39,7 @@ export function useWorkspaceFileDownload(
   if (target === null) return null;
   return {
     id: WORKSPACE_FILE_DOWNLOAD_ID,
-    title: busy ? gt("Downloading…") : gt("Download", { $context: "verb" }),
+    title: busy ? gt`Downloading…` : gt({ context: "verb" })`Download`,
     icon: "tray.and.arrow.down",
     disabled: busy,
     run: (resolvePath) => {
@@ -58,7 +58,7 @@ export function useWorkspaceFileDownload(
         const url = await refreshAssetUrl(target.environmentId, resource, signal);
         if (signal.aborted) return;
         if (url === null)
-          throw new Error(gt("The file could not be loaded. Reconnect and try again."));
+          throw new Error(gt`The file could not be loaded. Reconnect and try again.`);
         const name = fileBasename(path);
         const dot = name.lastIndexOf(".");
         const mimeType = dot < 0 ? null : hostPreviewMimeTypeFromExtension(name.slice(dot));
@@ -67,8 +67,8 @@ export function useWorkspaceFileDownload(
         .catch((cause: unknown) => {
           if (signal.aborted) return;
           Dialog.alert(
-            gt("Could not download file"),
-            errorDisplayMessage(cause, messages) ?? gt("Try again."),
+            gt`Could not download file`,
+            errorDisplayMessage(cause, messages) ?? gt`Try again.`,
           );
         })
         .finally(() => {

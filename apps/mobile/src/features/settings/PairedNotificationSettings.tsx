@@ -84,17 +84,15 @@ export function PairedNotificationSettings(): JSX.Element | null {
       }
       if (!enabled && preferenceSaved) {
         Dialog.alert(
-          gt("Notifications are off on this phone"),
-          gt(
-            "Couldn't remove the server subscription yet. It will retry when this environment is reachable.",
-          ),
+          gt`Notifications are off on this phone`,
+          gt`Couldn't remove the server subscription yet. It will retry when this environment is reachable.`,
         );
       } else {
         Dialog.alert(
-          gt("Couldn't update notifications"),
+          gt`Couldn't update notifications`,
           error instanceof Error
             ? error.message
-            : gt("Could not update this device's notification registration."),
+            : gt`Could not update this device's notification registration.`,
         );
       }
     }
@@ -102,7 +100,7 @@ export function PairedNotificationSettings(): JSX.Element | null {
   }
 
   return (
-    <SettingsSection title={gt("Paired environments")}>
+    <SettingsSection title={gt`Paired environments`}>
       <Text className="text-sm text-foreground-muted">
         <T>
           Get rich agent alerts and ongoing activity directly from your servers, without T3 Connect.
@@ -128,10 +126,10 @@ export function PairedNotificationSettings(): JSX.Element | null {
           label={connection.environmentLabel}
           subtitle={
             pending.has(connection.environmentId)
-              ? gt("Updating…")
+              ? gt`Updating…`
               : registrations[connection.environmentId]?.enabled
-                ? (statuses[connection.environmentId]?.message ?? gt("Checking registration…"))
-                : gt("Off")
+                ? (statuses[connection.environmentId]?.message ?? gt`Checking registration…`)
+                : gt`Off`
           }
           disabled={
             !supported ||
@@ -148,10 +146,8 @@ export function PairedNotificationSettings(): JSX.Element | null {
       {supported && connections.length > 0 ? (
         <SettingsSwitchRow
           icon="bolt.circle"
-          label={gt("Ongoing Agent Activity")}
-          subtitle={gt(
-            "Show activity cards for enabled environments. This device preference also applies to T3 Connect.",
-          )}
+          label={gt`Ongoing Agent Activity`}
+          subtitle={gt`Show activity cards for enabled environments. This device preference also applies to T3 Connect.`}
           disabled={!AsyncResult.isSuccess(preferences)}
           value={
             AsyncResult.isSuccess(preferences) && preferences.value.liveActivitiesEnabled !== false
@@ -160,8 +156,8 @@ export function PairedNotificationSettings(): JSX.Element | null {
             void save({ liveActivitiesEnabled: enabled }).then((saved) => {
               if (saved._tag === "Success") return;
               Dialog.alert(
-                gt("Couldn't update activity"),
-                gt("Try changing the activity preference again."),
+                gt`Couldn't update activity`,
+                gt`Try changing the activity preference again.`,
               );
             });
           }}
@@ -170,12 +166,12 @@ export function PairedNotificationSettings(): JSX.Element | null {
       {supported && supportsAndroidLiveUpdateSettings() ? (
         <SettingsRow
           icon="bolt.circle"
-          label={gt("Live Update Settings")}
+          label={gt`Live Update Settings`}
           onPress={() => {
             void openAndroidLiveUpdateSettings().catch(() => {
               Dialog.alert(
-                gt("Couldn't open Settings"),
-                gt("Open T3 Code's notification settings in Android Settings."),
+                gt`Couldn't open Settings`,
+                gt`Open T3 Code's notification settings in Android Settings.`,
               );
             });
           }}

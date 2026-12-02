@@ -19,11 +19,11 @@ vi.mock("react-native", () => ({ View: Children, Platform: { OS: "ios" } }));
 vi.mock("../../i18n/I18nProvider", () => ({
   I18nProvider: Children,
 }));
-vi.mock("gt-react-native", () => ({
-  msg: (text: string) => text,
-  useMessages: () => (text: string) => text,
-  useGT: () => (text: string) => text,
-}));
+vi.mock("gt-react-native", async (importOriginal) => {
+  const gt = await importOriginal<typeof import("gt-react-native")>();
+  const sourceGT = await gt.getGT();
+  return { ...gt, useMessages: () => gt.mFallback, useGT: () => sourceGT };
+});
 vi.mock("@clerk/expo", () => ({
   useAuth: () => ({ isLoaded: true, isSignedIn: false }),
   useUser: () => ({ user: null }),

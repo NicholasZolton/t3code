@@ -80,11 +80,11 @@ export function useOpenInCrit(environmentId: EnvironmentId | null): {
     if (environmentId === null || opening || disabled) return;
     if (ssh) {
       if (!environment?.serverConfig?.shellForwardCritReview) {
-        reportCritError(gt("Update the remote T3 Code server to open Crit over SSH."));
+        reportCritError(gt`Update the remote T3 Code server to open Crit over SSH.`);
         return;
       }
       if (!allowsPreviewTunnel(environment.serverConfig)) {
-        reportCritError(gt("Enable the preview tunnel on this environment to forward the review."));
+        reportCritError(gt`Enable the preview tunnel on this environment to forward the review.`);
         return;
       }
     }
