@@ -442,14 +442,6 @@ let configGate: Deferred.Deferred<void> | null = null;
 const awaitConfig = Effect.suspend(() =>
   configGate === null ? Effect.void : Deferred.await(configGate),
 );
-const subscribeConfig = () =>
-  Stream.unwrap(
-    awaitConfig.pipe(
-      Effect.as(
-        subscribe([{ version: 1 as const, type: "snapshot" as const, config: serverConfig() }]),
-      ),
-    ),
-  );
 let vcsStatusSubscriber: Queue.Queue<VcsStatusStreamEvent> | null = null;
 
 const subscribe = <A>(first: ReadonlyArray<A>, register?: (queue: Queue.Queue<A>) => () => void) =>
@@ -472,10 +464,16 @@ const configSnapshot = () => ({
 });
 const configSubscribers = new Set<Queue.Queue<ReturnType<typeof configSnapshot>>>();
 const subscribeConfig = () =>
-  subscribe([configSnapshot()], (queue) => {
-    configSubscribers.add(queue);
-    return () => configSubscribers.delete(queue);
-  });
+  Stream.unwrap(
+    awaitConfig.pipe(
+      Effect.map(() =>
+        subscribe([configSnapshot()], (queue) => {
+          configSubscribers.add(queue);
+          return () => configSubscribers.delete(queue);
+        }),
+      ),
+    ),
+  );
 const publishConfig = () => {
   for (const queue of configSubscribers) Queue.offerUnsafe(queue, configSnapshot());
 };

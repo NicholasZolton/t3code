@@ -1138,8 +1138,7 @@ describe("ssh tunnel scripts", () => {
                 typeof stdin === "object" &&
                 stdin !== null &&
                 "stream" in stdin &&
-                stdin.stream !== undefined &&
-                typeof stdin.stream !== "string"
+                Stream.isStream(stdin.stream)
                   ? yield* stdin.stream.pipe(Stream.decodeText(), Stream.mkString)
                   : "";
               if (script.includes("LOG_FILE=")) return makeSuccessfulProcess("");

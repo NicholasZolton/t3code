@@ -150,6 +150,7 @@ export function installChatRouteCommands(router: AnyRouter): () => void {
               threadRef,
             ).terminalOpen
           : false,
+        rightPanelOpen: isRightPanelOpen(threadRef),
         previewOpen: readPreviewOpen(),
       };
     },
