@@ -3255,7 +3255,7 @@ it.effect("copies a checkpoint only while a capture would record the same files"
       assert.isFalse(
         yield* driver.checkpoints.hasCheckpointRef({ cwd, checkpointRef: ref(ordinal + 2) }),
       );
-      const range = yield* driver.checkpoints.captureCheckpoint({
+      const { range } = yield* driver.checkpoints.captureCheckpoint({
         cwd,
         checkpointRef: ref(ordinal + 2),
         previousCheckpointRef: ref(ordinal + 1),

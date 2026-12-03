@@ -40,14 +40,18 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")(
           yield* fs.writeFileString(
             cliPath,
             `import * as http from "node:http";
-if (process.argv[2] === "serve") throw new Error("Unexpected replacement server");
+if (process.argv[2] !== "fixture-server") throw new Error("Unexpected replacement server");
 const server = http.createServer((_request, response) => response.end("ready"));
 process.on("SIGTERM", () => server.close());
 server.listen(0, "127.0.0.1", () => process.stdout.write(JSON.stringify({ pid: process.pid, port: server.address().port }) + "\\n"));
 `,
           );
           const child = yield* spawner.spawn(
-            ChildProcess.make(process.execPath, [cliPath], { detached: false }),
+            ChildProcess.make(
+              process.execPath,
+              [cliPath, "fixture-server", "serve", "--host", "127.0.0.1", "--port", "0"],
+              { detached: false },
+            ),
           );
           yield* Effect.addFinalizer(() =>
             child.kill({ killSignal: "SIGKILL" }).pipe(Effect.ignore),

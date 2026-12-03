@@ -726,14 +726,15 @@ it.effect("copies the baseline of a repository whose uncommitted work a turn lef
           IdAllocator.layer,
           layerNoTrackedFolders,
           Layer.mock(CheckpointStore.CheckpointStore)({
-            isGitRepository: () => Effect.succeed(true),
+            supportsCheckpoints: () => Effect.succeed(true),
             resolveCleanHead: () => Effect.succeed(null),
             hasCheckpointRef: () => Effect.succeed(true),
             copyCheckpointRefIfUnchanged: ({ fromCheckpointRef, toCheckpointRef, excludePaths }) =>
               record(
                 `copy ${ordinal(fromCheckpointRef)} to ${ordinal(toCheckpointRef)} without ${excludePaths?.join()}`,
               ).pipe(Effect.andThen(Ref.get(untouched))),
-            captureCheckpoint: () => record("snapshot").pipe(Effect.as(null)),
+            captureCheckpoint: () =>
+              record("snapshot").pipe(Effect.as({ range: null, exclusions: [] })),
           }),
         ),
       ),
