@@ -13,7 +13,7 @@ import * as Stream from "effect/Stream";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 import * as NodeNet from "node:net";
 
-import { captureLaunchScript } from "./launchScript.fixture.ts";
+import { captureLauncherFor } from "./launcherTestHarness.ts";
 import { buildRemoteT3RunnerScript } from "./tunnel.ts";
 
 const Started = Schema.Struct({
@@ -221,7 +221,7 @@ server.listen(0, "127.0.0.1", () => {
           yield* Effect.forEach(Object.entries(savedState), ([name, contents]) =>
             fs.writeFileString(path.join(recordDir, name), contents),
           );
-          const launchScript = (yield* captureLaunchScript(cliPath)).replaceAll(
+          const launchScript = (yield* captureLauncherFor({ nodeScriptPath: cliPath })).replaceAll(
             'wait_ready "60000"',
             'wait_ready "1500"',
           );

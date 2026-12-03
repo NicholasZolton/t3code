@@ -67,7 +67,7 @@ export function resolveLocalTarget(target: ServerTarget): LocalTarget | DevServe
       return new DevServerNotProxiableError({ devUrl: devUrl.toString() });
     }
     const localPort = devUrl.port.length > 0 ? Number.parseInt(devUrl.port, 10) : 80;
-    return isLoopbackHost(devUrl.hostname)
+    return devUrl.hostname !== "[::1]" && isLoopbackHost(devUrl.hostname)
       ? { localPort }
       : { localPort, localHost: devUrl.hostname };
   }

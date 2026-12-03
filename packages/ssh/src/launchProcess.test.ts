@@ -11,7 +11,7 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
-import { captureLaunchScript } from "./launchScript.fixture.ts";
+import { captureLauncherFor } from "./launcherTestHarness.ts";
 
 const Started = Schema.Struct({ pid: Schema.Int, port: Schema.Int });
 const decodeStarted = Schema.decodeUnknownEffect(Schema.fromJsonString(Started));
@@ -32,22 +32,26 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")(
           const path = yield* Path.Path;
           const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
           const fixture = yield* fs.makeTempDirectoryScoped({ prefix: "t3-launch-reuse-" });
-          const stateDir = path.join(fixture, "launcher");
-          const serverHome = path.join(fixture, "home");
+          const serverHome = path.join(fixture, ".t3");
+          const stateDir = path.join(serverHome, "ssh-launch", "fixture");
           const cliPath = path.join(fixture, "fixture.mjs");
-          yield* fs.makeDirectory(stateDir);
+          yield* fs.makeDirectory(stateDir, { recursive: true });
           yield* fs.makeDirectory(path.join(serverHome, "userdata"), { recursive: true });
           yield* fs.writeFileString(
             cliPath,
             `import * as http from "node:http";
-if (process.argv[2] === "serve") throw new Error("Unexpected replacement server");
+if (process.argv[2] !== "fixture-server") throw new Error("Unexpected replacement server");
 const server = http.createServer((_request, response) => response.end("ready"));
 process.on("SIGTERM", () => server.close());
 server.listen(0, "127.0.0.1", () => process.stdout.write(JSON.stringify({ pid: process.pid, port: server.address().port }) + "\\n"));
 `,
           );
           const child = yield* spawner.spawn(
-            ChildProcess.make(process.execPath, [cliPath], { detached: false }),
+            ChildProcess.make(
+              process.execPath,
+              [cliPath, "fixture-server", "serve", "--host", "127.0.0.1", "--port", "0"],
+              { detached: false },
+            ),
           );
           yield* Effect.addFinalizer(() =>
             child.kill({ killSignal: "SIGKILL" }).pipe(Effect.ignore),
@@ -60,9 +64,7 @@ server.listen(0, "127.0.0.1", () => process.stdout.write(JSON.stringify({ pid: p
             Effect.flatMap(decodeStarted),
           );
           assert.equal(started.pid, child.pid);
-          const script = (yield* captureLaunchScript(cliPath))
-            .replace(/^STATE_DIR=.*$/mu, 'STATE_DIR="$T3_TEST_STATE_DIR"')
-            .replace(/^DEFAULT_SERVER_HOME=.*$/mu, 'DEFAULT_SERVER_HOME="$T3_TEST_SERVER_HOME"');
+          const script = yield* captureLauncherFor({ nodeScriptPath: cliPath });
           const runnerContents = script
             .split("cat >\"$RUNNER_NEXT\" <<'SH'\n")[1]
             ?.split("\nSH\n")[0];
@@ -89,10 +91,10 @@ server.listen(0, "127.0.0.1", () => process.stdout.write(JSON.stringify({ pid: p
                 ChildProcess.make("/bin/sh", ["-s", "--", "fixture"], {
                   cwd: fixture,
                   env: {
-                    HOME: serverHome,
+                    HOME: fixture,
                     PATH: `${path.dirname(process.execPath)}:/usr/bin:/bin`,
                     T3_TEST_STATE_DIR: stateDir,
-                    T3_TEST_SERVER_HOME: serverHome,
+                    T3_TEST_SERVER_HOME: fixture,
                   },
                   stdin: Stream.make(new TextEncoder().encode(script)),
                 }),
