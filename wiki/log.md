@@ -1,5 +1,9 @@
 # Wiki update log
 
+## 2026-12-03
+
+- Recorded [the December 3 upstream candidate](upstream-integration.md#december-3-sync) and verified that PR #102 reached fork `main`.
+
 ## 2026-12-02
 
 - Verified the December 1 merge on fork `main` and recorded the [December 2 candidate](upstream-integration.md#december-2-sync) through `f75db5be1b`.

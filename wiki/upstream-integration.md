@@ -6,19 +6,19 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: opencode/gpt-6.2-astra
-  at: 2026-12-02T17:09:00+00:00
+  at: 2026-12-03T17:02:34+00:00
 verified:
   - by: opencode/gpt-6.2-astra
-    at: 2026-12-02T17:09:00+00:00
+    at: 2026-12-03T17:02:34+00:00
 snapshot:
-  at: 2026-12-02T17:09:00+00:00
-  fork_main: 23a0d9c54498eded867cdb3333d516f5597e3f99
-  upstream_main: f75db5be1bbb369727fe83c3882b34b6a9cce3df
-  shared_baseline: 6043feb8203aa03124c7e98327fdc28e665867a9
-  last_main_integration: 23a0d9c54498eded867cdb3333d516f5597e3f99
-  last_main_upstream: 6043feb8203aa03124c7e98327fdc28e665867a9
-  missing_upstream_on_main: 314
-  branch_integration: 8d513a8d4162a96e98ea52d40dbddd48bf5394cb
+  at: 2026-12-03T17:02:34+00:00
+  fork_main: db7078d9ca799a8e0ea63299e465d6895be8c76c
+  upstream_main: bf0694e4c49b0f26632f40acb00f13d2e3465256
+  shared_baseline: f75db5be1bbb369727fe83c3882b34b6a9cce3df
+  last_main_integration: db7078d9ca799a8e0ea63299e465d6895be8c76c
+  last_main_upstream: f75db5be1bbb369727fe83c3882b34b6a9cce3df
+  missing_upstream_on_main: 270
+  branch_integration: ba5acb901637a4dc643d69b1e965069c9e5de9d2
   missing_upstream_on_branch: 0
 sources:
   - id: november-28-upstream
@@ -450,6 +450,10 @@ sources:
 ---
 
 # Upstream integration
+
+## December 3 sync
+
+[PR #102](https://github.com/NicholasZolton/t3code/pull/102) brought fork `main` through `f75db5be1b`. The December 3 candidate merges all 270 commits through [upstream `bf0694e4c4`](https://github.com/pingdotgg/t3code/commit/bf0694e4c49b0f26632f40acb00f13d2e3465256). Web and mobile use upstream’s steer-aware turn folds; the fork supplies the output-rate label. IPv6 dev-server pairing uses upstream’s explicit `[::1]` target in the fork’s shared Tailscale service.
 
 ## December 2 sync
 
