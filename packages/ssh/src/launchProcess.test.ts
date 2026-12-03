@@ -32,10 +32,10 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")(
           const path = yield* Path.Path;
           const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
           const fixture = yield* fs.makeTempDirectoryScoped({ prefix: "t3-launch-reuse-" });
-          const stateDir = path.join(fixture, "launcher");
-          const serverHome = path.join(fixture, "home");
+          const serverHome = path.join(fixture, ".t3");
+          const stateDir = path.join(serverHome, "ssh-launch", "fixture");
           const cliPath = path.join(fixture, "fixture.mjs");
-          yield* fs.makeDirectory(stateDir);
+          yield* fs.makeDirectory(stateDir, { recursive: true });
           yield* fs.makeDirectory(path.join(serverHome, "userdata"), { recursive: true });
           yield* fs.writeFileString(
             cliPath,
@@ -64,9 +64,7 @@ server.listen(0, "127.0.0.1", () => process.stdout.write(JSON.stringify({ pid: p
             Effect.flatMap(decodeStarted),
           );
           assert.equal(started.pid, child.pid);
-          const script = (yield* captureLauncherFor({ nodeScriptPath: cliPath }))
-            .replace(/^STATE_DIR=.*$/mu, 'STATE_DIR="$T3_TEST_STATE_DIR"')
-            .replace(/^DEFAULT_SERVER_HOME=.*$/mu, 'DEFAULT_SERVER_HOME="$T3_TEST_SERVER_HOME"');
+          const script = yield* captureLauncherFor({ nodeScriptPath: cliPath });
           const runnerContents = script
             .split("cat >\"$RUNNER_NEXT\" <<'SH'\n")[1]
             ?.split("\nSH\n")[0];
@@ -93,10 +91,10 @@ server.listen(0, "127.0.0.1", () => process.stdout.write(JSON.stringify({ pid: p
                 ChildProcess.make("/bin/sh", ["-s", "--", "fixture"], {
                   cwd: fixture,
                   env: {
-                    HOME: serverHome,
+                    HOME: fixture,
                     PATH: `${path.dirname(process.execPath)}:/usr/bin:/bin`,
                     T3_TEST_STATE_DIR: stateDir,
-                    T3_TEST_SERVER_HOME: serverHome,
+                    T3_TEST_SERVER_HOME: fixture,
                   },
                   stdin: Stream.make(new TextEncoder().encode(script)),
                 }),
