@@ -4461,7 +4461,7 @@ it.effect("refuses a worktree in a project whose repository Git cannot use", () 
     });
     const harness = makeHarness({
       git: { repositoryRoot: () => Effect.succeed(null) },
-      isGitRepository: () => Effect.fail(failure),
+      supportsCheckpoints: () => Effect.fail(failure),
     });
     const result = yield* ThreadLaunch.ThreadLaunchService.pipe(
       Effect.flatMap((launches) =>
