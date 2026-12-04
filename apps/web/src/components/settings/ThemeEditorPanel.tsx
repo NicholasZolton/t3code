@@ -1061,7 +1061,7 @@ export function ThemeEditorPanel({
   );
 
   const renderColorFields = () => {
-    const query = roleQuery.trim().toLowerCase();
+    const query = roleQuery.trim().normalize("NFC").toLowerCase();
     const groups = THEME_EDITOR_ROLE_GROUPS.map((group) => ({
       ...group,
       families: searchItems(group.families, query, (family) => [

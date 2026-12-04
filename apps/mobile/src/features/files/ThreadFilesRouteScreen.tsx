@@ -986,7 +986,7 @@ export function ThreadFileScreen(props: ThreadFileRouteScreenProps) {
             .map((action) => ({
               id: action.id,
               title: action.title,
-              icon: "doc.on.doc",
+              icon: action.id === "save-to-library" ? "tray.and.arrow.down" : "doc.on.doc",
               inline: false,
               onPress: action.run,
             }))

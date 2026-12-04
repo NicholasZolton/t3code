@@ -1,13 +1,15 @@
-import { searchItems, SEARCH_SECONDARY_FIELD_WEIGHT } from "@t3tools/shared/weightedSearch";
+import { scopedProjectKey, scopeProjectRef } from "@t3tools/client-runtime/environment";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts";
+import { scoreSearchFields, SEARCH_SECONDARY_FIELD_WEIGHT } from "@t3tools/shared/weightedSearch";
 import { CheckIcon, MessageSquareIcon } from "lucide-react";
-import { T, useGT } from "gt-react";
+import { T, useGT, Var } from "gt-react";
 import { useState } from "react";
 
 import { useProjects, useVisibleThreadShells } from "~/state/entities";
+import { useConnectedEnvironmentIds, useEnvironment } from "~/state/environments";
 import { useThreadSearch } from "~/state/queries";
 
-import { threadLinkMatcher } from "./ThreadLinkPicker.logic";
+import { threadLinkCandidates, threadLinkMatcher } from "./ThreadLinkPicker.logic";
 import { Command, CommandInput, CommandItem, CommandList } from "./ui/command";
 import { PickerRowContent } from "./ui/picker-row-content";
 
@@ -28,42 +30,75 @@ export function ThreadLinkPicker({
   const gt = useGT();
   const threads = useVisibleThreadShells();
   const projects = useProjects();
+  const otherEnvironmentIds = useConnectedEnvironmentIds().filter((id) => id !== environmentId);
+  const environmentLabel = useEnvironment(environmentId)?.label ?? gt`this environment`;
   const [query, setQuery] = useState("");
   // Mounts older settled threads matching the query, which shells may leave out.
-  useThreadSearch([environmentId], query, { titlesOnly: true });
+  const localSearch = useThreadSearch([environmentId], query, { titlesOnly: true });
+  const otherSearch = useThreadSearch(otherEnvironmentIds, query, { titlesOnly: true });
   const projectNames = new Map(
-    projects
-      .filter((project) => project.environmentId === environmentId)
-      .map((project) => [project.id, project.title]),
+    projects.map((project) => [
+      scopedProjectKey(scopeProjectRef(project.environmentId, project.id)),
+      project.title,
+    ]),
   );
-  const eligibleThreads = threads
-    .filter((thread) => thread.environmentId === environmentId && thread.archivedAt === null)
-    .toSorted((a, b) => b.updatedAt.localeCompare(a.updatedAt));
-  const ranked = searchItems(eligibleThreads, query, (thread) => [
-    thread.title,
-    { value: projectNames.get(thread.projectId) ?? "", weight: SEARCH_SECONDARY_FIELD_WEIGHT },
-  ]);
+  const projectNameFor = (thread: ThreadShell) =>
+    projectNames.get(scopedProjectKey(scopeProjectRef(thread.environmentId, thread.projectId)));
   const matches = threadLinkMatcher(query);
-  const seen = new Set(ranked);
-  const candidates = [
-    ...ranked,
-    ...eligibleThreads.filter(
-      (thread) =>
-        !seen.has(thread) && matches(`${thread.title} ${projectNames.get(thread.projectId) ?? ""}`),
-    ),
-  ];
+  const scores = new Map<ThreadShell, number>();
+  const { candidates, matchesElsewhere } = threadLinkCandidates(
+    threads,
+    environmentId,
+    (thread) => {
+      const projectName = projectNameFor(thread) ?? "";
+      const score = scoreSearchFields(
+        [thread.title, { value: projectName, weight: SEARCH_SECONDARY_FIELD_WEIGHT }],
+        query,
+      );
+      if (score === null) return matches(`${thread.title} ${projectName}`);
+      scores.set(thread, score);
+      return true;
+    },
+  );
+  candidates.sort(
+    (a, b) =>
+      (scores.get(a) ?? Number.MAX_SAFE_INTEGER) - (scores.get(b) ?? Number.MAX_SAFE_INTEGER),
+  );
+  // An older match elsewhere only reaches the shells once its environment's search answers.
+  const searchStatus = localSearch.isPending
+    ? gt`Searching…`
+    : localSearch.failed
+      ? gt`Search failed`
+      : otherSearch.isPending && !matchesElsewhere
+        ? gt`Searching…`
+        : null;
   return (
     <Command mode="none" value={query} onValueChange={setQuery} aria-label={gt`Choose a thread`}>
       <CommandInput placeholder={gt`Search threads or projects...`} disabled={pending} />
       <CommandList className="max-h-80 overflow-y-auto">
         {candidates.length === 0 ? (
-          <div className="px-3 py-6 text-center text-sm text-muted-foreground">
-            <T>No active threads found.</T>
+          <div role="status" className="px-3 py-6 text-center text-sm text-muted-foreground">
+            {searchStatus ??
+              (matchesElsewhere ? (
+                query.trim() === "" ? (
+                  <T>
+                    No active threads on <Var>{environmentLabel}</Var>. Threads on other
+                    environments can't be linked here.
+                  </T>
+                ) : (
+                  <T>
+                    No matching active threads on <Var>{environmentLabel}</Var>. Threads on other
+                    environments can't be linked here.
+                  </T>
+                )
+              ) : (
+                <T>No active threads found.</T>
+              ))}
           </div>
         ) : (
           candidates.map((thread) => {
             const linked = isLinked(thread);
-            const projectName = projectNames.get(thread.projectId);
+            const projectName = projectNameFor(thread);
             return (
               <CommandItem
                 key={thread.id}

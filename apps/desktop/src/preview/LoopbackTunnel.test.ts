@@ -15,6 +15,7 @@ import * as Queue from "effect/Queue";
 import * as Result from "effect/Result";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
+import * as Scope from "effect/Scope";
 import * as Sink from "effect/Sink";
 import * as Stream from "effect/Stream";
 
@@ -530,21 +531,37 @@ const hasIpv6Loopback = await new Promise<boolean>((resolve) => {
   probe.listen(0, "::1", () => probe.close(() => resolve(true)));
 });
 
+/** Holds 127.0.0.1:`port` when it is free; does nothing when something already has it. */
+const holdIpv4Port = (port: number) =>
+  Effect.acquireRelease(
+    Effect.promise(
+      () =>
+        new Promise<NodeNet.Server>((resolve) => {
+          const server = NodeNet.createServer();
+          server.once("error", () => resolve(server));
+          server.listen(port, "127.0.0.1", () => resolve(server));
+        }),
+    ),
+    closeServer,
+  );
+
 // Vite listens on ::1 by default on macOS, and Node's default listen is ::.
 it.effect.each(hasIpv6Loopback ? ["127.0.0.1", "::1", "::"] : ["127.0.0.1"])(
   "only ordinary forwards use a free port when the local port is taken on %s",
   (host) =>
     Effect.gen(function* () {
-      const endpoint = yield* listenEndpoint;
-      const tunnel = yield* makeTunnel(
-        `ws://127.0.0.1:${addressPort(endpoint.server)}/api/preview/tunnel`,
-      );
+      const scope = yield* Effect.scope;
       const environmentId = EnvironmentId.make("remote");
       const owner = "pin";
-      const fallback = yield* Effect.scoped(
+      const { fallback, tunnel } = yield* Effect.scoped(
         Effect.gen(function* () {
           const decoy = yield* listenDecoyOn(host);
           const remotePort = addressPort(decoy.server);
+          yield* holdIpv4Port(remotePort);
+          const endpoint = yield* listenEndpoint.pipe(Scope.provide(scope));
+          const tunnel = yield* makeTunnel(
+            `ws://127.0.0.1:${addressPort(endpoint.server)}/api/preview/tunnel`,
+          ).pipe(Scope.provide(scope));
           const target = { environmentId, remotePort };
           const forward = yield* tunnel.forward(target);
           expect(forward.localPort).not.toBe(remotePort);
@@ -554,7 +571,7 @@ it.effect.each(hasIpv6Loopback ? ["127.0.0.1", "::1", "::"] : ["127.0.0.1"])(
           expect(yield* exchange(forward.localPort, Uint8Array.of(6))).toEqual([0xee, 6]);
           expect(endpoint.requests.at(-1)).toBe(`/api/preview/tunnel?port=${remotePort}`);
           expect(decoy.connections()).toBe(0);
-          return forward;
+          return { fallback: forward, tunnel };
         }),
       );
 
