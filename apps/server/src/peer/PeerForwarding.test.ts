@@ -540,11 +540,13 @@ it.effect("a policy lock stops existing links from reading threads or probing pe
       const locked = yield* Layer.build(
         layerLinkingEnvironment(
           laptop,
-          Layer.succeed(
-            ServerSecretStore.ServerSecretStore,
-            Context.get(linking, ServerSecretStore.ServerSecretStore),
-          ),
-          Layer.succeed(SqlClient.SqlClient, Context.get(linking, SqlClient.SqlClient)),
+          {
+            secrets: Layer.succeed(
+              ServerSecretStore.ServerSecretStore,
+              Context.get(linking, ServerSecretStore.ServerSecretStore),
+            ),
+            database: Layer.succeed(SqlClient.SqlClient, Context.get(linking, SqlClient.SqlClient)),
+          },
           ServerSettings.layerTest({ linkedEnvironmentsEnabled: false }, policy),
         ),
       );

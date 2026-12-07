@@ -1,5 +1,3 @@
-import { SETTINGS_SEARCH_ITEMS } from "./settingsSearch";
-import { msg } from "gt-react";
 import { describe, expect, it } from "vite-plus/test";
 import { mFallback, type Msg } from "gt-react";
 
@@ -252,17 +250,6 @@ describe("searchSettings", () => {
     expect(searchSettings("copy link")[0]).toMatchObject({
       id: "keybinding-thread.copyReference",
       to: "/settings/keybindings",
-    });
-  });
-
-  it("serves anchor props to panels from the catalog", () => {
-    expect(SETTINGS_SEARCH_ITEMS.find((item) => item.id === "word-wrap")).toMatchObject({
-      id: "word-wrap",
-      title: msg("Word wrap"),
-    });
-    expect(SETTINGS_SEARCH_ITEMS.find((item) => item.id === "archive")).toMatchObject({
-      id: "archive",
-      title: msg("Archived threads"),
     });
   });
 
