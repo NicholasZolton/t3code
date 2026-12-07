@@ -602,6 +602,8 @@ function groupLabel(
         : resolve(msg("Mentions"));
     case "pull-request":
       return resolve(msg("Pull requests"));
+    case "saved-prompt":
+      return null;
   }
 }
 
@@ -967,7 +969,7 @@ export const ComposerCommandMenu = memo(
         ? providerWorkspaceSnapshotRefresh({ environmentId, instanceId: provider.instanceId, cwd })
         : IDLE_REFRESH,
     );
-    if (props.trigger === null) return null;
+    if (props.trigger === null || props.trigger.kind === "saved-prompt") return null;
     return (
       <MenuPopover
         threadRef={props.threadRef}
