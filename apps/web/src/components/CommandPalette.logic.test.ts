@@ -132,7 +132,7 @@ describe("buildProjectActionItems", () => {
 
     expect(item?.title).toBe("t3dotgg/fleet");
     expect(item?.searchTerms).toEqual(
-      expect.arrayContaining(["t3dotgg/fleet", "fleet", "/Users/theo/Code/p/fleet"]),
+      expect.arrayContaining(["t3dotgg/fleet", "fleet", "Code/p/fleet"]),
     );
     expect(iconTitles).toEqual(["fleet"]);
   });

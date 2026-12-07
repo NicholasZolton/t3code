@@ -238,7 +238,7 @@ server.listen(0, "127.0.0.1", () => {
             port: started.port,
             origin: `http://127.0.0.1:${started.port}`,
           });
-          if (ownership === "managed" || ownership === "discovered") {
+          if (ownership !== "sibling") {
             yield* fs.makeDirectory(runtimeDir);
             yield* fs.writeFileString(runtimePath, runtime);
           }
@@ -282,8 +282,7 @@ server.listen(0, "127.0.0.1", () => {
             assert.isFalse(yield* fs.exists(path.join(stateDir, "port")));
             assert.isFalse(yield* fs.exists(path.join(stateDir, "managed")));
           }
-          if (ownership === "managed" || ownership === "discovered")
-            assert.equal(yield* fs.readFileString(runtimePath), runtime);
+          if (ownership !== "sibling") assert.equal(yield* fs.readFileString(runtimePath), runtime);
 
           yield* fs.remove(holdPath);
           const recovered = yield* launch();
