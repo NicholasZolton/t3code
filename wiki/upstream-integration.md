@@ -13,12 +13,12 @@ verified:
 snapshot:
   at: 2026-12-07T17:10:06+00:00
   fork_main: 609fc5943cd56f4b2f3173400ec2dabb1082611d
-  upstream_main: 653b7aaf0e6f1a8309ad470bcea433936200b3e4
+  upstream_main: 54d2d6da16302a53f009f8fc7ac1f5f953822f81
   shared_baseline: 9f5dc8d7ab9d0bc082cb5c34f5891a9c2093e3c0
   last_main_integration: 609fc5943cd56f4b2f3173400ec2dabb1082611d
   last_main_upstream: 9f5dc8d7ab9d0bc082cb5c34f5891a9c2093e3c0
-  missing_upstream_on_main: 770
-  branch_integration: 271af3849319d510f65ca9f2fef67ff645f2ba38
+  missing_upstream_on_main: 771
+  branch_integration: 3352355efe74d53f9ea071caa599e24f4fdece1f
   missing_upstream_on_branch: 0
 sources:
   - id: november-28-upstream
@@ -453,7 +453,7 @@ sources:
 
 ## December 7 sync
 
-[PR #104](https://github.com/NicholasZolton/t3code/pull/104) brought fork `main` through `9f5dc8d7ab`. The [December 7 candidate](https://github.com/NicholasZolton/t3code/commit/271af3849319d510f65ca9f2fef67ff645f2ba38) includes all 770 subsequent commits through [upstream `653b7aaf0e`](https://github.com/pingdotgg/t3code/commit/653b7aaf0e6f1a8309ad470bcea433936200b3e4). Upstream now manages Tailscale route ownership, repair, and cleanup; the fork still chooses the dev web port and remembers the pairing. The mobile thread feed moved into client-runtime, where the fork supplies the output-rate label.
+[PR #104](https://github.com/NicholasZolton/t3code/pull/104) brought fork `main` through `9f5dc8d7ab`. The [December 7 candidate](https://github.com/NicholasZolton/t3code/commit/3352355efe74d53f9ea071caa599e24f4fdece1f) includes all 771 subsequent commits through [upstream `54d2d6da16`](https://github.com/pingdotgg/t3code/commit/54d2d6da16302a53f009f8fc7ac1f5f953822f81). Upstream now manages Tailscale route ownership, repair, and cleanup; the fork still chooses the dev web port and remembers the pairing. The mobile thread feed moved into client-runtime, where the fork supplies the output-rate label.
 
 ## December 4 sync
 

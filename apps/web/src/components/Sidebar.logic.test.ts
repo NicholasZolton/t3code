@@ -1,3 +1,4 @@
+import { searchThreadList } from "@t3tools/client-runtime/state/thread-list";
 import { threadSearchMatchKey } from "@t3tools/client-runtime/state/thread-search";
 import { presentThreadShell } from "@t3tools/client-runtime/state/models";
 import { threadKey } from "@t3tools/client-runtime/state/entities";
@@ -17,7 +18,6 @@ import {
   ADD_PROJECT_SCOPE_ITEM_VALUE,
   filterSidebarProjectScopeItems,
   reduceSidebarProjectScopeMenuState,
-  searchSidebarThreads,
   shouldCreateNewThreadInCurrentProject,
   resolveScopedNewThreadProjectRef,
   deleteSelectedThreadEntries,
@@ -113,7 +113,7 @@ describe("withoutRemovedCheckout", () => {
   });
 });
 
-describe("searchSidebarThreads", () => {
+describe("searchThreadList", () => {
   const searchThread = (id: string, title: string, latestUserMessageAt: string) => ({
     environmentId: localEnvironmentId,
     id: ThreadId.make(id),
@@ -139,7 +139,7 @@ describe("searchSidebarThreads", () => {
     );
 
   it("ignores content matches for threads outside the sidebar collection", () => {
-    expect(searchSidebarThreads(threads, "work", contentKeys("thread-missing"), now)).toEqual({
+    expect(searchThreadList(threads, "work", contentKeys("thread-missing"), now)).toEqual({
       titleMatches: [threads[0], threads[2], threads[3]],
       contentMatches: [],
     });
@@ -952,5 +952,3 @@ describe("filterSidebarProjectScopeItems", () => {
     expect(filter("project")).toEqual(["p1", "all"]);
   });
 });
-
-describe("filterSidebarV2VisibleThreads", () => {});
