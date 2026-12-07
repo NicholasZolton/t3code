@@ -1,4 +1,5 @@
 import { scopedProjectKey, scopeProjectRef } from "@t3tools/client-runtime/environment";
+import { filterSearchableThreads } from "@t3tools/client-runtime/state/thread-search";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts";
 import { scoreSearchFields, SEARCH_SECONDARY_FIELD_WEIGHT } from "@t3tools/shared/weightedSearch";
 import { CheckIcon, MessageSquareIcon } from "lucide-react";
@@ -47,7 +48,7 @@ export function ThreadLinkPicker({
   const matches = threadLinkMatcher(query);
   const scores = new Map<ThreadShell, number>();
   const { candidates, matchesElsewhere } = threadLinkCandidates(
-    threads,
+    filterSearchableThreads(threads),
     environmentId,
     (thread) => {
       const projectName = projectNameFor(thread) ?? "";

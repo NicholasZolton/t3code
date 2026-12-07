@@ -86,25 +86,6 @@ function Composer(props: {
 }
 
 describe("chat route commands", () => {
-  it("leaves zoom keys to the app unless the focused right panel shows a browser", () => {
-    const { router } = routerAt(CHAT);
-    using stack = new DisposableStack();
-    stack.defer(installChatRouteCommands(router));
-    const panel = document.createElement("div");
-    panel.setAttribute("data-preview-panel-mode", "inline");
-    const pullRequestTab = document.createElement("button");
-    panel.append(pullRequestTab);
-    document.body.append(panel);
-    stack.defer(() => panel.remove());
-    pullRequestTab.focus();
-
-    for (const key of ["=", "+", "-", "0"]) expect(pressMod(key).defaultPrevented).toBe(false);
-
-    const browser = document.createElement("div");
-    browser.setAttribute("data-preview-view", "");
-    panel.append(browser);
-    for (const key of ["=", "+", "-", "0"]) expect(pressMod(key).defaultPrevented).toBe(true);
-  });
   it.each(["normal", "insert", "off"] as const)(
     "opens the new-thread picker from the focused composer with Vim %s",
     async (mode) => {
@@ -173,7 +154,7 @@ describe("chat route commands", () => {
     expect(pressEscape().defaultPrevented).toBe(true);
   });
 
-  it("leaves zoom keys to the app unless the focused right panel shows a browser", () => {
+  it("leaves browser shortcuts to the app unless the focused right panel shows a browser", () => {
     const { router } = routerAt(CHAT);
     using stack = new DisposableStack();
     stack.defer(installChatRouteCommands(router));
@@ -185,12 +166,14 @@ describe("chat route commands", () => {
     stack.defer(() => panel.remove());
     pullRequestTab.focus();
 
-    for (const key of ["=", "+", "-", "0"]) expect(pressMod(key).defaultPrevented).toBe(false);
+    for (const key of ["r", "l", "=", "+", "-", "0"])
+      expect(pressMod(key).defaultPrevented).toBe(false);
 
     const browser = document.createElement("div");
     browser.setAttribute("data-preview-view", "");
     panel.append(browser);
-    for (const key of ["=", "+", "-", "0"]) expect(pressMod(key).defaultPrevented).toBe(true);
+    for (const key of ["r", "l", "=", "+", "-", "0"])
+      expect(pressMod(key).defaultPrevented).toBe(true);
   });
 
   it("leaves Find unclaimed on Diff but routes it to Files and Browser on a thread", () => {
