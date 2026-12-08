@@ -2043,6 +2043,7 @@ export default function DiffPanel({
                     event.preventDefault();
                     collapseVisibleDiffFile();
                   }}
+                  aria-keyshortcuts="Space Shift+Space V"
                   onClickCapture={(event) => {
                     const action = getDiffHeaderClickAction(event.nativeEvent);
                     if (action?.type === "open") openDiffFile(action.filePath);

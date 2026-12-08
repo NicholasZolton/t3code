@@ -6,19 +6,19 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: opencode/gpt-6.2-astra
-  at: 2026-12-07T17:10:06+00:00
+  at: 2026-12-08T17:08:45+00:00
 verified:
   - by: opencode/gpt-6.2-astra
-    at: 2026-12-07T17:10:06+00:00
+    at: 2026-12-08T17:08:45+00:00
 snapshot:
-  at: 2026-12-07T17:10:06+00:00
-  fork_main: 609fc5943cd56f4b2f3173400ec2dabb1082611d
-  upstream_main: 54d2d6da16302a53f009f8fc7ac1f5f953822f81
-  shared_baseline: 9f5dc8d7ab9d0bc082cb5c34f5891a9c2093e3c0
-  last_main_integration: 609fc5943cd56f4b2f3173400ec2dabb1082611d
-  last_main_upstream: 9f5dc8d7ab9d0bc082cb5c34f5891a9c2093e3c0
-  missing_upstream_on_main: 771
-  branch_integration: 3352355efe74d53f9ea071caa599e24f4fdece1f
+  at: 2026-12-08T17:08:45+00:00
+  fork_main: 9c4ca477229764b75ea7d85810c6c2700cfd1fb8
+  upstream_main: 63a6df7dffebcce0af4a7ce0878b9e9f6c09aee8
+  shared_baseline: 54d2d6da16302a53f009f8fc7ac1f5f953822f81
+  last_main_integration: 9c4ca477229764b75ea7d85810c6c2700cfd1fb8
+  last_main_upstream: 54d2d6da16302a53f009f8fc7ac1f5f953822f81
+  missing_upstream_on_main: 172
+  branch_integration: a3e13635c18ae3c47ea632513d690074f039ed8b
   missing_upstream_on_branch: 0
 sources:
   - id: november-28-upstream
@@ -450,6 +450,10 @@ sources:
 ---
 
 # Upstream integration
+
+## December 8 sync
+
+[PR #105](https://github.com/NicholasZolton/t3code/pull/105) brought fork `main` through `54d2d6da16`. The [December 8 candidate](https://github.com/NicholasZolton/t3code/commit/a3e13635c18ae3c47ea632513d690074f039ed8b) includes the next 172 commits through [upstream `63a6df7dff`](https://github.com/pingdotgg/t3code/commit/63a6df7dffebcce0af4a7ce0878b9e9f6c09aee8). Relay delivery and direct paired Android delivery share one alert formatter; a cleared activity card counts as an empty previous card for relay delivery.
 
 ## December 7 sync
 
