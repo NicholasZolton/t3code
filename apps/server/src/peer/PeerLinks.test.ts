@@ -2,7 +2,7 @@ import * as NodeNet from "node:net";
 
 import { NodeHttpServer } from "@effect/platform-node";
 import { type ExecutionEnvironmentDescriptor, OrchestratorMcpFailure } from "@t3tools/contracts";
-import { expect, it } from "@effect/vitest";
+import { expect, it, vi } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
@@ -17,7 +17,6 @@ import * as SqlClient from "effect/sql/SqlClient";
 import * as TestClock from "effect/testing/TestClock";
 import { Tool, Toolkit } from "effect/ai";
 import * as Undici from "undici";
-import { vi } from "vitest";
 import {
   FetchHttpClient,
   HttpClient,
@@ -121,7 +120,7 @@ const linkedSessions = (b: ServedPeer) => b.linkedSessions;
 const TAILNET_ADDRESS = "100.101.102.103";
 
 /**
- * Until the scope closes, this process's fetches to `TAILNET_ADDRESS` reach
+ * Until the scope closes, the peer client's fetches to `TAILNET_ADDRESS` reach
  * loopback on the same port, as Tailscale carries them to B's machine. They
  * keep the address as their Host, which B's sign-in checks.
  */
@@ -139,6 +138,7 @@ const routeTailnetToLoopback = Effect.acquireRelease(
     });
     return vi.spyOn(PeerNameLookup, "makeFetch").mockReturnValue({
       fetch: (input, init) =>
+        // @effect-diagnostics-next-line globalFetch:off - Preserve the peer's Host header while connecting to the local fixture.
         globalThis.fetch(input, Object.assign({}, init, { dispatcher: tailnet })),
       close: () => tailnet.destroy(),
     });
