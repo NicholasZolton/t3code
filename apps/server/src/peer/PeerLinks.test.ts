@@ -17,6 +17,7 @@ import * as SqlClient from "effect/sql/SqlClient";
 import * as TestClock from "effect/testing/TestClock";
 import { Tool, Toolkit } from "effect/ai";
 import * as Undici from "undici";
+import { vi } from "vitest";
 import {
   FetchHttpClient,
   HttpClient,
@@ -126,7 +127,6 @@ const TAILNET_ADDRESS = "100.101.102.103";
  */
 const routeTailnetToLoopback = Effect.acquireRelease(
   Effect.sync(() => {
-    const previous = Undici.getGlobalDispatcher();
     const tailnet = new Undici.Agent({
       connect: (options, callback) => {
         const socket = NodeNet.connect({
@@ -137,13 +137,13 @@ const routeTailnetToLoopback = Effect.acquireRelease(
         socket.once("error", (error) => callback(error, null));
       },
     });
-    Undici.setGlobalDispatcher(tailnet);
-    return { previous, tailnet };
+    return vi.spyOn(PeerNameLookup, "makeFetch").mockReturnValue({
+      fetch: (input, init) =>
+        globalThis.fetch(input, Object.assign({}, init, { dispatcher: tailnet })),
+      close: () => tailnet.destroy(),
+    });
   }),
-  ({ previous, tailnet }) =>
-    Effect.sync(() => Undici.setGlobalDispatcher(previous)).pipe(
-      Effect.andThen(Effect.promise(() => tailnet.destroy())),
-    ),
+  (spy) => Effect.sync(() => spy.mockRestore()),
 );
 
 /** Another environment on a socket of its own, answering as `descriptor`. */
@@ -676,8 +676,8 @@ it.effect(
     Effect.scoped(
       Effect.gen(function* () {
         const b = yield* serveB(box);
-        const a = yield* makeA(laptop, { tailnet: [TAILNET_ADDRESS] });
         yield* routeTailnetToLoopback;
+        const a = yield* makeA(laptop, { tailnet: [TAILNET_ADDRESS] });
         const tailnetUrl = `http://${TAILNET_ADDRESS}:${new URL(b.url).port}`;
         const pairing = yield* b.auth.issuePairingCredential();
         const linked = yield* a.links.link({
