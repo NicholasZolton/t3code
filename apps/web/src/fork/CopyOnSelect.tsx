@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 
-import { useClientSettings } from "../hooks/useSettings";
+import { writeTextToClipboard } from "../hooks/useCopyToClipboard";
+import { getClientSettings, useClientSettings } from "../hooks/useSettings";
 import { useOwnerWindow } from "../lib/ownerWindow";
 
 function selectedText(doc: Document) {
@@ -69,4 +70,10 @@ export function CopyOnSelect() {
     };
   }, [enabled, view]);
   return null;
+}
+
+export function copyTerminalSelection(terminal: { getSelection(): string }) {
+  if (!getClientSettings().copyOnSelect) return;
+  const text = terminal.getSelection();
+  if (text) void writeTextToClipboard(text).catch(() => {});
 }

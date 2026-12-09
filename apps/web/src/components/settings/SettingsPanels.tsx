@@ -101,6 +101,7 @@ import { Button } from "../ui/button";
 import { DraftInput } from "../ui/draft-input";
 import { Input } from "../ui/input";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
+import { CopyOnSelectSetting } from "../../fork/CopyOnSelectSetting";
 import { Switch } from "../ui/switch";
 import { ScopedSwitch } from "./ScopedSwitch";
 import { stackedThreadToast, toastManager } from "../ui/toast";
@@ -1164,24 +1165,7 @@ export function GeneralSettingsPanel() {
       </SettingsSection>
 
       <SettingsSection id="display" title={gt`Display`}>
-        <SettingsRow
-          {...setting("copy-on-select")}
-          resetAction={
-            !settings.copyOnSelect ? (
-              <SettingResetButton
-                ariaLabel={gt`Reset to default`}
-                onClick={() => updateSettings({ copyOnSelect: true })}
-              />
-            ) : null
-          }
-          control={
-            <Switch
-              checked={settings.copyOnSelect}
-              onCheckedChange={(checked) => updateSettings({ copyOnSelect: checked })}
-              aria-label={gt`Copy highlighted text to clipboard`}
-            />
-          }
-        />
+        <CopyOnSelectSetting />
         <SettingsRow
           {...setting("language")}
           description={<T>System default follows your browser or OS language.</T>}

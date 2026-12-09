@@ -83,7 +83,8 @@ import {
 } from "../types";
 import { readLocalApi } from "~/localApi";
 import { confirmTerminalClose } from "~/lib/terminalCloseConfirm";
-import { getClientSettings, useClientSettings } from "../hooks/useSettings";
+import { copyTerminalSelection } from "../fork/CopyOnSelect";
+import { useClientSettings } from "../hooks/useSettings";
 import { getFileMetadataQueryAtom } from "../hooks/useFileMetadata";
 import { FileMetadataThreadContext } from "../hooks/FileMetadataThreadProvider";
 import { useLocalStorage } from "../hooks/useLocalStorage";
@@ -769,11 +770,7 @@ function TerminalSessionViewport({
         onBinary: (data) => void sendTerminalInput(data, m(msg("Terminal write failed")), "binary"),
         onReply: (data) => void sendTerminalInput(data, m(msg("Terminal write failed")), "reply"),
         onResize: (cols, rows) => void resizeTerminal(cols, rows),
-        onSelectionComplete: () => {
-          if (!getClientSettings().copyOnSelect) return;
-          const text = terminalRef.current?.getSelection();
-          if (text) void writeTextToClipboard(text).catch(() => {});
-        },
+        onSelectionComplete: copyTerminalSelection,
         onSelectionChange: () => {},
         beforeKey: (event) => handleBeforeKey(event),
         onLinkActivate: (text, event) => handleLinkActivate(text, event),
