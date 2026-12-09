@@ -24,6 +24,10 @@ Turn on **Settings → Appearance → Render math** (per device) to render LaTeX
 - Currency like `$5 and $10` stays plain text; use `\$` to escape other literal dollar signs.
 - Copying a formula or exporting a table preserves the raw TeX. The composer and sent prompts do not typeset math.
 
+## Right panel width
+
+On web and desktop, choose **Settings → Appearance → Right panel width → 50%** to open pull requests and other right-panel tabs at half the window width when space allows. You can still drag the divider for the current session. Choose **Remember last width** to keep your dragged width the next time you open the panel.
+
 ## Motion
 
 Sidebars, the right panel, and the terminal drawer open immediately by default. Adjust **Settings → Appearance → Panel animations** (0–400 ms) to enable transitions, unless OS reduced motion is enabled.

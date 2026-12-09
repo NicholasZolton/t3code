@@ -416,6 +416,12 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("wide full width column layout messages composer monitor")],
   },
   {
+    id: "right-panel-width",
+    title: msg("Right panel width"),
+    to: "/settings/appearance",
+    searchTerms: [msg("sidebar pull request PR split")],
+  },
+  {
     id: "html-preview-width",
     title: msg("HTML preview width"),
     to: "/settings/appearance",
