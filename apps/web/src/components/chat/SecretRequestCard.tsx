@@ -335,6 +335,7 @@ function SecretRequestField(props: {
         ref={inputRef}
         id={props.id}
         // A CSS-masked text field still exposes its value to screen readers.
+        data-private-selection={input.secret || undefined}
         type={masked ? "password" : "text"}
         autoComplete="off"
         autoCorrect="off"

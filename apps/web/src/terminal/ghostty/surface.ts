@@ -552,6 +552,7 @@ export interface GhosttyTerminalSurfaceOptions {
   /** The terminal's own answers to queries from the PTY (DA, DSR, DECRQM), never typed input. */
   readonly onReply: (data: string) => void;
   readonly onResize: (cols: number, rows: number) => void;
+  readonly onSelectionComplete?: (terminal: GhosttyTerminalSurface) => void;
   readonly onSelectionChange: () => void;
   readonly beforeKey: (event: KeyboardEvent) => boolean;
   readonly onLinkActivate: (text: string, event: MouseEvent) => void;
@@ -1073,6 +1074,7 @@ export class GhosttyTerminalSurface {
     this.selectionBase = null;
     this.setSelectionAutoscroll(0);
     this.options.onSelectionChange();
+    this.options.onSelectionComplete?.(this);
     this.forceFullRender = true;
     this.requestRender();
   }
@@ -1808,6 +1810,9 @@ export class GhosttyTerminalSurface {
     if (!isTerminalPrimaryPress(event)) return;
     if (!this.selectionMoved && this.selectionMode === "cell") {
       this.clearSelection();
+    }
+    if (event.type === "pointerup") {
+      this.options.onSelectionComplete?.(this);
     }
     this.options.onSelectionChange();
   };
