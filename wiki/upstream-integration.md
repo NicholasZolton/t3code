@@ -5,20 +5,20 @@ description: Main and branch integration boundaries and fork compatibility excep
 tags: [upstream, fork, integration]
 status: stable
 generated:
-  by: opencode/gpt-6.2-sol
-  at: 2026-12-09T08:01:50+00:00
+  by: opencode/gpt-6.2-astra
+  at: 2026-12-09T17:05:53+00:00
 verified:
   - by: opencode/gpt-6.2-astra
-    at: 2026-12-08T17:08:45+00:00
+    at: 2026-12-09T17:05:53+00:00
 snapshot:
-  at: 2026-12-08T17:08:45+00:00
-  fork_main: 9c4ca477229764b75ea7d85810c6c2700cfd1fb8
-  upstream_main: 63a6df7dffebcce0af4a7ce0878b9e9f6c09aee8
-  shared_baseline: 54d2d6da16302a53f009f8fc7ac1f5f953822f81
-  last_main_integration: 9c4ca477229764b75ea7d85810c6c2700cfd1fb8
-  last_main_upstream: 54d2d6da16302a53f009f8fc7ac1f5f953822f81
-  missing_upstream_on_main: 172
-  branch_integration: a3e13635c18ae3c47ea632513d690074f039ed8b
+  at: 2026-12-09T17:05:53+00:00
+  fork_main: 1d8e5e6c5d9366921bcb3295310befb8365f6806
+  upstream_main: 3afb99af907c177ba5af3330210ffd23f14dbd0b
+  shared_baseline: 63a6df7dffebcce0af4a7ce0878b9e9f6c09aee8
+  last_main_integration: 5e6e86ca26e53ff9bab7ec8796f7140369d291ce
+  last_main_upstream: 63a6df7dffebcce0af4a7ce0878b9e9f6c09aee8
+  missing_upstream_on_main: 271
+  branch_integration: 9a3d4c62aef5aadbc1d3461293d1830ac94026c1
   missing_upstream_on_branch: 0
 sources:
   - id: november-28-upstream
@@ -444,6 +444,10 @@ sources:
 ---
 
 # Upstream integration
+
+## December 9 sync
+
+[PR #106](https://github.com/NicholasZolton/t3code/pull/106) brought fork `main` through `63a6df7dff`. The [December 9 candidate](https://github.com/NicholasZolton/t3code/commit/9a3d4c62aef5aadbc1d3461293d1830ac94026c1) merges 271 commits through [upstream `3afb99af90`](https://github.com/pingdotgg/t3code/commit/3afb99af907c177ba5af3330210ffd23f14dbd0b). Live Activities and paired Android notifications now use the same expiry calculation. The fork retains its viewed-file shortcut alongside upstream’s keyboard scrolling.
 
 ## December 8 sync
 

@@ -2,6 +2,8 @@
 
 ## 2026-12-09
 
+- Verified PR #106 on `main` and recorded the [December 9 sync candidate](upstream-integration.md#december-9-sync).
+
 - Recorded the [retirement of Vim, Crit, and the separate worktree prefix](upstream-integration.md#retired-vim-crit-and-worktree-prefix-customizations).
 
 ## 2026-12-08
