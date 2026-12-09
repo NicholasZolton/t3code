@@ -856,6 +856,12 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("notification toast popup completion input approval failure")],
   },
   {
+    id: "copy-on-select",
+    title: msg("Copy highlighted text to clipboard"),
+    to: "/settings/general",
+    searchTerms: ["automatic copy on selection"],
+  },
+  {
     id: "language",
     title: msg("Language"),
     to: "/settings/general",

@@ -1,3 +1,4 @@
+import { CopyOnSelect } from "../fork/CopyOnSelect";
 import { useAtomValue } from "@effect/atom-react";
 import { threadKey } from "@t3tools/client-runtime/state/entities";
 import type { ScopedThreadRef } from "@t3tools/contracts";
@@ -97,6 +98,7 @@ function ThreadPopoutWindow({ popout }: { readonly popout: ThreadPopout }) {
       {/* React moves a title to the head of the document it is drawn in: the native window's name. */}
       <title>{shell?.title}</title>
       <OwnerWindowContext value={popout.window}>
+        <CopyOnSelect />
         <PortalContainerContext value={popout.popups}>
           <SharedTooltipProvider>
             <BackgroundThreadContext value>
