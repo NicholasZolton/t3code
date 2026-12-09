@@ -4,7 +4,6 @@ import * as TerminalManager from "../terminal/Manager.ts";
 import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
 import {
   CommandId,
-  DEFAULT_WORKTREE_BRANCH_PREFIX,
   type ChatAttachment,
   type MessageId,
   type ModelSelection,
@@ -45,15 +44,15 @@ import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
-import { formatGeneratedBranchName, isTemporaryWorktreeBranch } from "@t3tools/shared/git";
+import {
+  buildTemporaryWorktreeBranchName,
+  flattenTemporaryWorktreeBranchName,
+  formatGeneratedBranchName,
+  isTemporaryWorktreeBranch,
+} from "@t3tools/shared/git";
 
 import * as CheckpointStore from "../checkpointing/CheckpointStore.ts";
 import * as GitWorkflow from "../git/GitWorkflowService.ts";
-import {
-  buildConfiguredWorktreeBranchName,
-  flattenConfiguredWorktreeBranchName,
-  isConfiguredWorktreeBranch,
-} from "../workspace/worktreeBranchNames.ts";
 import type * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
 import { parseGitCloneProgressLine } from "../project/gitCloneProgress.ts";
 import * as ProjectService from "../project/ProjectService.ts";
@@ -737,19 +736,12 @@ const make = Effect.gen(function* () {
       );
 
       const requestedBranch = input.workspaceStrategy.branch;
-      const temporaryBranchPrefix = yield* serverSettings.getSettings.pipe(
-        Effect.map((settings) => settings.worktreeBranchPrefix),
-        Effect.orElseSucceed(() => DEFAULT_WORKTREE_BRANCH_PREFIX),
-      );
       const generatedTemporaryBranch =
         input.workspaceStrategy.type === "worktree" && requestedBranch === undefined;
       let branch: string | null;
       if (generatedTemporaryBranch) {
         const uuid = yield* randomUuidV4;
-        branch = buildConfiguredWorktreeBranchName(
-          () => uuid.replaceAll("-", ""),
-          temporaryBranchPrefix,
-        );
+        branch = buildTemporaryWorktreeBranchName(() => uuid.replaceAll("-", ""));
         const settings = yield* serverSettings.getSettings.pipe(
           Effect.map((settings) => resolveProjectSettings(settings, input.projectId).settings),
           Effect.orElseSucceed(() => null),
@@ -862,7 +854,7 @@ const make = Effect.gen(function* () {
         if (
           branch !== null &&
           projectIsRepository &&
-          (generatedTemporaryBranch || isConfiguredWorktreeBranch(branch, temporaryBranchPrefix))
+          (generatedTemporaryBranch || isTemporaryWorktreeBranch(branch))
         ) {
           const parts = branch.split("/");
           for (let depth = 1; depth < parts.length; depth++) {
@@ -876,7 +868,7 @@ const make = Effect.gen(function* () {
             ) {
               branch = generatedTemporaryBranch
                 ? branch.replaceAll("/", "-")
-                : flattenConfiguredWorktreeBranchName(branch);
+                : flattenTemporaryWorktreeBranchName(branch);
               break;
             }
           }
@@ -1030,7 +1022,7 @@ const make = Effect.gen(function* () {
         worktreePath !== null &&
         branch !== null &&
         initialMessage !== undefined &&
-        (generatedTemporaryBranch || isConfiguredWorktreeBranch(branch, temporaryBranchPrefix))
+        (generatedTemporaryBranch || isTemporaryWorktreeBranch(branch))
       ) {
         const oldBranch = branch;
         const worktreeCwd = worktreePath;

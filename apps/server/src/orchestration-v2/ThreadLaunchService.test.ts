@@ -1080,41 +1080,6 @@ function scratchHarness({ scratch = true }: { readonly scratch?: boolean } = {})
   };
 }
 
-it.effect.each(["t3", "NicholasZolton"])(
-  "flattens temporary worktrees when the %s namespace is blocked",
-  (prefix) =>
-    Effect.gen(function* () {
-      const harness = makeHarness({
-        serverSettings: { worktreeBranchPrefix: prefix },
-        hasCommit: (input) => Effect.succeed(input.refName === `refs/heads/${prefix}`),
-        createWorktree: (input) =>
-          Effect.succeed({
-            worktree: { path: "/repo-worktrees/temp", refName: input.newRefName, headSha: "abc" },
-          } as never),
-      });
-      yield* Effect.gen(function* () {
-        const launches = yield* ThreadLaunch.ThreadLaunchService;
-        const launched = yield* launches.launch(
-          launchInput({
-            command: "command:launch:blocked-namespace",
-            thread: "thread:launch:blocked-namespace",
-            message: "Build the feature",
-            workspace: { type: "worktree", baseRef: "main", branch: `${prefix}/abcd1234` },
-          }),
-        );
-        yield* preparationSettled(launched.threadId);
-        assert.equal(
-          harness.createWorktree.mock.calls[0]?.[0]?.newRefName,
-          `${prefix.toLowerCase()}-abcd1234`,
-        );
-        assert.equal(
-          harness.renameBranch.mock.calls[0]?.[0]?.oldBranch,
-          `${prefix.toLowerCase()}-abcd1234`,
-        );
-      }).pipe(Effect.provide(harness.layer));
-    }),
-);
-
 const worktreeStrategy = { type: "worktree", baseRef: "main", startFromOrigin: true } as const;
 
 /** Settles once preparation releases the run, or fails it. */

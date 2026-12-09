@@ -910,18 +910,6 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("composer rich text tiptap bold italic markdown styled wysiwyg")],
   },
   {
-    id: "composer-vim",
-    title: msg("Vim keybindings"),
-    to: "/settings/chat",
-    searchTerms: ["nvim neovim modal editing chatbox keyboard"],
-  },
-  {
-    id: "composer-vim-clipboard",
-    title: msg("Vim system clipboard"),
-    to: "/settings/chat",
-    searchTerms: ["nvim neovim vim yank paste register copy"],
-  },
-  {
     id: "send-shortcut",
     title: msg("Send shortcut"),
     to: "/settings/chat",
@@ -1001,13 +989,6 @@ const SETTINGS_SEARCH_ITEMS = [
     to: "/settings/threads",
     scope: "environment-defaults",
     searchTerms: ["hierarchy nested folders project configuration opencode"],
-  },
-  {
-    id: "worktree-branch-prefix",
-    title: msg("Worktree branch prefix"),
-    to: "/settings/threads",
-    scope: "environment-defaults",
-    searchTerms: ["git branch name namespace temporary worktree"],
   },
   {
     id: "start-from-origin",

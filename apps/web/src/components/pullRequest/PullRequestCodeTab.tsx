@@ -38,7 +38,6 @@ import {
   ChevronDownIcon,
   ChevronRightIcon,
   Columns2Icon,
-  ExternalLinkIcon,
   FlaskConicalOffIcon,
   FolderTreeIcon,
   InfoIcon,
@@ -76,7 +75,6 @@ import {
 } from "~/fork/pullRequestDiffViewedShortcut";
 import { observeIntersection } from "~/lib/observeIntersection";
 import { useLocalStorage } from "~/hooks/useLocalStorage";
-import { useOpenInCrit } from "~/hooks/useOpenInCrit";
 import { useStableCallback } from "~/hooks/useStableCallback";
 import { useClientSettings, updateClientSettings } from "~/hooks/useSettings";
 import { useRenderedAppearance } from "~/hooks/useTheme";
@@ -667,7 +665,6 @@ function PullRequestCodeTab({
     reportFailure: false,
   });
   const getDiffFileContents = useAtomCommand(pullRequestEnvironment.diffFileContents);
-  const { open: openInCrit, disabled: critDisabled } = useOpenInCrit(environmentId);
 
   const viewedFilesStore = detail.capabilities.viewedFiles;
   const filesViewed = usePullRequestFilesViewed({
@@ -1495,8 +1492,6 @@ function PullRequestCodeTab({
     </div>
   );
 
-  const critProvider: "github" | "gitlab" | null =
-    detail.provider === "github" ? "github" : detail.provider === "gitlab" ? "gitlab" : null;
   const scopeLabel = selectedCommit ? selectedCommit.messageHeadline : gt`All commits`;
   const reportedFileCount = selectedCommit ? selectedCommit.changedFiles : detail.changedFiles;
   const scopeFileCount = hideTestFiles ? 0 : (reportedFileCount ?? 0);
@@ -1736,35 +1731,6 @@ function PullRequestCodeTab({
         </PullRequestMetaLine>
       </div>
       <div className="flex shrink-0 items-center gap-1">
-        {critProvider !== null && (commit === null || selectedCommit !== undefined) ? (
-          <SharedTooltipTrigger
-            label={gt`Open in Crit`}
-            side="top"
-            render={
-              <Button
-                type="button"
-                size="icon-sm"
-                variant="ghost"
-                aria-label={gt`Open in Crit`}
-                disabled={critDisabled}
-                onClick={() =>
-                  void openInCrit({
-                    cwd: detail.workspaceRoot,
-                    scope: {
-                      kind: "pull-request",
-                      provider: critProvider,
-                      url: detail.url,
-                      number: detail.number,
-                      ...(selectedCommit ? { commit: selectedCommit.oid } : {}),
-                    },
-                  })
-                }
-              />
-            }
-          >
-            <ExternalLinkIcon className="size-3.5" />
-          </SharedTooltipTrigger>
-        ) : null}
         <DropdownMenu>
           <SharedTooltipTrigger
             render={

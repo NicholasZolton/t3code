@@ -13735,11 +13735,6 @@
   "bfe26ebd9eb97d4f": "Default",
   "ccbbc3e6068263d0": "Group by project",
   "229bb327e4229374": "Keep each project's worktrees under its own folder.",
-  "3bca9688718b5015": "Worktree branch prefix",
-  "1535e193ef451239": "Namespace for new temporary and generated branches.",
-  "322b39d37c7099cd": ["Invalid ", ["label"]],
-  "64b7b75994a9ca92": "Use an absolute path or a path beginning with \"~/\".",
-  "da96af70eb09a40f": "Use Git-safe branch segments without a trailing slash.",
   "ea57be55e96f85a9": [
     ["label"],
     ": Update T3 Code on this environment to save worktree settings."

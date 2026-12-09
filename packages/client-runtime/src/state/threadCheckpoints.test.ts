@@ -58,38 +58,6 @@ function message(
 }
 
 describe("deriveThreadCheckpointSummaries", () => {
-  it("uses only the ready previous checkpoint from the same scope as the review base", () => {
-    const baseline = checkpoint("baseline", {
-      runId: null,
-      appRunOrdinal: null,
-      ordinalWithinScope: 0,
-    });
-    const missing = checkpoint("missing", {
-      ordinalWithinScope: 2,
-      appRunOrdinal: 2,
-      status: "missing",
-    });
-    const foreign = checkpoint("foreign", {
-      scopeId: CheckpointScopeId.make("other-scope"),
-      ordinalWithinScope: 2,
-    });
-    const summaries = deriveThreadCheckpointSummaries({
-      checkpoints: [
-        baseline,
-        checkpoint("first"),
-        missing,
-        foreign,
-        checkpoint("third", { ordinalWithinScope: 3, appRunOrdinal: 3 }),
-      ],
-      messages: [],
-    });
-    expect(summaries.map((summary) => summary.previousCheckpointRef)).toEqual([
-      baseline.ref,
-      CheckpointRef.make("ref-first"),
-      undefined,
-      undefined,
-    ]);
-  });
   it("preserves checkpoint order, status, file references and ISO dates while filtering null keys", () => {
     const files = Object.freeze([
       { path: "src/one.ts", kind: "modified", additions: 10, deletions: 2 },

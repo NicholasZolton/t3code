@@ -481,7 +481,6 @@ const PersistedResponseStreamingMode = Schema.Union([
 );
 const PersistedServerSettings = Schema.Struct({
   ...ServerSettings.fields,
-  branchNamePrefix: Schema.optionalKey(Schema.String),
   worktreesDirectory: Schema.optionalKey(Schema.String),
   worktreeDirectory: Schema.optionalKey(Schema.String),
   responseStreamingMode: PersistedResponseStreamingMode.pipe(
@@ -610,6 +609,18 @@ function readInstanceBinaryPaths(file: unknown): unknown {
   return { ...file, providerInstances };
 }
 
+/** Preserve a saved fork prefix without keeping the old setting on the wire. */
+function readLegacyWorktreeBranchPrefix(file: unknown): unknown {
+  if (
+    !Predicate.isObject(file) ||
+    file.branchNamePrefix !== undefined ||
+    typeof file.worktreeBranchPrefix !== "string"
+  ) {
+    return file;
+  }
+  return { ...file, branchNamePrefix: file.worktreeBranchPrefix };
+}
+
 /**
  * A settings file as the server reads it: its settings, or the defaults when the file or its
  * legacy fields are rejected, with the cause. Pure, so the CLI reads files as the server does.
@@ -622,7 +633,11 @@ function decodeSettingsFile(
   const decoded = Exit.isFailure(parsed)
     ? parsed
     : decodePersistedServerSettingsExit(
-        managed.withDefaults(readInstanceBinaryPaths(readMcpServerSnippets(parsed.value))),
+        managed.withDefaults(
+          readLegacyWorktreeBranchPrefix(
+            readInstanceBinaryPaths(readMcpServerSnippets(parsed.value)),
+          ),
+        ),
       );
   const legacy = decodeLegacyProviderSettingsJsonExit(raw);
   const failure = Exit.isFailure(decoded)
@@ -634,7 +649,6 @@ function decodeSettingsFile(
     Exit.isSuccess(decoded) && failure === undefined
       ? {
           ...decoded.value,
-          branchNamePrefix: decoded.value.branchNamePrefix ?? decoded.value.worktreeBranchPrefix,
           worktreesDirectory:
             decoded.value.worktreesDirectory ?? decoded.value.worktreeDirectory ?? "",
         }
@@ -996,13 +1010,7 @@ const make = Effect.gen(function* () {
 
   const writeSettingsAtomically = Effect.fnUntraced(
     function* (settings: ServerSettings) {
-      const stripped = {
-        ...stripDefaultServerSettings(settings, managed.defaults),
-        // An explicit default must outrank a saved legacy temporary prefix on reload.
-        ...(settings.worktreeBranchPrefix !== DEFAULT_SERVER_SETTINGS.worktreeBranchPrefix
-          ? { branchNamePrefix: settings.branchNamePrefix }
-          : {}),
-      };
+      const stripped = stripDefaultServerSettings(settings, managed.defaults);
       const sparseSettingsJson = yield* encodeServerSettingsJson(
         managed.keepStored === undefined
           ? stripped

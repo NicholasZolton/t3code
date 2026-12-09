@@ -498,7 +498,7 @@ describe("scoped settings writes", () => {
   it("reports an older environment that acknowledges a worktree setting without saving it", async () => {
     const patch = {
       worktreesDirectory: "~/.herdr/worktrees",
-      worktreeBranchPrefix: "NicholasZolton",
+      worktreeProjectFolders: false,
     };
     const persistServer = vi
       .fn()

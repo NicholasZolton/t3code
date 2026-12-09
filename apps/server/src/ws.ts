@@ -1,5 +1,4 @@
 import { resolveSavedPromptEnvironment } from "./savedPromptEnvironment.ts";
-import * as CritManager from "./process/CritManager.ts";
 import {
   AgentToolsListError,
   GitCommandError,
@@ -2114,7 +2113,6 @@ export const layerWsRpc = (
       const featureFlags = yield* FeatureFlags.FeatureFlags;
       const environmentTheme = yield* EnvironmentTheme.EnvironmentThemeService;
       const externalLauncher = yield* ExternalLauncher.ExternalLauncher;
-      const critManager = yield* CritManager.CritManager;
       const remoteOpenTargets = yield* RemoteOpenTargets.RemoteOpenTargets;
       const directEndpoints = yield* DirectEndpoints.DirectEndpoints;
       const gitWorkflow = yield* GitWorkflowService.GitWorkflowService;
@@ -2540,7 +2538,6 @@ export const layerWsRpc = (
             ? {}
             : { managedPolicy: serverSettings.managedPolicy }),
           shellResumeCompletionMarker: true,
-          shellForwardCritReview: true,
           shellThreadFamilies: true,
           threadLinkMetadata: true,
           shellOlderSettled: true,
@@ -2671,8 +2668,6 @@ export const layerWsRpc = (
           const settings = yield* serverSettings.getSettings;
           return resolveSavedPromptEnvironment(settings, name, process.env);
         }),
-        [WS_METHODS.shellOpenInCrit]: (input) => critManager.open(input),
-        [WS_METHODS.shellForwardCritReview]: (input) => critManager.forward(input),
         [WS_METHODS.issuesList]: (input) => issues.list(input),
         [WS_METHODS.issuesDetail]: (input) => issues.detail(input),
         [WS_METHODS.issuesComments]: (input) => issues.comments(input),
@@ -4735,7 +4730,6 @@ export const layer = Layer.unwrap(
     const providerMaintenanceRunner = yield* ProviderMaintenanceRunner.ProviderMaintenanceRunner;
     const npmRelease = yield* NpmRelease.NpmRelease;
     const pullRequests = yield* PullRequestService.PullRequestService;
-    const critManager = yield* CritManager.CritManager;
     const issues = yield* IssueService.IssueService;
     const threadIssues = yield* ThreadIssueService.ThreadIssueService;
     const issueTrackers = yield* IssueTrackerConnections.IssueTrackerConnections;
@@ -4829,7 +4823,6 @@ export const layer = Layer.unwrap(
               Layer.provide(DefectReporter.layer),
               Layer.provide(AcpRegistrySessions.layer),
               Layer.provide(Layer.succeed(SqlClient.SqlClient, sql)),
-              Layer.provide(Layer.succeed(CritManager.CritManager, critManager)),
               // Installs outlive the connection that started them and lock across clients.
               Layer.provide(
                 Layer.succeed(
@@ -4912,4 +4905,4 @@ export const layer = Layer.unwrap(
       ),
     );
   }),
-).pipe(Layer.provide(CritManager.layer), Layer.provide(NpmRelease.layer));
+).pipe(Layer.provide(NpmRelease.layer));

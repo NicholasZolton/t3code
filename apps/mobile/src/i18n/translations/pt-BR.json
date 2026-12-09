@@ -13938,11 +13938,6 @@
   "bfe26ebd9eb97d4f": "Padrão",
   "ccbbc3e6068263d0": "Grupo por projeto",
   "229bb327e4229374": "Mantenha as árvores de trabalho de cada projeto sob sua própria pasta.",
-  "3bca9688718b5015": "Prefixo de ramo de árvore de trabalho",
-  "1535e193ef451239": "Espaço de nomes para novos ramos temporários e gerados.",
-  "322b39d37c7099cd": [["label"], " inválidos."],
-  "64b7b75994a9ca92": "Use um caminho absoluto ou um caminho começando com \"~/\".",
-  "da96af70eb09a40f": "Use segmentos de filial Git-seguros sem um corte posterior.",
   "ea57be55e96f85a9": [
     ["label"],
     "Actualização T3 Code  neste ambiente para salvar configurações de árvore de trabalho."

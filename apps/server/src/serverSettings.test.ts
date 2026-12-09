@@ -135,24 +135,28 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
         assert.equal((yield* service.getSettings).worktreesDirectory, "");
       }).pipe(Effect.provide(layerServerSettings())),
   );
-  it.effect("carries a legacy worktree prefix into upstream branch naming", () =>
-    Effect.gen(function* () {
-      const config = yield* ServerConfig.ServerConfig;
-      const fs = yield* FileSystem.FileSystem;
-      const service = yield* ServerSettingsModule.ServerSettingsService;
-      yield* fs.writeFileString(config.settingsPath, '{"worktreeBranchPrefix":"NicholasZolton"}');
-      assert.equal((yield* service.getSettings).branchNamePrefix, "NicholasZolton");
-      yield* service.updateSettings({ worktreeBranchPrefix: "custom" });
-      assert.equal((yield* service.getSettings).branchNamePrefix, "custom");
-      yield* service.updateSettings({ branchNamePrefix: "new", worktreeBranchPrefix: "old" });
-      assert.equal((yield* service.getSettings).branchNamePrefix, "new");
-      yield* service.updateSettings({ branchNamePrefix: "t3code" });
-      assert.equal(
-        (yield* decodeServerSettingsJson(yield* fs.readFileString(config.settingsPath)))
-          .branchNamePrefix,
-        "t3code",
-      );
-    }).pipe(Effect.provide(layerServerSettings())),
+  it.effect.each([
+    { input: { worktreeBranchPrefix: "nicholas" }, expected: "nicholas" },
+    { input: { worktreeBranchPrefix: "nicholas", branchNamePrefix: "" }, expected: "" },
+  ])(
+    "uses the old worktree prefix only when no upstream prefix is saved: %j",
+    ({ input, expected }) =>
+      Effect.gen(function* () {
+        const config = yield* ServerConfig.ServerConfig;
+        const fs = yield* FileSystem.FileSystem;
+        const service = yield* ServerSettingsModule.ServerSettingsService;
+        yield* fs.writeFileString(config.settingsPath, JSON.stringify(input));
+        assert.equal((yield* service.getSettings).branchNamePrefix, expected);
+        yield* service.updateSettings({
+          branchNamePrefix: DEFAULT_SERVER_SETTINGS.branchNamePrefix,
+        });
+        const saved = yield* fs.readFileString(config.settingsPath);
+        assert.equal(
+          (yield* decodeServerSettingsJson(saved)).branchNamePrefix,
+          DEFAULT_SERVER_SETTINGS.branchNamePrefix,
+        );
+        assert.notInclude(saved, "worktreeBranchPrefix");
+      }).pipe(Effect.provide(layerServerSettings())),
   );
   it.effect("persists and broadcasts model preferences to other connected clients", () =>
     Effect.scoped(

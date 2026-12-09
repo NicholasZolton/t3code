@@ -605,12 +605,6 @@ export function useSettingsRestore(onRestored?: () => void) {
     ...(settings.composerRichTextEnabled !== DEFAULT_UNIFIED_SETTINGS.composerRichTextEnabled
       ? [gt`Rich text composer`]
       : []),
-    ...(settings.composerVimEnabled !== DEFAULT_UNIFIED_SETTINGS.composerVimEnabled
-      ? ["Vim keybindings"]
-      : []),
-    ...(settings.composerVimSystemClipboard !== DEFAULT_UNIFIED_SETTINGS.composerVimSystemClipboard
-      ? ["Vim system clipboard"]
-      : []),
     ...(settings.sendShortcut !== DEFAULT_UNIFIED_SETTINGS.sendShortcut ? [gt`Send shortcut`] : []),
     ...(settings.followUpBehavior !== DEFAULT_UNIFIED_SETTINGS.followUpBehavior
       ? [gt`Follow-up behavior`]
@@ -748,8 +742,6 @@ export function useSettingsRestore(onRestored?: () => void) {
       proactivePanelsEnabled: DEFAULT_UNIFIED_SETTINGS.proactivePanelsEnabled,
       showSkillsInSlashMenu: DEFAULT_UNIFIED_SETTINGS.showSkillsInSlashMenu,
       composerRichTextEnabled: DEFAULT_UNIFIED_SETTINGS.composerRichTextEnabled,
-      composerVimEnabled: DEFAULT_UNIFIED_SETTINGS.composerVimEnabled,
-      composerVimSystemClipboard: DEFAULT_UNIFIED_SETTINGS.composerVimSystemClipboard,
       sendShortcut: DEFAULT_UNIFIED_SETTINGS.sendShortcut,
       followUpBehavior: DEFAULT_UNIFIED_SETTINGS.followUpBehavior,
       sideThreadOpenTarget: DEFAULT_UNIFIED_SETTINGS.sideThreadOpenTarget,
@@ -1272,47 +1264,10 @@ export function ChatSettingsPanel() {
   ] as const;
   const settings = useScopedSettings();
   const updateSettings = useUpdateScopedSettings();
-  const composerPreferences = [
-    {
-      key: "composerVimEnabled",
-      searchId: "composer-vim",
-      description: gt`Edit the chatbox's literal Markdown with Vim motions, operators, visual mode, search, and registers.`,
-    },
-    {
-      key: "composerVimSystemClipboard",
-      searchId: "composer-vim-clipboard",
-      description: gt`Use the system clipboard for Vim yanks, deletes, and pastes. When off, use a private Vim register.`,
-    },
-  ] as const;
 
   return (
     <SettingsPageContainer>
       <SettingsSection id="composer" title={gt`Composer`}>
-        {composerPreferences.map(({ key, searchId, description }) => {
-          const row = setting(searchId);
-          return (
-            <SettingsRow
-              key={key}
-              {...row}
-              description={description}
-              resetAction={
-                settings[key] !== DEFAULT_UNIFIED_SETTINGS[key] ? (
-                  <SettingResetButton
-                    ariaLabel={gt`Reset ${{ title: row.title }} to default`}
-                    onClick={() => updateSettings({ [key]: DEFAULT_UNIFIED_SETTINGS[key] })}
-                  />
-                ) : null
-              }
-              control={
-                <Switch
-                  checked={settings[key]}
-                  onCheckedChange={(checked) => updateSettings({ [key]: Boolean(checked) })}
-                  aria-label={row.title}
-                />
-              }
-            />
-          );
-        })}
         <SettingsRow
           {...setting("composer-rich-text")}
           description={gt`Show formatted Markdown as you type.`}
@@ -2023,7 +1978,6 @@ export function ThreadsSettingsPanel() {
   );
   const mixedAddProjectBaseDirectory = useScopedSettingsMixed(["addProjectBaseDirectory"]);
   const mixedWorktreeProjectFolders = useScopedSettingsMixed(["worktreeProjectFolders"]);
-  const mixedWorktreeBranchPrefix = useScopedSettingsMixed(["worktreeBranchPrefix"]);
   const mixedTextGenerationModel = useScopedSettingsMixed(["textGenerationModelSelection"]);
 
   return (
@@ -2042,39 +1996,6 @@ export function ThreadsSettingsPanel() {
                 updateSettings({ worktreeProjectFolders: Boolean(checked) })
               }
               aria-label={gt`Group worktrees by project`}
-            />
-          }
-        />
-        <SettingsRow
-          serverScoped
-          settingKeys={["worktreeBranchPrefix"]}
-          {...setting("worktree-branch-prefix")}
-          description={gt`Prefix for new worktree branches, including their temporary names before the first turn. Use slash-separated Git branch segments without a trailing slash.`}
-          resetAction={
-            settings.worktreeBranchPrefix !== DEFAULT_UNIFIED_SETTINGS.worktreeBranchPrefix ? (
-              <SettingResetButton
-                ariaLabel={gt`Reset worktree branch prefix to default`}
-                onClick={() =>
-                  updateSettings({
-                    worktreeBranchPrefix: DEFAULT_UNIFIED_SETTINGS.worktreeBranchPrefix,
-                  })
-                }
-              />
-            ) : null
-          }
-          control={
-            <DraftInput
-              size="sm"
-              className="w-full sm:w-44"
-              value={mixedWorktreeBranchPrefix ? "" : settings.worktreeBranchPrefix}
-              onCommit={(prefix) => updateSettings({ worktreeBranchPrefix: prefix })}
-              placeholder={
-                mixedWorktreeBranchPrefix
-                  ? gt`Mixed`
-                  : DEFAULT_UNIFIED_SETTINGS.worktreeBranchPrefix
-              }
-              spellCheck={false}
-              aria-label={gt`Worktree branch prefix`}
             />
           }
         />

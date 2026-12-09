@@ -10,7 +10,6 @@ import {
   InputRule,
   Node,
   wrappingInputRule,
-  type Command,
   type JSONContent,
   type TiptapEditorHTMLElement,
 } from "@tiptap/core";
@@ -158,12 +157,6 @@ import {
   readPastedComposerClipboard,
 } from "./composerInlineTokenPaste";
 import { didComposerSelectionChangeVisibly } from "./composerSelection";
-import {
-  ComposerVimExtension,
-  handleComposerVimKeyDown,
-  isComposerVimInsertMode,
-  setComposerVimClipboard,
-} from "./composerVimProseMirror";
 import { deletePreviousComposerWord } from "~/composer-delete-word";
 import { resolveShortcutCommand } from "~/keybindings";
 import {
@@ -177,8 +170,6 @@ export interface ComposerPromptEditorHandle {
   focus: () => void;
   focusAt: (cursor: number) => void;
   focusAtEnd: () => void;
-  /** Runs a key pressed outside the editor through Vim; false means Vim leaves it as text. */
-  handleVimKey: (event: KeyboardEvent) => boolean;
   pasteAtCodeBlockEnd: (clipboardData: DataTransfer) => boolean;
   readSelectionRange: () => { start: number; end: number };
   captureAttachmentInsertion: () => ComposerAttachmentInsertion | undefined;
@@ -199,17 +190,7 @@ export interface ComposerPromptEditorProps {
   value: string;
   cursor: number;
   keybindings: ResolvedKeybindingsConfig;
-  /**
-   * Render Markdown styling (bold, italic, code, strike, task checkboxes).
-   * Off renders the same Tiptap engine as plain text: every marker stays a
-   * literal character.
-   */
   richTextEnabled?: boolean;
-  vimEnabled?: boolean;
-  vimSystemClipboard?: boolean;
-  vimMenuOpen?: boolean;
-  onVimModeChange?: (mode: string) => void;
-  /** Preserve editor answers verbatim, without Markdown or context chips. */
   literalText?: boolean;
   contextRecords: ComposerDraftContextRecords;
   buildContextClipboardFragment?:
@@ -988,7 +969,7 @@ export function ComposerPromptEditorTiptap(props: ComposerPromptEditorProps) {
   // the exact Markdown offset here.
   return (
     <ComposerPromptEditorTiptapInner
-      key={`${literalText ? "literal" : props.richTextEnabled ? "rich" : "plain"}:${props.vimEnabled ? "vim" : "standard"}`}
+      key={literalText ? "literal" : props.richTextEnabled ? "rich" : "plain"}
       {...props}
       restoreFocusRef={restoreFocusRef}
       cursor={
@@ -1150,10 +1131,6 @@ function ComposerPromptEditorTiptapInner(
     cursor,
     keybindings,
     richTextEnabled,
-    vimEnabled: requestedVimEnabled,
-    vimSystemClipboard,
-    vimMenuOpen,
-    onVimModeChange,
     literalText = false,
     contextRecords,
     buildContextClipboardFragment,
@@ -1182,17 +1159,7 @@ function ComposerPromptEditorTiptapInner(
     editorRef,
     restoreFocusRef,
   } = props;
-  // The setting toggles styling, not the engine: both modes are Tiptap.
-  // Plain mode disables the mark extensions, so markers stay literal text.
-  const vimEnabled = requestedVimEnabled && !literalText;
-  const richText = !literalText && (richTextEnabled ?? false) && !vimEnabled;
-  const vimEnabledRef = useRef(vimEnabled ?? false);
-  const vimMenuOpenRef = useRef(vimMenuOpen ?? false);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- updates the imperative ProseMirror keymap without rebuilding the editor
-  useLayoutEffect(() => {
-    vimEnabledRef.current = vimEnabled ?? false;
-    vimMenuOpenRef.current = vimMenuOpen ?? false;
-  }, [vimEnabled, vimMenuOpen]);
+  const richText = !literalText && (richTextEnabled ?? false);
   const expandEditorCursor = (text: string, position: number) =>
     literalText ? position : expandCollapsedComposerCursor(text, position);
 
@@ -1203,7 +1170,6 @@ function ComposerPromptEditorTiptapInner(
     onChange,
     onVisibleSelectionChange,
     onCommandKeyDown,
-    onVimModeChange,
     isPathQueryActive,
     importContextFragment,
     keybindings,
@@ -1263,12 +1229,7 @@ function ComposerPromptEditorTiptapInner(
 
   const handleEditorChange = (updated: TiptapEditor, transaction: Transaction) => {
     const map = serializeEditorDoc(updated.state.doc);
-    // Literal answers hold no chips, so reference-shaped text is not a context.
-    const contextIds = literalText
-      ? []
-      : vimEnabledRef.current
-        ? collectInlineContextIds(map.value)
-        : [...map.contextIds];
+    const contextIds = literalText ? [] : [...map.contextIds];
     const { from, to } = updated.state.selection;
     const fromFlat = pmToFlat(map, from);
     const toFlat = pmToFlat(map, to);
@@ -1421,21 +1382,6 @@ function ComposerPromptEditorTiptapInner(
       ? 0
       : pastedPathQueryLength(lineBefore, text, readCallbacks().isPathQueryActive?.());
     const editorInstance = (view.dom as TiptapEditorHTMLElement).editor;
-    if (vimEnabledRef.current && !onNewLine) {
-      if (text.includes("\n") && editorInstance) {
-        editorInstance
-          .chain()
-          .command(({ tr }) => {
-            markAsClipboardEdit(tr, "paste");
-            return true;
-          })
-          .command(insertPastedContent(buildVimDocJson(text).content ?? []))
-          .run();
-      } else {
-        view.dispatch(markAsClipboardEdit(view.state.tr.insertText(text), "paste"));
-      }
-      return true;
-    }
     if (editorInstance) {
       const $paste = onNewLine ? view.state.doc.resolve(newLineAt) : view.state.selection.$from;
       const nested = ["listItem", "taskItem", "blockquote"].some((name) =>
@@ -1458,7 +1404,20 @@ function ComposerPromptEditorTiptapInner(
             })
             // Pasted chips and lines would split shown Markdown, so parse it first.
             .command(collapseShownMarkdownSource)
-            .command(insertPastedContent(content))
+            .command(({ tr, commands }) => {
+              const nodes = Array.isArray(content)
+                ? content.map((json) => tr.doc.type.schema.nodeFromJSON(json))
+                : [];
+              if (nodes.length < 2 || !nodes.every((node) => node.isBlock)) {
+                return commands.insertContent(content);
+              }
+              // Open paragraph edges join the caret's line and the text after it, as typed lines do.
+              const open = (node: ProseMirrorNode) => (node.type.name === "paragraph" ? 1 : 0);
+              tr.replaceSelection(
+                new Slice(Fragment.from(nodes), open(nodes[0]!), open(nodes.at(-1)!)),
+              );
+              return true;
+            })
             .command(({ tr }) => {
               // Move after a pasted rule so the next keystroke cannot replace it; add a trailing line
               // if needed.
@@ -1482,16 +1441,7 @@ function ComposerPromptEditorTiptapInner(
 
   const editor = useEditor(
     {
-      extensions: [
-        ...(richText ? RICH_TEXT_EXTENSIONS : PLAIN_TEXT_EXTENSIONS),
-        ...(vimEnabled
-          ? [
-              ComposerVimExtension.configure({
-                onModeChange: (mode: string): void => readCallbacks().onVimModeChange?.(mode),
-              }),
-            ]
-          : []),
-      ],
+      extensions: richText ? RICH_TEXT_EXTENSIONS : PLAIN_TEXT_EXTENSIONS,
       editable: !disabled,
       // The composer parses pasted and dropped text itself; paste rules would restyle literal `*`.
       enablePasteRules: false,
@@ -1512,30 +1462,6 @@ function ComposerPromptEditorTiptapInner(
           },
         },
         handleKeyDown: (view, event) => {
-          if (vimEnabledRef.current) {
-            // Escape closes suggestions and leaves insert mode in one keypress.
-            const dismissedMenu =
-              event.key === "Escape" &&
-              (readCallbacks().onCommandKeyDown?.("Escape", event) ?? false);
-            if (
-              vimMenuOpenRef.current &&
-              (event.key === "Enter" ||
-                event.key === "Tab" ||
-                event.key === "ArrowDown" ||
-                event.key === "ArrowUp") &&
-              readCallbacks().onCommandKeyDown?.(event.key, event)
-            ) {
-              event.preventDefault();
-              event.stopPropagation();
-              return true;
-            }
-            if (handleComposerVimKeyDown(view, event)) return true;
-            if (dismissedMenu) {
-              event.preventDefault();
-              event.stopPropagation();
-              return true;
-            }
-          }
           if (
             !event.isComposing &&
             resolveShortcutCommand(event, readCallbacks().keybindings, {
@@ -1779,7 +1705,6 @@ function ComposerPromptEditorTiptapInner(
           return handled;
         },
         handleTextInput: (view, from, to, text) => {
-          if (vimEnabledRef.current && !isComposerVimInsertMode(view)) return true;
           if (!richText || view.composing || text.length !== 1) return false;
           const closer = SURROUND_CLOSE[text];
           const { selection } = view.state;
@@ -1869,9 +1794,6 @@ function ComposerPromptEditorTiptapInner(
           );
         },
       },
-      onCreate: () => {
-        if (vimEnabledRef.current) readCallbacks().onVimModeChange?.("normal");
-      },
       onUpdate: ({ editor: updated, transaction }) => {
         // Undo can restore a chip for a skill or model the environment no longer offers.
         if (!literalText && isHistoryTransaction(transaction)) {
@@ -1940,11 +1862,6 @@ function ComposerPromptEditorTiptapInner(
     }
   }, [disabled, editor]);
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- synchronizes the Vim plugin's clipboard policy
-  useLayoutEffect(() => {
-    if (editor && vimEnabled) setComposerVimClipboard(editor.view, vimSystemClipboard ?? false);
-  }, [editor, vimEnabled, vimSystemClipboard]);
-
   // Push attributes before layout measurements; Tiptap updates them later in a passive effect.
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- pushes DOM attributes into the ProseMirror view before layout measurements read them
   useLayoutEffect(() => {
@@ -1963,11 +1880,7 @@ function ComposerPromptEditorTiptapInner(
       value: map.value,
       cursor: collapseExpandedComposerCursor(map.value, expandedCursor, literalText),
       expandedCursor,
-      contextIds: literalText
-        ? []
-        : vimEnabled
-          ? collectInlineContextIds(map.value)
-          : [...map.contextIds],
+      contextIds: literalText ? [] : [...map.contextIds],
     };
     const toFlat = pmToFlat(map, to);
     selectionRangeRef.current = {
@@ -2106,9 +2019,7 @@ function ComposerPromptEditorTiptapInner(
     } else if (previousSnapshot.value !== value) {
       saveCitationDraft(editor, previousSnapshot.value, draftKey);
       editor.commands.setContent(
-        vimEnabled
-          ? buildVimDocJson(value)
-          : buildDocJson(value, skillLabelFor, { styling: richText, literalText, isKnownModel }),
+        buildDocJson(value, skillLabelFor, { styling: richText, literalText, isKnownModel }),
         {
           emitUpdate: false,
         },
@@ -2157,7 +2068,6 @@ function ComposerPromptEditorTiptapInner(
     skillLabelFor,
     isKnownModel,
     value,
-    vimEnabled,
   ]);
 
   // Moving between a new-thread draft and a thread remounts the composer, so an open comment is
@@ -2257,7 +2167,6 @@ function ComposerPromptEditorTiptapInner(
               ),
         );
       },
-      handleVimKey: (event) => (editor ? handleComposerVimKeyDown(editor.view, event) : false),
       pasteAtCodeBlockEnd: (clipboardData) => {
         if (!editor?.isEditable) return false;
         const { view } = editor;
@@ -2439,31 +2348,6 @@ function ComposerPromptEditorTiptapInner(
       </ComposerContextRecordsContext>
     </RichComposerSkillsContext>
   );
-}
-
-function insertPastedContent(content: JSONContent | JSONContent[]): Command {
-  return ({ tr, commands }) => {
-    const nodes = Array.isArray(content)
-      ? content.map((json) => tr.doc.type.schema.nodeFromJSON(json))
-      : [];
-    if (nodes.length < 2 || !nodes.every((node) => node.isBlock)) {
-      return commands.insertContent(content);
-    }
-    // Open paragraph edges join the caret's line and the text after it, as typed lines do.
-    const open = (node: ProseMirrorNode) => (node.type.name === "paragraph" ? 1 : 0);
-    tr.replaceSelection(new Slice(Fragment.from(nodes), open(nodes[0]!), open(nodes.at(-1)!)));
-    return true;
-  };
-}
-
-function buildVimDocJson(value: string): JSONContent {
-  return {
-    type: "doc",
-    content: value.split("\n").map((line) => ({
-      type: "paragraph",
-      ...(line ? { content: [{ type: "text", text: line }] } : {}),
-    })),
-  };
 }
 
 /** Split newlines into paragraphs; trailing hard breaks render no visible line. */

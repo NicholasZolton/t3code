@@ -41,7 +41,6 @@ export interface ThreadCheckpointSummary {
   readonly runId: RunId;
   readonly checkpointTurnCount: number;
   readonly checkpointRef: CheckpointRef;
-  readonly previousCheckpointRef?: CheckpointRef;
   readonly status: "ready" | "missing" | "error" | "stale";
   /** A prefix of the changed files when `filesTotal` is set; see `changedFileTotals`. */
   readonly files: ReadonlyArray<{
@@ -64,13 +63,6 @@ export function deriveThreadCheckpointSummaries(
   projection: Pick<OrchestrationV2ThreadProjection, "checkpoints" | "messages"> &
     Partial<Pick<OrchestrationV2ThreadProjection, "checkpointScopes">>,
 ): ReadonlyArray<ThreadCheckpointSummary> {
-  const readyRefsByScope = new Map<CheckpointScopeId, Map<number, CheckpointRef>>();
-  projection.checkpoints.forEach((checkpoint) => {
-    if (checkpoint.status !== "ready") return;
-    const refs = readyRefsByScope.get(checkpoint.scopeId) ?? new Map<number, CheckpointRef>();
-    refs.set(checkpoint.ordinalWithinScope, checkpoint.ref);
-    readyRefsByScope.set(checkpoint.scopeId, refs);
-  });
   const repositoriesByRun =
     projection.checkpointScopes === undefined
       ? undefined
@@ -107,9 +99,6 @@ export function deriveThreadCheckpointSummaries(
       }
     }
     const assistantMessageId = assistantMessageIdsByRun.get(checkpoint.runId) ?? null;
-    const previousCheckpointRef = readyRefsByScope
-      .get(checkpoint.scopeId)
-      ?.get(checkpoint.ordinalWithinScope - 1);
     const repositories = repositoriesByRun?.get(checkpoint.runId);
     return [
       {
@@ -118,7 +107,6 @@ export function deriveThreadCheckpointSummaries(
         runId: checkpoint.runId,
         checkpointTurnCount: checkpoint.appRunOrdinal,
         checkpointRef: checkpoint.ref,
-        ...(previousCheckpointRef === undefined ? {} : { previousCheckpointRef }),
         status: checkpoint.status,
         files: checkpoint.files,
         ...(checkpoint.filesTotal === undefined ? {} : { filesTotal: checkpoint.filesTotal }),

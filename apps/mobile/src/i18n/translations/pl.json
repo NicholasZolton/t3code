@@ -15037,11 +15037,6 @@
   "bfe26ebd9eb97d4f": "Domyślne",
   "ccbbc3e6068263d0": "Grupuj według projektu",
   "229bb327e4229374": "Przechowuj drzewa robocze każdego projektu w osobnym folderze.",
-  "3bca9688718b5015": "Prefiks gałęzi drzewa roboczego",
-  "1535e193ef451239": "Przestrzeń nazw dla nowych gałęzi tymczasowych i generowanych automatycznie.",
-  "322b39d37c7099cd": ["Nieprawidłowa wartość: ", ["label"]],
-  "64b7b75994a9ca92": "Użyj ścieżki bezwzględnej lub zaczynającej się od „~/”.",
-  "da96af70eb09a40f": "Użyj segmentów nazw gałęzi dozwolonych w Git, bez ukośnika na końcu.",
   "ea57be55e96f85a9": [
     ["label"],
     ": zaktualizuj T3 Code w tym środowisku, aby zapisać ustawienia drzew roboczych."

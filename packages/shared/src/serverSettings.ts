@@ -54,9 +54,7 @@ export function worktreeSettingsPatchApplied(
     (patch.worktreesDirectory === undefined ||
       saved?.worktreesDirectory === patch.worktreesDirectory) &&
     (patch.worktreeProjectFolders === undefined ||
-      saved?.worktreeProjectFolders === patch.worktreeProjectFolders) &&
-    (patch.worktreeBranchPrefix === undefined ||
-      saved?.worktreeBranchPrefix === patch.worktreeBranchPrefix)
+      saved?.worktreeProjectFolders === patch.worktreeProjectFolders)
   );
 }
 
@@ -403,12 +401,7 @@ export function applyServerSettingsPatch(
   current: ServerSettings,
   rawPatch: ServerSettingsPatch,
 ): ServerSettings {
-  const patch = translateLegacyProjectOverridePatch(current, {
-    ...rawPatch,
-    ...(rawPatch.branchNamePrefix === undefined && rawPatch.worktreeBranchPrefix !== undefined
-      ? { branchNamePrefix: rawPatch.worktreeBranchPrefix }
-      : {}),
-  });
+  const patch = translateLegacyProjectOverridePatch(current, rawPatch);
   const selectionPatch = patch.textGenerationModelSelection;
   const {
     migrateModelPreferences,

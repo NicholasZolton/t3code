@@ -470,58 +470,31 @@ it.effect("forwards a port over the tunnel on the same local port until stopped"
   }),
 );
 
-it.effect("closing a review releases only its own forward", () =>
+it.effect("a renderer reload releases its pinned forward", () =>
   Effect.gen(function* () {
     const endpoint = yield* listenEndpoint;
-    const target = { environmentId: EnvironmentId.make("remote"), remotePort: yield* unusedPort };
+    const contents = new NodeEvents.EventEmitter();
     const tunnel = yield* makeTunnel(
       `ws://127.0.0.1:${addressPort(endpoint.server)}/api/preview/tunnel`,
+      undefined,
+      contents,
     );
-    const first = yield* tunnel.forward({ ...target, owner: "first" });
-    yield* tunnel.stopForward({ ...target, owner: "first" });
-    expect(yield* refusesConnections(first.localPort)).toBe(true);
-    yield* tunnel.forward({ ...target, owner: "second" });
-    yield* tunnel.stopForward({ ...target, owner: "first" });
-    expect(yield* tunnel.forwards).toHaveLength(1);
-    const manual = yield* tunnel.forward(target);
-    yield* tunnel.stopForward({ ...target, owner: "second" });
-    yield* tunnel.forward({ ...target, owner: "third" });
-    yield* tunnel.stopForward({ ...target, owner: "third" });
-    expect(yield* tunnel.forwards).toEqual([manual]);
+    const target = { environmentId: EnvironmentId.make("remote"), remotePort: yield* unusedPort };
+    yield* tunnel.forward(target);
+    yield* tunnel.forward({ ...target, owner: "prior", pinned: true });
+    const forward = yield* tunnel.forward({ ...target, owner: "current", pinned: true });
+    yield* tunnel.stopForward({ ...target, owner: "prior" });
     yield* tunnel.stopForward(target);
-    expect(yield* refusesConnections(manual.localPort)).toBe(true);
+    expect(yield* exchange(forward.localPort, Uint8Array.of(3))).toEqual([0xee, 3]);
+    const changes = yield* Queue.unbounded<number>();
+    yield* tunnel.subscribeForwards((forwards) =>
+      Queue.offer(changes, forwards.length).pipe(Effect.asVoid),
+    );
+    contents.emit("did-navigate");
+    expect(yield* Queue.take(changes)).toBe(0);
+    expect(yield* refusesConnections(forward.localPort)).toBe(true);
+    expect(contents.listenerCount("render-process-gone")).toBe(0);
   }),
-);
-
-it.effect.each([false, true])(
-  "a renderer reload releases an owned forward (pinned: %s)",
-  (pinned) =>
-    Effect.gen(function* () {
-      const endpoint = yield* listenEndpoint;
-      const contents = new NodeEvents.EventEmitter();
-      const tunnel = yield* makeTunnel(
-        `ws://127.0.0.1:${addressPort(endpoint.server)}/api/preview/tunnel`,
-        undefined,
-        contents,
-      );
-      const target = { environmentId: EnvironmentId.make("remote"), remotePort: yield* unusedPort };
-      if (pinned) yield* tunnel.forward(target);
-      const forward = yield* tunnel.forward({ ...target, owner: "owner", pinned });
-      if (pinned) {
-        yield* tunnel.forward({ ...target, owner: "review" });
-        yield* tunnel.stopForward({ ...target, owner: "review" });
-        yield* tunnel.stopForward(target);
-        expect(yield* exchange(forward.localPort, Uint8Array.of(3))).toEqual([0xee, 3]);
-      }
-      const changes = yield* Queue.unbounded<number>();
-      yield* tunnel.subscribeForwards((forwards) =>
-        Queue.offer(changes, forwards.length).pipe(Effect.asVoid),
-      );
-      contents.emit("did-navigate");
-      expect(yield* Queue.take(changes)).toBe(0);
-      expect(yield* refusesConnections(forward.localPort)).toBe(true);
-      expect(contents.listenerCount("render-process-gone")).toBe(0);
-    }),
 );
 
 const hasIpv6Loopback = await new Promise<boolean>((resolve) => {
@@ -613,11 +586,6 @@ it.effect("refuses to forward from an environment that shares this machine's loo
       .forward({ environmentId: EnvironmentId.make("remote"), remotePort })
       .pipe(Effect.flip);
     expect(error._tag).toBe("LoopbackTunnelSameMachineError");
-    const target = { environmentId: EnvironmentId.make("remote"), remotePort };
-    expect(yield* tunnel.forward({ ...target, owner: "review" })).toEqual({
-      ...target,
-      localPort: remotePort,
-    });
     expect(yield* refusesConnections(remotePort)).toBe(true);
     expect(yield* tunnel.forwards).toEqual([]);
   }),
