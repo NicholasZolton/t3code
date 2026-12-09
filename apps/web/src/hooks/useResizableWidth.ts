@@ -12,6 +12,7 @@ export const RESIZABLE_WIDTH_PROPERTY = "--resizable-width";
 
 export interface UseResizableWidthOptions {
   readonly storageKey: string;
+  readonly persist?: boolean;
   readonly defaultWidth: number;
   readonly minWidth: number;
   readonly maxWidth: number;
@@ -33,7 +34,7 @@ export function useResizableWidth(options: UseResizableWidthOptions): {
   readonly setWidth: (width: number) => void;
   readonly handlers: ResizableWidthHandlers;
 } {
-  const { storageKey, defaultWidth, minWidth, maxWidth, edge } = options;
+  const { storageKey, defaultWidth, minWidth, maxWidth, edge, persist = true } = options;
 
   const clamp = (value: number): number => {
     if (!Number.isFinite(value)) return defaultWidth;
@@ -41,7 +42,7 @@ export function useResizableWidth(options: UseResizableWidthOptions): {
   };
 
   const readWidth = (): number | null => {
-    if (typeof window === "undefined") return null;
+    if (!persist || typeof window === "undefined") return null;
     try {
       return getLocalStorageItem(storageKey, WidthSchema);
     } catch (error) {
@@ -62,6 +63,7 @@ export function useResizableWidth(options: UseResizableWidthOptions): {
   const commitWidth = (nextStorageKey: string, nextWidth: number) => {
     // Resizing remains usable for this session when browser storage is unavailable.
     setWidthState({ storageKey: nextStorageKey, width: nextWidth });
+    if (!persist) return;
     try {
       setLocalStorageItem(nextStorageKey, nextWidth, WidthSchema);
     } catch (error) {
