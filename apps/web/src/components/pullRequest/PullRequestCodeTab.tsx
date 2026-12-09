@@ -2109,7 +2109,11 @@ function PullRequestCodeTab({
         <div
           className="relative min-h-0 min-w-0 flex-1"
           tabIndex={filesViewedEnabled ? 0 : undefined}
-          aria-keyshortcuts={filesViewedEnabled ? PULL_REQUEST_DIFF_VIEWED_KEY : undefined}
+          aria-keyshortcuts={
+            filesViewedEnabled
+              ? `Space Shift+Space ${PULL_REQUEST_DIFF_VIEWED_KEY}`
+              : "Space Shift+Space"
+          }
           onWheelCapture={codeViewReveal.cancel}
           onTouchStartCapture={codeViewReveal.cancel}
           onPointerDownCapture={codeViewReveal.cancel}
