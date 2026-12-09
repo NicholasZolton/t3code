@@ -615,27 +615,24 @@ const make = Effect.gen(function* () {
   });
 
   const forward: LoopbackTunnel["Service"]["forward"] = Effect.fn("LoopbackTunnel.forward")(
-    function* ({ environmentId, remotePort, owner, pinned = false }) {
+    function* ({ environmentId, remotePort, owner: requestedOwner, pinned = false }) {
+      const owner = pinned ? requestedOwner : undefined;
       const key = forwardKey(environmentId, remotePort);
       const existing = forwarded.get(key);
       if (existing && (!pinned || existing.forward.localPort === remotePort)) {
-        if (pinned && !existing.forward.pinned) {
-          if (existing.owner === undefined && owner !== undefined) {
+        if (owner !== undefined) {
+          if (existing.forward.pinned) {
+            existing.owner = owner;
+          } else {
             yield* releaseWithRenderer({ environmentId, remotePort }, existing.scope);
+            existing.owner = owner;
+            existing.forward = { ...existing.forward, pinned: true };
+            yield* announceForwards;
           }
-          existing.owner = owner;
-          existing.forward = { ...existing.forward, pinned: true };
-          yield* announceForwards;
-        } else if (pinned || (!existing.forward.pinned && existing.owner !== undefined)) {
-          // Reviews can borrow a user's forward, but must not take ownership of it.
-          existing.owner = owner;
         }
         return existing.forward;
       }
       if (yield* sharesLoopback(environmentId)) {
-        // An SSH connection can lead back to this computer. The review already listens here.
-        if (!pinned && owner !== undefined)
-          return { environmentId, remotePort, localPort: remotePort };
         return yield* new LoopbackTunnelSameMachineError({ environmentId, port: remotePort });
       }
       const ipv6Busy = yield* servedOverIpv6(remotePort);

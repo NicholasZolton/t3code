@@ -56,7 +56,6 @@ import {
   EnvironmentId,
   IsoDateTime,
   NonNegativeInt,
-  PortSchema,
   ProjectId,
   ThreadId,
   TrimmedNonEmptyString,
@@ -103,7 +102,6 @@ import {
   AcpRegistrySetProviderResult,
 } from "./acpRegistry.ts";
 import { ExternalLauncherError, LaunchEditorInput } from "./editor.ts";
-import { CritOpenError, CritOpenInput, CritReviewInput } from "./crit.ts";
 import {
   AuthAccessStreamError,
   AuthAccessStreamEvent,
@@ -532,8 +530,6 @@ export const WS_METHODS = {
   threadsMoveWorkspace: "threads.moveWorkspace",
 
   shellOpenInEditor: "shell.openInEditor",
-  shellOpenInCrit: "shell.openInCrit",
-  shellForwardCritReview: "shell.forwardCritReview",
 
   filesystemBrowse: "filesystem.browse",
   workspaceListFolders: "workspace.listFolders",
@@ -1848,19 +1844,6 @@ const WsShellOpenInEditorRpc = Rpc.make(WS_METHODS.shellOpenInEditor, {
   error: Schema.Union([ExternalLauncherError, EnvironmentAuthorizationError]),
 });
 
-const WsShellOpenInCritRpc = Rpc.make(WS_METHODS.shellOpenInCrit, {
-  payload: CritOpenInput,
-  success: Schema.NullOr(Schema.String),
-  error: Schema.Union([CritOpenError, EnvironmentAuthorizationError]),
-});
-
-const WsShellForwardCritReviewRpc = Rpc.make(WS_METHODS.shellForwardCritReview, {
-  payload: CritReviewInput,
-  success: PortSchema,
-  stream: true,
-  error: Schema.Union([CritOpenError, EnvironmentAuthorizationError]),
-});
-
 const WsFilesystemGetMetadataRpc = Rpc.make(WS_METHODS.filesystemGetMetadata, {
   payload: FilesystemGetMetadataInput,
   success: FilesystemGetMetadataResult,
@@ -2884,8 +2867,6 @@ export const WsRpcGroup = RpcGroup.make(
   WsProjectsWriteFileRpc,
   WsProjectsMutateRpc,
   WsShellOpenInEditorRpc,
-  WsShellOpenInCritRpc,
-  WsShellForwardCritReviewRpc,
   WsFilesystemBrowseRpc,
   WsWorkspaceListFoldersRpc,
   WsWorkspaceScanFoldersRpc,

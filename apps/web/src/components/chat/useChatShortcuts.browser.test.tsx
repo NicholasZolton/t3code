@@ -83,8 +83,8 @@ function Chat(props: {
     // The stand-in composer implements only the methods these shortcut tests invoke.
     composerRef: {
       current: {
-        typeKey: (event: KeyboardEvent) => {
-          props.composerKeys.push(event.key);
+        insertTextAtEnd: (key: string) => {
+          props.composerKeys.push(key);
           return true;
         },
         isModelPickerOpen: () => false,

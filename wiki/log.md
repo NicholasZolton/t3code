@@ -1,5 +1,9 @@
 # Wiki update log
 
+## 2026-12-09
+
+- Recorded the [retirement of Vim, Crit, and the separate worktree prefix](upstream-integration.md#retired-vim-crit-and-worktree-prefix-customizations).
+
 ## 2026-12-08
 
 - Verified PR #105 on fork `main` and recorded the [December 8 sync candidate](upstream-integration.md#december-8-sync).
@@ -186,7 +190,7 @@
 
 ## 2026-10-12
 
-- **Compatibility decision**: Recorded the [Crit remote review boundary](upstream-integration.md#crit-remote-review-boundary): review-owned, tailnet-only HTTPS endpoints stay separate from the environment's persistent publication. Implemented on this branch; live deployment remains separate.
+- **Compatibility decision**: Recorded the then-current Crit forwarding boundary: review-owned, tailnet-only HTTPS endpoints stayed separate from the environment's persistent publication.
 
 - **Integration**: [PR #44](https://github.com/NicholasZolton/t3code/pull/44) reached fork `main` at `f4a2d2472c`. Refreshed [upstream integration](upstream-integration.md): all 374 newer commits through `e688034b5f` are incorporated with upstream ancestry preserved and zero remaining gap. Remote deployment remains separate.
 

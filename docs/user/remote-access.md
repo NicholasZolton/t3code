@@ -92,11 +92,6 @@ certificate. If the port is taken, free it and retry from **Forwarded ports**
 or the environment's row in Settings. Either place also lets you stop
 auto-forwarding.
 
-When you connect over SSH, **Open in Crit** opens the review in your browser
-through a temporary port forward. Install Crit on the host and enable its
-preview tunnel. Closing the review releases its forward. If you already
-forwarded that port yourself, it stays available.
-
 ### Browser host setup
 
 The first server browser tab downloads ~120 MB headless Chromium (shared with [HTML renders](./html-renders.md)). On Ubuntu 23.10+ or minimal Linux containers, run the one-time setup command on the host:

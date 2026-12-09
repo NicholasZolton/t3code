@@ -1,4 +1,3 @@
-import type { CritOpenInput } from "@t3tools/contracts";
 import { T, useGT, useMessages, Var, plural, part } from "gt-react";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
@@ -20,7 +19,6 @@ import {
   CheckIcon,
   ChevronDownIcon,
   Columns2Icon,
-  ExternalLinkIcon,
   FlaskConicalOffIcon,
   FolderTreeIcon,
   PilcrowIcon,
@@ -140,7 +138,6 @@ import { observeIntersection } from "~/lib/observeIntersection";
 import { useReviewFilePatches } from "./diffs/useReviewFilePatches";
 import { DiffFileLoadingBoundary } from "./diffs/DiffFileLoadingBoundary";
 import { DiffFileStatus } from "./diffs/DiffFileStatus";
-import { useOpenInCrit } from "../hooks/useOpenInCrit";
 import { useThreadRouteRef } from "../hooks/useThreadRouteTarget";
 import { projectCommitUrl } from "@t3tools/client-runtime/change-request-links";
 import {
@@ -343,9 +340,6 @@ export default function DiffPanel({
     serverConfig?.availableEditors ?? [],
   );
   const getDiffFileContents = useAtomCommand(reviewEnvironment.diffFileContents);
-  const { open: openInCrit, disabled: critDisabled } = useOpenInCrit(
-    activeThread?.environmentId ?? null,
-  );
   const atomRegistry = useContext(RegistryContext);
   const gitStatusScopeKey =
     activeThread !== null && activeThread !== undefined && activeCwd != null
@@ -528,7 +522,6 @@ export default function DiffPanel({
           toTurnCount: selectedCheckpointTurnCount,
         }
       : null;
-  const previousCheckpointRef = selectedTurn?.previousCheckpointRef;
   const checkpointDiffScopeKey =
     (isGitRepo || hasRepositoryChanges) &&
     selectedTurn !== undefined &&
@@ -887,37 +880,6 @@ export default function DiffPanel({
     ...(baseRefQuery.trim().length === 0 ? [AUTOMATIC_BASE_REF] : []),
     ...matchingBaseRefChoices.map(valueForBaseRefChoice),
   ];
-  const canOpenInCrit =
-    isGitRepo &&
-    activeThread != null &&
-    activeCwd != null &&
-    (selectedRunId !== null
-      ? selectedTurn !== undefined &&
-        selectedCheckpointRange !== null &&
-        previousCheckpointRef !== undefined &&
-        selectedTurn.status === "ready"
-      : selectedGitScope === "unstaged" || selectedGitSource?.baseRef != null);
-  const handleOpenInCrit = async () => {
-    if (!canOpenInCrit || !panelThreadRef || !activeCwd) return;
-    let scope: CritOpenInput["scope"];
-    if (selectedTurn && selectedCheckpointRange) {
-      scope = {
-        kind: "turn",
-        threadId: panelThreadRef.threadId,
-        fromTurnCount: selectedCheckpointRange.fromTurnCount,
-        ...(previousCheckpointRef ? { fromRef: previousCheckpointRef } : {}),
-        toRef: selectedTurn.checkpointRef,
-      };
-    } else if (selectedGitScope === "branch" && selectedGitSource?.baseRef) {
-      scope = { kind: "branch", baseRef: selectedGitSource.baseRef };
-    } else {
-      scope = { kind: "working-tree" };
-    }
-    await openInCrit({
-      cwd: selectedTurn ? activeCwd : (branchDiffPreview.data?.cwd ?? activeCwd),
-      scope,
-    });
-  };
   const {
     isPending: areFilePatchesPending,
     fileStates,
@@ -1759,25 +1721,6 @@ export default function DiffPanel({
           headerCommitSha !== null && "gap-0",
         )}
       >
-        {canOpenInCrit && (
-          <Tooltip>
-            <TooltipTrigger
-              render={
-                <Button
-                  type="button"
-                  size="icon-sm"
-                  variant="ghost"
-                  aria-label={gt`Open in Crit`}
-                  disabled={critDisabled}
-                  onClick={() => void handleOpenInCrit()}
-                />
-              }
-            >
-              <ExternalLinkIcon className="size-3.5" />
-            </TooltipTrigger>
-            <TooltipPopup side="top">{gt`Open in Crit`}</TooltipPopup>
-          </Tooltip>
-        )}
         {codeViewFiles.length > 0 || (isGitSelection && selectedGitSource?.files?.length) ? (
           <span className={cn("contents", narrowHeaderHidden)}>
             <DiffStatLabel

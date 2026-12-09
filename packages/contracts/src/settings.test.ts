@@ -40,26 +40,22 @@ const encodeServerSettingsPatch = Schema.encodeSync(ServerSettingsPatch);
 const decodeClaudeSettings = Schema.decodeUnknownSync(ClaudeSettings);
 
 describe("worktree settings", () => {
-  it("defaults to grouped worktrees with the upstream temporary prefix", () => {
+  it("defaults to grouped worktrees", () => {
     const settings = decodeServerSettings({});
     expect(settings.worktreesDirectory).toBe("");
     expect(settings.worktreeProjectFolders).toBe(true);
-    expect(settings.worktreeBranchPrefix).toBe(DEFAULT_SERVER_SETTINGS.worktreeBranchPrefix);
   });
 
-  it("accepts home-based roots and Git-safe prefixes at the patch boundary", () => {
+  it("accepts home-based worktree roots at the patch boundary", () => {
     expect(
       decodeServerSettingsPatch({
         worktreesDirectory: " ~/.herdr/worktrees ",
         worktreeProjectFolders: true,
-        worktreeBranchPrefix: "nick/tasks",
       }),
     ).toEqual({
       worktreesDirectory: "~/.herdr/worktrees",
       worktreeProjectFolders: true,
-      worktreeBranchPrefix: "nick/tasks",
     });
-    expect(() => decodeServerSettingsPatch({ worktreeBranchPrefix: "nick/" })).toThrow();
   });
 });
 
@@ -150,18 +146,6 @@ describe("ClientSettings rich text composer", () => {
 
   it("preserves an explicit opt-out through patches and persistence", () => {
     const preference = { composerRichTextEnabled: false };
-    expect(decodeClientSettingsPatch(preference)).toEqual(preference);
-    expect(encodeClientSettings(decodeClientSettings(preference))).toMatchObject(preference);
-  });
-});
-
-describe("ClientSettings Vim composer", () => {
-  it("defaults to ordinary editing with a private register and saves both preferences", () => {
-    expect(decodeClientSettings({})).toMatchObject({
-      composerVimEnabled: false,
-      composerVimSystemClipboard: false,
-    });
-    const preference = { composerVimEnabled: true, composerVimSystemClipboard: true };
     expect(decodeClientSettingsPatch(preference)).toEqual(preference);
     expect(encodeClientSettings(decodeClientSettings(preference))).toMatchObject(preference);
   });

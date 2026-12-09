@@ -13946,11 +13946,6 @@
   "bfe26ebd9eb97d4f": "Predeterminado",
   "ccbbc3e6068263d0": "Grupo por proyecto",
   "229bb327e4229374": "Mantenga los árboles de trabajo de cada proyecto bajo su propia carpeta.",
-  "3bca9688718b5015": "Worktree branch prefix",
-  "1535e193ef451239": "Espacio de nombres para nuevas ramas temporales y generadas.",
-  "322b39d37c7099cd": ["Inválido ", ["label"]],
-  "64b7b75994a9ca92": "Use un camino absoluto o un camino que comience con \"~/\".",
-  "da96af70eb09a40f": "Use Git-seguros segmentos de rama sin un corte de seguimiento.",
   "ea57be55e96f85a9": [
     ["label"],
     ": Actualizar T3 Code sobre este entorno para guardar la configuración del árbol de trabajo."

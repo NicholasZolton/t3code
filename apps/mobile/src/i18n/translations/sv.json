@@ -13800,11 +13800,6 @@
   "bfe26ebd9eb97d4f": "Standard",
   "ccbbc3e6068263d0": "Grupp av projekt",
   "229bb327e4229374": "Håll varje projekts arbetsträd under sin egen mapp.",
-  "3bca9688718b5015": "Worktree gren prefix",
-  "1535e193ef451239": "Namnrymden för nya tillfälliga och genererade grenar.",
-  "322b39d37c7099cd": ["Invalid ", ["label"]],
-  "64b7b75994a9ca92": "Använd en absolut väg eller en väg som börjar med \"~/\".",
-  "da96af70eb09a40f": "Använd Git-säker gren segment utan en spårning slash.",
   "ea57be55e96f85a9": [
     ["label"],
     ": Uppdatera T3 Code i den här miljön för att spara inställningar för arbetskraft."

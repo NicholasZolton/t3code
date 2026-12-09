@@ -13995,11 +13995,6 @@
   "bfe26ebd9eb97d4f": "Par défaut",
   "ccbbc3e6068263d0": "Groupe par projet",
   "229bb327e4229374": "Conserver les worktrees de chaque projet sous son propre dossier.",
-  "3bca9688718b5015": "Préfixe de la branche Worktree",
-  "1535e193ef451239": "Espace de noms pour les nouvelles branches temporaires et générées.",
-  "322b39d37c7099cd": ["Invalide ", ["label"]],
-  "64b7b75994a9ca92": "Utilisez un chemin absolu ou un chemin commençant par \"~/\".",
-  "da96af70eb09a40f": "Utilisez des segments de branche sûrs Git sans barre oblique.",
   "ea57be55e96f85a9": [
     ["label"],
     ": Mettre à jour T3 Code sur cet environnement pour enregistrer les paramètres de worktree."

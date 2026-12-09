@@ -5,7 +5,6 @@ import { AuthSettingsWriteScope } from "@t3tools/contracts";
 import { readEnvironmentScope, useEnvironmentsWithScope } from "../../state/session";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 import { AppText as Text, AppTextInput } from "../../components/ui/AppText";
-import * as Dialog from "../../components/ui/Dialog";
 import {
   type ResponseStreamingMode,
   type ServerSettings,
@@ -14,11 +13,7 @@ import {
   type WorktreeSubmodules,
   PROJECT_SCOPED_SERVER_SETTING_KEYS,
   type ProjectScopedServerSettingKey,
-  WorktreeBranchPrefix,
-  DEFAULT_SERVER_SETTINGS,
 } from "@t3tools/contracts";
-import * as Option from "effect/Option";
-import * as Schema from "effect/Schema";
 import { useRef, useState } from "react";
 import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -484,7 +479,6 @@ function ServerSettingsDetail(props: { readonly page: SettingsPage }) {
                     value={uniform("worktreesDirectory")}
                     placeholder={isMixed("worktreesDirectory") ? gt`Mixed` : gt`Default`}
                     disabled={disabledFor("worktreesDirectory")}
-                    setting="directory"
                     onValueChange={(value) => write({ worktreesDirectory: value })}
                   />
                   <SettingsSwitchRow
@@ -494,19 +488,6 @@ function ServerSettingsDetail(props: { readonly page: SettingsPage }) {
                     value={uniform("worktreeProjectFolders")}
                     disabled={disabledFor("worktreeProjectFolders")}
                     onValueChange={(value) => write({ worktreeProjectFolders: value })}
-                  />
-                  <WorktreeSettingField
-                    label={gt`Worktree branch prefix`}
-                    hint={gt`Namespace for new temporary and generated branches.`}
-                    value={uniform("worktreeBranchPrefix")}
-                    placeholder={
-                      isMixed("worktreeBranchPrefix")
-                        ? gt`Mixed`
-                        : DEFAULT_SERVER_SETTINGS.worktreeBranchPrefix
-                    }
-                    disabled={disabledFor("worktreeBranchPrefix")}
-                    setting="prefix"
-                    onValueChange={(value) => write({ worktreeBranchPrefix: value })}
                   />
                 </SettingsSection>
                 <SettingsSection
@@ -635,25 +616,13 @@ function WorktreeSettingField(props: {
   readonly value: string | null;
   readonly placeholder: string;
   readonly disabled: boolean;
-  readonly setting: "directory" | "prefix";
   readonly onValueChange: (value: string) => void;
 }) {
-  const gt = useGT();
   const [draft, setDraft] = useState<string | null>(null);
   const commit = () => {
     if (draft === null || props.disabled) return;
     const value = draft.trim();
     setDraft(null);
-    const schema = props.setting === "directory" ? Schema.Trim : WorktreeBranchPrefix;
-    if (Option.isNone(Schema.decodeOption(schema)(value))) {
-      Dialog.alert(
-        gt`Invalid ${{ label: props.label.toLowerCase() }}`,
-        props.setting === "directory"
-          ? gt`Use an absolute path or a path beginning with "~/".`
-          : gt`Use Git-safe branch segments without a trailing slash.`,
-      );
-      return;
-    }
     if (value !== props.value) props.onValueChange(value);
   };
   return (

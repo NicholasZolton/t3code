@@ -24,7 +24,7 @@ To free a default shortcut, choose **Unassign** from its row menu (**Reset to de
 
 Configure whether `Enter` sends or requires `mod+Enter` in **Settings → Chat → Send shortcut** (`Shift+Enter` always inserts a newline).
 
-With [Vim editing](./composer.md#vim-editing), switch to Insert mode before using Enter or Shift+Enter. With the composer focused (`composerFocus`), **Composer: Delete Previous Word** (`Ctrl+W`) takes precedence over panel close shortcuts and treats inline chips as one word. On Windows and Linux browsers, rebind it to avoid closing the tab.
+With the composer focused (`composerFocus`), **Composer: Delete Previous Word** (`Ctrl+W`) takes precedence over panel close shortcuts and treats inline chips as one word. On Windows and Linux browsers, rebind it to avoid closing the tab.
 
 In the model picker, use `Left`/`Shift+Tab` to move to the provider list, `Right` to return to search or move into effort levels, and `Up`/`Down`/`Enter` to select.
 

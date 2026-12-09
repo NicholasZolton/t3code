@@ -68,8 +68,8 @@ function ChatBeside({
     threadFindActive: false,
     composerRef: {
       current: {
-        typeKey: (event: KeyboardEvent) => {
-          composerKeys.push(event.key);
+        insertTextAtEnd: (key: string) => {
+          composerKeys.push(key);
           return true;
         },
       } as Partial<ChatComposerHandle> as ChatComposerHandle,

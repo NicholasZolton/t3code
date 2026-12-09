@@ -13988,11 +13988,6 @@
   "bfe26ebd9eb97d4f": "Standard",
   "ccbbc3e6068263d0": "Gruppe nach Projekt",
   "229bb327e4229374": "Behalten Sie die Worktrees jedes Projekts unter einem eigenen Ordner.",
-  "3bca9688718b5015": "Worktree Branch Präfix",
-  "1535e193ef451239": "Namespace für neue temporäre und generierte Zweige.",
-  "322b39d37c7099cd": ["Invalidität ", ["label"]],
-  "64b7b75994a9ca92": "Verwenden Sie einen absoluten Pfad oder einen Pfad, der mit \"~/\" beginnt.",
-  "da96af70eb09a40f": "Verwenden Sie Git-sichere Zweigsegmente ohne einen Schrägstrich.",
   "ea57be55e96f85a9": [
     ["label"],
     ": Update T3 Code in dieser Umgebung, um Worktree-Einstellungen zu speichern."
