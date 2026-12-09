@@ -1032,7 +1032,7 @@ function PullRequestCodeTab({
       </div>
     );
 
-  const foldsAsViewed = (path: string) =>
+  const isCurrentlyViewed = (path: string) =>
     filesViewedEnabled && isFileViewed(path) && !isFileViewedStale(path);
   const items: CodeViewDiffItem<ReviewAnnotationGroup>[] = annotatedFiles.map(
     ({ fileKey, foldKey, path, fileDiff, annotations, annotationsVersion }) => {
@@ -1041,7 +1041,7 @@ function PullRequestCodeTab({
         foldKey,
         group.override,
         group.choices,
-        foldsAsViewed(path),
+        isCurrentlyViewed(path),
       );
       const viewedMark = filesViewedEnabled
         ? `e${isFileViewed(path) ? "v" : ""}${isFileViewedStale(path) ? "s" : ""}`
@@ -1099,7 +1099,7 @@ function PullRequestCodeTab({
     if (file === undefined) return;
     const { path, foldKey } = file;
     const { override } = foldGroup(path);
-    const viewed = foldsAsViewed(path);
+    const viewed = isCurrentlyViewed(path);
     setFoldChoices(path, (current) =>
       withFileDiffFold(current, foldKey, !isFileDiffCollapsed(foldKey, override, current, viewed)),
     );
@@ -2199,6 +2199,7 @@ function PullRequestCodeTab({
               )} #${{ number: detail.number }} files`}
               entries={fileTreeEntries}
               expansionKey={scopeKey}
+              isFileViewed={filesViewedEnabled ? isCurrentlyViewed : undefined}
               onSelectFile={revealFile}
               footer={
                 nextCursor === null ? null : (
