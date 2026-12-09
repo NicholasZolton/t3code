@@ -2223,6 +2223,7 @@ function PullRequestCodeTab({
               )} #${{ number: detail.number }} files`}
               entries={fileTreeEntries}
               expansionKey={scopeKey}
+              isFileViewed={filesViewedEnabled ? foldsAsViewed : undefined}
               onSelectFile={revealFile}
               footer={
                 nextCursor === null ? null : (

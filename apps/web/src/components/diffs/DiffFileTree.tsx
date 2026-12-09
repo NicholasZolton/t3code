@@ -1,4 +1,4 @@
-import type { GitStatusEntry } from "@pierre/trees";
+import type { FileTreeRowDecorationRenderer, GitStatusEntry } from "@pierre/trees";
 import { FileTree, useFileTree } from "@pierre/trees/react";
 import { T, useGT } from "gt-react";
 import { ChevronsDownUpIcon, ChevronsUpDownIcon } from "lucide-react";
@@ -45,6 +45,7 @@ const collapsedDirectoriesByExpansionKey = new Map<string, ReadonlyArray<string>
 interface DiffFileTreeProps {
   readonly entries: ReadonlyArray<DiffFileTreeEntry>;
   readonly expansionKey?: string | undefined;
+  readonly isFileViewed?: ((path: string) => boolean) | undefined;
   readonly onSelectFile: (path: string) => void;
   readonly onFileContextMenu?: (path: string, event: MouseEvent<HTMLElement>) => void;
   /**
@@ -62,6 +63,7 @@ interface DiffFileTreeProps {
 export function DiffFileTree({
   entries,
   expansionKey,
+  isFileViewed,
   onSelectFile,
   onFileContextMenu,
   selectedPath = null,
@@ -79,6 +81,14 @@ export function DiffFileTree({
   const icons = presented.icons;
   const directoryPaths = collectDirectoryPaths(modelPaths);
   const positions = diffFileTreePositions(modelPaths);
+  const viewedLabel = gt({ context: "file marked as viewed" })`Viewed`;
+  const renderViewedDecoration: FileTreeRowDecorationRenderer | undefined = isFileViewed
+    ? ({ item, row }) =>
+        row.kind === "file" && isFileViewed(presented.selectionPath(item.path))
+          ? { text: "✓", title: viewedLabel }
+          : null
+    : undefined;
+  const viewedDecorationRef = useRef<FileTreeRowDecorationRenderer | undefined>(undefined);
   const [ordering] = useState(() => {
     let currentPositions: ReadonlyMap<string, number> = new Map();
     return {
@@ -115,9 +125,12 @@ export function DiffFileTree({
     icons,
     onSelectionChange: handleSelectionChange,
     paths: [],
+    renderRowDecoration: (context) => viewedDecorationRef.current?.(context) ?? null,
     search: false,
     sort: ordering.sort,
-    unsafeCSS: PIERRE_TREE_UNSAFE_CSS,
+    unsafeCSS: `${PIERRE_TREE_UNSAFE_CSS}
+      [data-item-section='decoration']:has(> span) { min-width: 1em; }
+    `,
   });
   // The folders shown under expansionKey that already have their saved state applied.
   const appliedDirectories = useRef<{ key: string; paths: ReadonlySet<string> } | null>(null);
@@ -143,6 +156,13 @@ export function DiffFileTree({
     (listener) => subscribeOncePerTask(model, listener),
     () => areAllDirectoriesExpanded(model, directoryPaths),
   );
+
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- repaints Pierre's virtual rows after a viewed mark changes without resetting the tree
+  useEffect(() => {
+    if (viewedDecorationRef.current === renderViewedDecoration) return;
+    viewedDecorationRef.current = renderViewedDecoration;
+    model.setComposition(model.getComposition());
+  }, [model, renderViewedDecoration]);
 
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- pushes the icon set into the imperative Pierre file tree model
   useEffect(() => {
