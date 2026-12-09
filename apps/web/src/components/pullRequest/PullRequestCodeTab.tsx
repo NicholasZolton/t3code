@@ -69,6 +69,11 @@ import { mFallback, msg, T, useGT, useMessages, Var, plural, part, select } from
 
 import { m } from "~/i18n/messages";
 
+import {
+  getPullRequestDiffReviewStep,
+  isPullRequestDiffViewedKey,
+  PULL_REQUEST_DIFF_VIEWED_KEY,
+} from "~/fork/pullRequestDiffViewedShortcut";
 import { observeIntersection } from "~/lib/observeIntersection";
 import { useLocalStorage } from "~/hooks/useLocalStorage";
 import { useOpenInCrit } from "~/hooks/useOpenInCrit";
@@ -1077,8 +1082,10 @@ function PullRequestCodeTab({
     loadedSlices.length > 0 && nextCursor === null,
     canLoadNextSlice ? loadNextSlice : null,
   );
+  const codeViewRef = useRef<CodeViewHandle<ReviewAnnotationGroup, undefined> | null>(null);
   const attachCodeView = useStableCallback(
     (handle: CodeViewHandle<ReviewAnnotationGroup, undefined> | null) => {
+      codeViewRef.current = handle;
       codeViewScroll.attach(handle);
       codeViewReveal.attach(handle);
     },
@@ -2135,10 +2142,27 @@ function PullRequestCodeTab({
       <div className="flex min-h-0 flex-1 overflow-hidden">
         <div
           className="relative min-h-0 min-w-0 flex-1"
+          tabIndex={filesViewedEnabled ? 0 : undefined}
+          aria-keyshortcuts={filesViewedEnabled ? PULL_REQUEST_DIFF_VIEWED_KEY : undefined}
           onWheelCapture={codeViewReveal.cancel}
           onTouchStartCapture={codeViewReveal.cancel}
           onPointerDownCapture={codeViewReveal.cancel}
-          onKeyDownCapture={codeViewReveal.cancel}
+          onKeyDownCapture={(event) => {
+            codeViewReveal.cancel();
+            if (!filesViewedEnabled || !isPullRequestDiffViewedKey(event.nativeEvent)) return;
+            const viewer = codeViewRef.current?.getInstance();
+            if (
+              !viewer ||
+              (event.target !== event.currentTarget &&
+                event.target !== viewer.getContainerElement())
+            )
+              return;
+            const step = getPullRequestDiffReviewStep(viewer, annotatedFiles, foldsAsViewed);
+            if (!step) return;
+            event.preventDefault();
+            setFileViewed(step.current.fileKey, true, false);
+            if (step.next) revealFile(step.next.path);
+          }}
           // Headers live in shadow DOM; composedPath crosses that boundary.
           onClickCapture={(event) => {
             const composedPath = event.nativeEvent.composedPath?.() ?? [];
