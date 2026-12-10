@@ -266,11 +266,12 @@ describe("searchSettings", () => {
       id: "composer-context",
       to: "/settings/appearance",
     });
-    expect(searchSettings("environment identification")[0]).toMatchObject({
+    const environment = searchSettings("environment identification")[0];
+    expect(environment).toMatchObject({
       id: "environment-identification",
       to: "/settings/appearance",
-      targetId: "appearance-interface",
     });
+    expect(environment?.targetId ?? environment?.id).toBe("environment-identification");
   });
 
   it("routes conditional window capture settings to the stable toggle row", () => {

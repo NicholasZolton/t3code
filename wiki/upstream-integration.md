@@ -6,19 +6,19 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: opencode/gpt-6.2-astra
-  at: 2026-12-09T17:05:53+00:00
+  at: 2026-12-10T17:22:18+00:00
 verified:
   - by: opencode/gpt-6.2-astra
-    at: 2026-12-09T17:05:53+00:00
+    at: 2026-12-10T17:22:18+00:00
 snapshot:
-  at: 2026-12-09T17:05:53+00:00
-  fork_main: 1d8e5e6c5d9366921bcb3295310befb8365f6806
-  upstream_main: 3afb99af907c177ba5af3330210ffd23f14dbd0b
-  shared_baseline: 63a6df7dffebcce0af4a7ce0878b9e9f6c09aee8
-  last_main_integration: 5e6e86ca26e53ff9bab7ec8796f7140369d291ce
-  last_main_upstream: 63a6df7dffebcce0af4a7ce0878b9e9f6c09aee8
-  missing_upstream_on_main: 271
-  branch_integration: 9a3d4c62aef5aadbc1d3461293d1830ac94026c1
+  at: 2026-12-10T17:22:18+00:00
+  fork_main: be5458fb359f5d227cfd84f8d0122e27a98692d3
+  upstream_main: d65a9e33d531dea4b2a7211555676788514d355e
+  shared_baseline: 3afb99af907c177ba5af3330210ffd23f14dbd0b
+  last_main_integration: 478aaedc86f2f624f7b60a96a2db27ab4d16df01
+  last_main_upstream: 3afb99af907c177ba5af3330210ffd23f14dbd0b
+  missing_upstream_on_main: 290
+  branch_integration: 2e60cd15cf6917f130eed2123f675b83b1458356
   missing_upstream_on_branch: 0
 sources:
   - id: november-28-upstream
@@ -444,6 +444,10 @@ sources:
 ---
 
 # Upstream integration
+
+## December 10 sync
+
+[PR #110](https://github.com/NicholasZolton/t3code/pull/110) brought fork `main` through `3afb99af90`. The [December 10 candidate](https://github.com/NicholasZolton/t3code/commit/2e60cd15cf6917f130eed2123f675b83b1458356) includes 290 commits through [upstream `d65a9e33d5`](https://github.com/pingdotgg/t3code/commit/d65a9e33d531dea4b2a7211555676788514d355e). Upstream’s virtualized project pickers use the fork’s ranked search only while the menu is mounted. The default-app file action now passes an exact path, including filenames that end in a colon and digits.
 
 ## December 9 sync
 

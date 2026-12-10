@@ -13,7 +13,11 @@ import { useDiffThemeName } from "~/lib/diffRendering";
 import { PREFERRED_HIGHLIGHTER } from "~/lib/syntaxHighlighting";
 
 import { DIFF_VIEW_UNSAFE_CSS } from "../../diffs/StyledDiffCodeView";
-import { PendingReviewCommentCard, toViewerSide } from "../PullRequestReviewAnnotation";
+import {
+  explainUnanchoredReviewSelection,
+  PendingReviewCommentCard,
+  toViewerSide,
+} from "../PullRequestReviewAnnotation";
 import { getReviewPositionAnchor } from "../pullRequestDiff.logic";
 import type { PendingReviewComment } from "../pullRequestReviewStore";
 import {
@@ -76,9 +80,10 @@ export function GuideFileDiff({
     return [...groups.values()];
   })();
 
-  const beginComment = (range: SelectedLineRange | null) => {
+  const beginComment = (range: SelectedLineRange | null, explainInvalidSelection = false) => {
     const next = commentDraftFor(file, range, commenting);
     if (next !== null) setDraft(next);
+    else if (explainInvalidSelection && range !== null) explainUnanchoredReviewSelection();
   };
   const interactive = commenting !== null && draft === null;
 
@@ -93,8 +98,8 @@ export function GuideFileDiff({
     unsafeCSS: DIFF_VIEW_UNSAFE_CSS,
     enableGutterUtility: interactive,
     enableLineSelection: interactive,
-    onGutterUtilityClick: beginComment,
-    onLineSelectionEnd: beginComment,
+    onGutterUtilityClick: (range: SelectedLineRange | null) => beginComment(range),
+    onLineSelectionEnd: (range: SelectedLineRange | null) => beginComment(range, true),
     loadDiffFiles,
   };
   return (

@@ -143,6 +143,7 @@ export const OpenInPicker = memo(function OpenInPicker({
       input: {
         cwd: openInCwd,
         editor,
+        position: {},
         ...(fileManagerAction === "reveal" && editor === "file-manager" ? { reveal: true } : {}),
       },
     });
@@ -158,7 +159,7 @@ export const OpenInPicker = memo(function OpenInPicker({
     if (!readEnvironmentScope(environmentId, AuthOrchestrationOperateScope)) return;
     await openInEditorMutation({
       environmentId,
-      input: { cwd: openInCwd, editor: "file-manager" },
+      input: { cwd: openInCwd, editor: "file-manager", position: {} },
     });
   };
 
@@ -311,9 +312,12 @@ export const OpenInPicker = memo(function OpenInPicker({
             getOpenInIconClass(primaryOption.kind),
           )}
         />
-      ) : isPanel ? (
-        <SquareArrowOutUpRightIcon aria-hidden="true" className={THREAD_DETAILS_PANEL_ICON_CLASS} />
-      ) : null}
+      ) : (
+        <SquareArrowOutUpRightIcon
+          aria-hidden="true"
+          className={isPanel ? THREAD_DETAILS_PANEL_ICON_CLASS : "size-3.5"}
+        />
+      )}
       <span
         className={cn(
           compact
