@@ -349,10 +349,10 @@ import {
 import { DraftHeroHeadline } from "./chat/DraftHeroHeadline";
 import { ExpandedImageDialogHost, openExpandedImagePreview } from "./chat/ExpandedImageDialog";
 import { pendingDraftWork } from "./chat/pendingDraftWork";
+import { LinkIssueDialogHost } from "~/fork/LinkIssueToThread";
 import {
   BranchRestoreConfirmHost,
   DeviceSetupDialogHost,
-  LinkIssueDialogHost,
   openBranchRestoreConfirm,
   PullRequestThreadDialogHost,
   RevertConfirmHost,

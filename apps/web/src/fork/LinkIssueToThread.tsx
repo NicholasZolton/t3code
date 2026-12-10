@@ -1,18 +1,21 @@
+import { useAtomValue } from "@effect/atom-react";
+import { scopedThreadKey } from "@t3tools/client-runtime/environment";
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { isStandaloneIssueLink, resolveIssueLinkTarget } from "@t3tools/client-runtime/issue-links";
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import type { IssueTrackerConnectionList, ScopedThreadRef } from "@t3tools/contracts";
+import {
+  AuthOrchestrationOperateScope,
+  type IssueTrackerConnectionList,
+  type ScopedThreadRef,
+} from "@t3tools/contracts";
+import { Atom } from "effect/reactivity";
 import { T, useGT, useMessages } from "gt-react";
+import { LinkIcon } from "lucide-react";
 import { useRef, useState } from "react";
 
-import { useProjects, useThreadShell } from "~/state/entities";
-import { issueEnvironment } from "~/state/issues";
-import { issueTrackerEnvironment } from "~/state/issueTrackers";
-import { threadEnvironment } from "~/state/threads";
-import { useAtomCommand } from "~/state/use-atom-command";
-import { useAtomQueryRunner } from "~/state/use-atom-query-runner";
-
-import { Button } from "../ui/button";
+import { registerThreadOverlay } from "~/components/chat/threadOverlayRetention";
+import { ITEM_ICON_CLASS, type CommandPaletteActionItem } from "~/components/CommandPalette.logic";
+import { Button } from "~/components/ui/button";
 import {
   Dialog,
   DialogDescription,
@@ -21,10 +24,74 @@ import {
   DialogPanel,
   DialogPopup,
   DialogTitle,
-} from "../ui/dialog";
-import { Input } from "../ui/input";
+} from "~/components/ui/dialog";
+import { Input } from "~/components/ui/input";
+import { appAtomRegistry } from "~/rpc/atomRegistry";
+import { useProjects, useThreadShell } from "~/state/entities";
+import { issueEnvironment } from "~/state/issues";
+import { issueTrackerEnvironment } from "~/state/issueTrackers";
+import { useEnvironmentScope } from "~/state/session";
+import { threadEnvironment } from "~/state/threads";
+import { useAtomCommand } from "~/state/use-atom-command";
+import { useAtomQueryRunner } from "~/state/use-atom-query-runner";
 
-export function LinkIssueDialog({
+const dialogThreadAtom = Atom.make<ScopedThreadRef | null>(null).pipe(
+  Atom.keepAlive,
+  Atom.withLabel("fork:link-issue-dialog-thread"),
+);
+
+registerThreadOverlay((threadKey) => {
+  const threadRef = appAtomRegistry.get(dialogThreadAtom);
+  if (threadRef !== null && scopedThreadKey(threadRef) !== threadKey) {
+    appAtomRegistry.set(dialogThreadAtom, null);
+  }
+});
+
+function openLinkIssueDialog(threadRef: ScopedThreadRef): void {
+  const current = appAtomRegistry.get(dialogThreadAtom);
+  if (current !== null && scopedThreadKey(current) === scopedThreadKey(threadRef)) return;
+  appAtomRegistry.set(dialogThreadAtom, threadRef);
+}
+
+export function useLinkIssueAction(
+  threadRef: ScopedThreadRef | null,
+  supportsIssues: boolean,
+): CommandPaletteActionItem | null {
+  const gt = useGT();
+  const canOperate = useEnvironmentScope(
+    threadRef?.environmentId ?? null,
+    AuthOrchestrationOperateScope,
+  );
+  if (threadRef === null || !supportsIssues || !canOperate) return null;
+  return {
+    kind: "action",
+    value: "action:link-issue",
+    searchTerms: ["link", "issue", "attach", "ticket", "bug"],
+    title: gt`Link issue to thread`,
+    icon: <LinkIcon className={ITEM_ICON_CLASS} />,
+    run: async () => {
+      openLinkIssueDialog(threadRef);
+    },
+  };
+}
+
+export function LinkIssueDialogHost({ threadKey }: { readonly threadKey: string | null }) {
+  const threadRef = useAtomValue(dialogThreadAtom);
+  if (threadRef === null || scopedThreadKey(threadRef) !== threadKey) return null;
+  const isCurrent = () => appAtomRegistry.get(dialogThreadAtom) === threadRef;
+  return (
+    <LinkIssueDialog
+      key={threadKey}
+      threadRef={threadRef}
+      isCurrent={isCurrent}
+      onClose={() => {
+        if (isCurrent()) appAtomRegistry.set(dialogThreadAtom, null);
+      }}
+    />
+  );
+}
+
+function LinkIssueDialog({
   threadRef,
   isCurrent,
   onClose,

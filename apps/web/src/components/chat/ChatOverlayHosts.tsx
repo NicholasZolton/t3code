@@ -5,7 +5,6 @@ import type {
   ScopedThreadRef,
   ThreadId,
 } from "@t3tools/contracts";
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
 import { rewindFileRestore } from "@t3tools/client-runtime/state/thread-repositories";
 import { useAtomValue } from "@effect/atom-react";
 import { T, Var } from "gt-react";
@@ -14,7 +13,6 @@ import { Atom } from "effect/reactivity";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { useRightPanelStore } from "~/rightPanelStore";
 import { DeviceSetup } from "../device/DeviceSetup";
-import { LinkIssueDialog } from "../issue/LinkIssueDialog";
 import { PullRequestThreadDialog } from "../PullRequestThreadDialog";
 import {
   AlertDialog,
@@ -61,30 +59,6 @@ function closeThreadOverlay<T>(atom: ThreadOverlayAtom<T>): void {
 function useThreadOverlay<T>(atom: ThreadOverlayAtom<T>, threadKey: string | null): T | null {
   const entry = useAtomValue(atom);
   return threadKey !== null && entry?.threadKey === threadKey ? entry.value : null;
-}
-
-const linkIssueDialogAtom = makeThreadOverlayAtom<ScopedThreadRef>("link-issue-dialog");
-
-export function openLinkIssueDialog(threadRef: ScopedThreadRef): void {
-  const threadKey = scopedThreadKey(threadRef);
-  if (appAtomRegistry.get(linkIssueDialogAtom)?.threadKey === threadKey) return;
-  appAtomRegistry.set(linkIssueDialogAtom, { threadKey, value: threadRef });
-}
-
-export function LinkIssueDialogHost({ threadKey }: { readonly threadKey: string | null }) {
-  const threadRef = useThreadOverlay(linkIssueDialogAtom, threadKey);
-  if (threadRef === null) return null;
-  const isCurrent = () => appAtomRegistry.get(linkIssueDialogAtom)?.value === threadRef;
-  return (
-    <LinkIssueDialog
-      key={threadKey}
-      threadRef={threadRef}
-      isCurrent={isCurrent}
-      onClose={() => {
-        if (isCurrent()) closeThreadOverlay(linkIssueDialogAtom);
-      }}
-    />
-  );
 }
 
 const pullRequestThreadDialogAtom = makeThreadOverlayAtom<{

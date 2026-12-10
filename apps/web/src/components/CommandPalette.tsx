@@ -285,7 +285,7 @@ import { EnvironmentMachineIcon } from "./EnvironmentMachineIcon";
 import { Checkbox } from "./ui/checkbox";
 import { ProjectFilePicker } from "./files/ProjectFilePicker";
 import { openLinkPullRequestDialog } from "./pullRequest/LinkPullRequestDialog";
-import { openLinkIssueDialog } from "./chat/ChatOverlayHosts";
+import { useLinkIssueAction } from "~/fork/LinkIssueToThread";
 import { canShareWithGuestAtom } from "./chat/guestShareAvailability";
 import { openGuestShareDialog } from "./chat/guestShareDialogState";
 import { openUseInAnotherApp } from "./mcp/useInAnotherAppDialogStore";
@@ -573,9 +573,9 @@ function OpenCommandPaletteDialog(props: {
   const activeThreadServerConfig = useServerConfigs().get(
     activeThread?.environmentId ?? ("" as EnvironmentId),
   );
-  const canOperateActiveThread = useEnvironmentScope(
-    activeThread?.environmentId ?? null,
-    AuthOrchestrationOperateScope,
+  const linkIssueAction = useLinkIssueAction(
+    activeThread === null ? null : scopeThreadRef(activeThread.environmentId, activeThread.id),
+    activeThreadServerConfig?.environment.capabilities.issues === true,
   );
   const canShareActiveThreadWithGuest = useAtomValue(
     canShareWithGuestAtom(activeThread?.environmentId ?? ("" as EnvironmentId)),
@@ -1699,23 +1699,7 @@ function OpenCommandPaletteDialog(props: {
     });
   }
 
-  if (
-    activeThread !== null &&
-    activeThreadServerConfig?.environment.capabilities.issues === true &&
-    canOperateActiveThread
-  ) {
-    const threadRef = scopeThreadRef(activeThread.environmentId, activeThread.id);
-    actionItems.push({
-      kind: "action",
-      value: "action:link-issue",
-      searchTerms: ["link", "issue", "attach", "ticket", "bug"],
-      title: gt`Link issue to thread`,
-      icon: <LinkIcon className={ITEM_ICON_CLASS} />,
-      run: async () => {
-        openLinkIssueDialog(threadRef);
-      },
-    });
-  }
+  if (linkIssueAction !== null) actionItems.push(linkIssueAction);
 
   if (
     activeThread !== null &&
