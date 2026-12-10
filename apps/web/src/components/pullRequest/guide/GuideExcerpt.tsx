@@ -29,7 +29,11 @@ import { CopyPullRequestCommentsButton } from "~/fork/CopyPullRequestCommentsBut
 import { DiffCommentAnnotation } from "../../diffs/DiffCommentAnnotation";
 import { DIFF_VIEW_UNSAFE_CSS } from "../../diffs/StyledDiffCodeView";
 import { Button } from "../../ui/button";
-import { PendingReviewCommentCard, toViewerSide } from "../PullRequestReviewAnnotation";
+import {
+  explainUnanchoredReviewSelection,
+  PendingReviewCommentCard,
+  toViewerSide,
+} from "../PullRequestReviewAnnotation";
 import { getReviewPositionAnchor } from "../pullRequestDiff.logic";
 import type { PendingReviewComment } from "../pullRequestReviewStore";
 import { excerptRows, fileDiffRows, rowsToPatch } from "@t3tools/client-runtime/review-guide-tour";
@@ -234,9 +238,10 @@ function ExcerptDiff({
     return [...groups.values()];
   })();
 
-  const beginComment = (range: SelectedLineRange | null) => {
+  const beginComment = (range: SelectedLineRange | null, explainInvalidSelection = false) => {
     const next = commentDraftFor(file, range, commenting);
     if (next !== null) setDraft(next);
+    else if (explainInvalidSelection && range !== null) explainUnanchoredReviewSelection();
   };
   const gt = useGT();
   const interactive = commenting !== null && draft === null;
@@ -251,8 +256,8 @@ function ExcerptDiff({
     unsafeCSS: EXCERPT_UNSAFE_CSS,
     enableGutterUtility: interactive,
     enableLineSelection: interactive,
-    onGutterUtilityClick: beginComment,
-    onLineSelectionEnd: beginComment,
+    onGutterUtilityClick: (range: SelectedLineRange | null) => beginComment(range),
+    onLineSelectionEnd: (range: SelectedLineRange | null) => beginComment(range, true),
     ...(loadExcerptFiles === null
       ? { hunkSeparators: "simple" as const }
       : { loadDiffFiles: loadExcerptFiles }),
