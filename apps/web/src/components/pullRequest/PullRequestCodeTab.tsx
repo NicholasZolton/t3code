@@ -68,6 +68,7 @@ import { mFallback, msg, T, useGT, useMessages, Var, plural, part, select } from
 
 import { m } from "~/i18n/messages";
 
+import { CopyPullRequestCommentsButton } from "~/fork/CopyPullRequestCommentsButton";
 import {
   getPullRequestDiffReviewStep,
   isPullRequestDiffViewedKey,
@@ -146,14 +147,17 @@ import {
 import { toastManager } from "../ui/toast";
 import { Toggle, ToggleGroup } from "../ui/toggle-group";
 import {
-  getReviewPositionAnchor,
   InlineReviewThreads,
   PendingReviewCommentCard,
   ReviewThreadCard,
   toViewerSide,
 } from "./PullRequestReviewAnnotation";
 import { pullRequestCompletionScope } from "./PullRequestMarkdownTextarea";
-import { getFileViewedRange, isLineInFileDiff } from "./pullRequestDiff.logic";
+import {
+  getFileViewedRange,
+  getReviewPositionAnchor,
+  isLineInFileDiff,
+} from "./pullRequestDiff.logic";
 import { PullRequestDiffStat, PullRequestMetaLine } from "./pullRequestPresentation";
 import { PullRequestDiffUnavailableState } from "./PullRequestDiffUnavailableState";
 import { usePullRequestFilesViewed } from "./usePullRequestFilesViewed";
@@ -416,6 +420,9 @@ function PullRequestDraftCommentAnnotation({
     <DiffCommentAnnotation
       {...props}
       text={text}
+      renderDraftAction={(body) => (
+        <CopyPullRequestCommentsButton comments={body ? [{ ...draft, body }] : []} />
+      )}
       onTextChange={(next) => {
         setText(next);
         draftCommentTexts.set(draft, next);
