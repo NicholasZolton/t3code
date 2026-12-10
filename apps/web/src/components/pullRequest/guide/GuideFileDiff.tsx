@@ -13,11 +13,8 @@ import { useDiffThemeName } from "~/lib/diffRendering";
 import { PREFERRED_HIGHLIGHTER } from "~/lib/syntaxHighlighting";
 
 import { DIFF_VIEW_UNSAFE_CSS } from "../../diffs/StyledDiffCodeView";
-import {
-  getReviewPositionAnchor,
-  PendingReviewCommentCard,
-  toViewerSide,
-} from "../PullRequestReviewAnnotation";
+import { PendingReviewCommentCard, toViewerSide } from "../PullRequestReviewAnnotation";
+import { getReviewPositionAnchor } from "../pullRequestDiff.logic";
 import type { PendingReviewComment } from "../pullRequestReviewStore";
 import {
   commentDraftFor,

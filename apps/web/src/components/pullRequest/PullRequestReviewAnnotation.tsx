@@ -3,7 +3,6 @@ import type {
   PullRequestActor,
   PullRequestDiffSide,
   PullRequestRef,
-  PullRequestReviewPosition,
   PullRequestReviewThread,
   PullRequestThreadCommentsResult,
   PullRequestThreadComment,
@@ -21,6 +20,7 @@ import { type ReactNode, useRef, useState, useSyncExternalStore } from "react";
 import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
 
 import { RelativeTime } from "~/components/RelativeTime";
+import { CopyPullRequestCommentsButton } from "~/fork/CopyPullRequestCommentsButton";
 import { cn } from "~/lib/utils";
 import { SpeechTextField, TextFieldSpeechControls } from "~/speech/useTextFieldSpeech";
 
@@ -98,23 +98,6 @@ export function toViewerSide(side: PullRequestDiffSide) {
   return side === "left" ? ("deletions" as const) : ("additions" as const);
 }
 
-export function getReviewPositionAnchor(position: PullRequestReviewPosition): {
-  line: number;
-  side: PullRequestDiffSide;
-} {
-  switch (position.kind) {
-    case "added":
-      return { line: position.newLine, side: "right" };
-    case "deleted":
-      return { line: position.oldLine, side: "left" };
-    case "context":
-      return {
-        line: position.side === "left" ? position.oldLine : position.newLine,
-        side: position.side,
-      };
-  }
-}
-
 export function PendingReviewCommentCard({
   comment,
   onRemove,
@@ -134,15 +117,17 @@ export function PendingReviewCommentCard({
         <span>
           <T>Pending. Sent when you submit the review</T>
         </span>
-        <Button
-          size="icon-xs"
-          variant="ghost"
-          className="ml-auto"
-          aria-label={gt`Discard this comment`}
-          onClick={onRemove}
-        >
-          <Trash2Icon className="size-3.5" />
-        </Button>
+        <div className="ml-auto flex items-center gap-1">
+          <CopyPullRequestCommentsButton comments={[comment]} />
+          <Button
+            size="icon-xs"
+            variant="ghost"
+            aria-label={gt`Discard this comment`}
+            onClick={onRemove}
+          >
+            <Trash2Icon className="size-3.5" />
+          </Button>
+        </div>
       </div>
       <p className="mt-2 whitespace-pre-wrap leading-relaxed">{comment.body}</p>
     </div>

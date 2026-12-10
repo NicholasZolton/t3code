@@ -4,6 +4,7 @@ import { CheckIcon, MessageSquareIcon, XCircleIcon } from "lucide-react";
 import { msg, useGT, useMessages, select, type Msg } from "gt-react";
 import { useEffect, useState, type ReactNode, type RefObject } from "react";
 
+import { CopyPullRequestCommentsButton } from "~/fork/CopyPullRequestCommentsButton";
 import { m } from "~/i18n/messages";
 
 import { TextFieldSpeechControls, useTextFieldSpeech } from "~/speech/useTextFieldSpeech";
@@ -226,6 +227,7 @@ export function PullRequestReviewForm({
             </SelectPopup>
           </Select>
         ) : null}
+        <CopyPullRequestCommentsButton comments={comments} all />
         <Button
           size="xs"
           disabled={

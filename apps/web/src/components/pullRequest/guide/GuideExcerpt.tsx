@@ -24,14 +24,13 @@ import {
   type ReviewCommentContext,
 } from "~/reviewCommentContext";
 
+import { CopyPullRequestCommentsButton } from "~/fork/CopyPullRequestCommentsButton";
+
 import { DiffCommentAnnotation } from "../../diffs/DiffCommentAnnotation";
 import { DIFF_VIEW_UNSAFE_CSS } from "../../diffs/StyledDiffCodeView";
 import { Button } from "../../ui/button";
-import {
-  getReviewPositionAnchor,
-  PendingReviewCommentCard,
-  toViewerSide,
-} from "../PullRequestReviewAnnotation";
+import { PendingReviewCommentCard, toViewerSide } from "../PullRequestReviewAnnotation";
+import { getReviewPositionAnchor } from "../pullRequestDiff.logic";
 import type { PendingReviewComment } from "../pullRequestReviewStore";
 import { excerptRows, fileDiffRows, rowsToPatch } from "@t3tools/client-runtime/review-guide-tour";
 import type { PullRequestCompletionScope } from "../PullRequestMarkdownTextarea";
@@ -359,6 +358,7 @@ export function GuideCommentDraft({
   onClose: () => void;
 }) {
   const gt = useGT();
+  const oldPath = previousPathOf(file, path);
   const onAskAgent = commenting.onAskAgent;
   const askAgent = (request: string) => {
     if (onAskAgent === null) return;
@@ -380,6 +380,9 @@ export function GuideCommentDraft({
       kind="draft"
       rangeLabel={`${path}:${getReviewPositionAnchor(draft.position).line}`}
       text=""
+      renderDraftAction={(body) => (
+        <CopyPullRequestCommentsButton comments={body ? [{ ...draft, path, oldPath, body }] : []} />
+      )}
       completionScope={commenting.canComment ? commenting.completionScope : null}
       placeholder={
         commenting.canComment ? gt`Add a comment…` : gt`Ask the agent about these lines…`
@@ -401,7 +404,7 @@ export function GuideCommentDraft({
         }
         commenting.onComment({
           path,
-          oldPath: previousPathOf(file, path),
+          oldPath,
           position: draft.position,
           startPosition: draft.startPosition,
           body,
