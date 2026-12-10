@@ -22943,5 +22943,12 @@
   "56a3cb02e961194c": "No subagents yet",
   "1108860eb12b1a2c": "Open subagents, pull requests, and changes panels proactively",
   "5343a6d5a58c9fee": "Open active subagents and linked pull requests first. Otherwise, open Changes for edits to at least 3 files or 50 lines.",
-  "03f05e395eb0ecad": "proactive automatically open subagents agents diff pull request pr right panel agent completion"
+  "03f05e395eb0ecad": "proactive automatically open subagents agents diff pull request pr right panel agent completion",
+  "2254780350f5762d": "Link issue to thread",
+  "6e2759235f5cc3b6": "Issue URL",
+  "41ec4ec704e89bb9": "Could not load issue tracker connections.",
+  "e4dc85b9ecac8618": "Enter an issue URL that this environment can open.",
+  "662f908770257ec9": "Could not load the issue.",
+  "5b489c172b37576b": "Link issue",
+  "bf500897e704271f": "Paste an issue URL to attach it to this thread."
 }

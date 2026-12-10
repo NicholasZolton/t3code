@@ -23245,5 +23245,12 @@
   "56a3cb02e961194c": "Nenhum subagente ainda",
   "1108860eb12b1a2c": "Abrir os painéis de subagentes, pull requests e alterações proativamente",
   "5343a6d5a58c9fee": "Abre primeiro os subagentes ativos e os pull requests vinculados. Caso contrário, abre Alterações para edições em pelo menos 3 arquivos ou 50 linhas.",
-  "03f05e395eb0ecad": "proativo abrir automaticamente subagentes agentes diff pull request pr painel direito agente conclusão"
+  "03f05e395eb0ecad": "proativo abrir automaticamente subagentes agentes diff pull request pr painel direito agente conclusão",
+  "2254780350f5762d": "Vincular issue à conversa",
+  "6e2759235f5cc3b6": "URL da issue",
+  "41ec4ec704e89bb9": "Não foi possível carregar as conexões com os rastreadores de issues.",
+  "e4dc85b9ecac8618": "Insira uma URL de issue que este ambiente possa abrir.",
+  "662f908770257ec9": "Não foi possível carregar a issue.",
+  "5b489c172b37576b": "Vincular issue",
+  "bf500897e704271f": "Cole a URL de uma issue para vinculá-la a esta conversa."
 }

@@ -24876,5 +24876,12 @@
   "56a3cb02e961194c": "Brak subagentów",
   "1108860eb12b1a2c": "Proaktywnie otwieraj panele subagentów, pull requestów i zmian",
   "5343a6d5a58c9fee": "Najpierw otwieraj aktywnych subagentów i powiązane pull requesty. Poza tym otwieraj Zmiany dla edycji w co najmniej 3 plikach lub 50 wierszach.",
-  "03f05e395eb0ecad": "proaktywnie automatycznie otwórz subagenci agenci diff pull request pr prawy panel agent zakończenie"
+  "03f05e395eb0ecad": "proaktywnie automatycznie otwórz subagenci agenci diff pull request pr prawy panel agent zakończenie",
+  "2254780350f5762d": "Powiąż zgłoszenie z wątkiem",
+  "6e2759235f5cc3b6": "Adres URL zgłoszenia",
+  "41ec4ec704e89bb9": "Nie udało się wczytać połączeń z systemami śledzenia zgłoszeń.",
+  "e4dc85b9ecac8618": "Wpisz adres URL zgłoszenia, który można otworzyć w tym środowisku.",
+  "662f908770257ec9": "Nie udało się wczytać zgłoszenia.",
+  "5b489c172b37576b": "Powiąż zgłoszenie",
+  "bf500897e704271f": "Wklej adres URL zgłoszenia, aby powiązać je z tym wątkiem."
 }

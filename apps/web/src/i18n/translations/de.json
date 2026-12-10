@@ -23308,5 +23308,12 @@
   "56a3cb02e961194c": "Noch keine Subagenten",
   "1108860eb12b1a2c": "Subagenten-, Pull-Request- und Änderungs-Panels proaktiv öffnen",
   "5343a6d5a58c9fee": "Aktive Subagenten und verknüpfte Pull Requests zuerst öffnen. Andernfalls „Änderungen“ bei Bearbeitungen an mindestens 3 Dateien oder 50 Zeilen öffnen.",
-  "03f05e395eb0ecad": "proaktiv automatisch öffnen subagenten agenten diff pull request pr rechter bereich agent abschluss"
+  "03f05e395eb0ecad": "proaktiv automatisch öffnen subagenten agenten diff pull request pr rechter bereich agent abschluss",
+  "2254780350f5762d": "Issue mit Thread verknüpfen",
+  "6e2759235f5cc3b6": "Issue-URL",
+  "41ec4ec704e89bb9": "Die Verbindungen zu den Issue-Trackern konnten nicht geladen werden.",
+  "e4dc85b9ecac8618": "Gib eine Issue-URL ein, die diese Umgebung öffnen kann.",
+  "662f908770257ec9": "Das Issue konnte nicht geladen werden.",
+  "5b489c172b37576b": "Issue verknüpfen",
+  "bf500897e704271f": "Füge eine Issue-URL ein, um das Issue mit diesem Thread zu verknüpfen."
 }
