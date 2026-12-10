@@ -23237,5 +23237,12 @@
   "56a3cb02e961194c": "Aún no hay subagentes",
   "1108860eb12b1a2c": "Abrir los paneles de subagentes, pull requests y cambios de forma proactiva",
   "5343a6d5a58c9fee": "Abre primero los subagentes activos y las pull requests vinculadas. Si no hay, abre Cambios cuando se editan al menos 3 archivos o 50 líneas.",
-  "03f05e395eb0ecad": "proactivo abrir automáticamente subagentes agentes diff pull request pr panel derecho agente finalización"
+  "03f05e395eb0ecad": "proactivo abrir automáticamente subagentes agentes diff pull request pr panel derecho agente finalización",
+  "2254780350f5762d": "Vincular incidencia al hilo",
+  "6e2759235f5cc3b6": "URL de la incidencia",
+  "41ec4ec704e89bb9": "No se pudieron cargar las conexiones a los gestores de incidencias.",
+  "e4dc85b9ecac8618": "Introduce una URL de incidencia que este entorno pueda abrir.",
+  "662f908770257ec9": "No se pudo cargar la incidencia.",
+  "5b489c172b37576b": "Vincular incidencia",
+  "bf500897e704271f": "Pega la URL de una incidencia para vincularla a este hilo."
 }
