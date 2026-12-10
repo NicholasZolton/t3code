@@ -714,16 +714,15 @@ describe("ssh tunnel scripts", () => {
         const staleProbe = yield* Deferred.make<void>();
         const replacementProbe = yield* Deferred.make<void>();
         let stale = false;
-        let localPort = 41_773;
         let launches = 0;
         let stops = 0;
         let tunnelKills = 0;
         let remoteRunning = false;
         const httpClient = HttpClient.make((request) => {
-          if (stale && request.url.includes(":41773/")) {
+          if (stale && launches === 1) {
             return Deferred.succeed(staleProbe, undefined).pipe(Effect.andThen(Effect.never));
           }
-          if (replacement === "unavailable" && request.url.includes(":41774/")) {
+          if (replacement === "unavailable" && launches === 2) {
             return Deferred.succeed(replacementProbe, undefined).pipe(Effect.andThen(Effect.never));
           }
           return Effect.succeed(
@@ -768,8 +767,7 @@ describe("ssh tunnel scripts", () => {
             NetService.NetService,
             NetService.NetService.of({
               ...testNetService,
-              hasListenerOnHost: (port) => Effect.succeed(!stale || port !== 41_773),
-              reserveLoopbackPort: () => Effect.sync(() => localPort++),
+              hasListenerOnHost: () => Effect.succeed(!stale || launches === 2),
             }),
           ),
           SshAuth.SshPasswordPrompt.disabledLayer,

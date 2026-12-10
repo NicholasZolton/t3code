@@ -1,3 +1,4 @@
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@t3tools/shared/keybindings";
 import { type AssistantCitation, EnvironmentId, MessageId, ThreadId } from "@t3tools/contracts";
 import {
   serializeAssistantCitation,
@@ -320,6 +321,7 @@ describe("citation comment voice persistence across thread switches", () => {
         <HiddenThreadContext value={hidden}>
           <ComposerContextActionsContext value={composerActions}>
             <ComposerPromptEditorTiptap
+              keybindings={DEFAULT_RESOLVED_KEYBINDINGS}
               draftKey={activeThread}
               editorRef={editorRef}
               value={prompts[activeThread] ?? ""}
