@@ -574,7 +574,7 @@ function OpenCommandPaletteDialog(props: {
     activeThread?.environmentId ?? ("" as EnvironmentId),
   );
   const linkIssueAction = useLinkIssueAction(
-    activeThread === null ? null : scopeThreadRef(activeThread.environmentId, activeThread.id),
+    activeThread ? scopeThreadRef(activeThread.environmentId, activeThread.id) : null,
     activeThreadServerConfig?.environment.capabilities.issues === true,
   );
   const canShareActiveThreadWithGuest = useAtomValue(
