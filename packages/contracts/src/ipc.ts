@@ -1141,6 +1141,7 @@ export type SystemSettingsPane = typeof SystemSettingsPaneSchema.Type;
 export interface DesktopBridge {
   isCustomFrontend?: () => boolean;
   restoreBundledFrontend?: () => Promise<void>;
+  chooseCustomFrontend?: () => Promise<void>;
   readonly connectConfig?: {
     readonly clerkPublishableKey: string;
     readonly clerkJwtTemplate: string;

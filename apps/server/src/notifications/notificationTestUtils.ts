@@ -1,4 +1,4 @@
-// @effect-diagnostics-next-line nodeBuiltinImport:off -- Independent crypto primitives verify interoperability, not a copy of the sender.
+// oxlint-disable-next-line effecttsgo/node-builtin-import -- Independent crypto primitives verify interoperability, not a copy of the sender.
 import * as NodeCrypto from "node:crypto";
 import * as PlatformCrypto from "@effect/platform-node/NodeCrypto";
 import * as Layer from "effect/Layer";
