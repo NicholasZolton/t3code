@@ -62,7 +62,7 @@ const readFnoxSecrets = Effect.fn("readFnoxSecrets")(function* (
     return yield* new FnoxExportError({ reason: `fnox export exited with code ${output.code}` });
   }
   const exported = yield* decodeFnoxExport(output.stdout).pipe(
-    // Schema issues quote the input, which holds secret values.
+    // oxlint-disable-next-line t3code/require-error-cause -- Schema issues quote the input, which holds secret values.
     Effect.mapError(() => new FnoxExportError({ reason: "fnox export printed unexpected output" })),
   );
   return exported.secrets;
