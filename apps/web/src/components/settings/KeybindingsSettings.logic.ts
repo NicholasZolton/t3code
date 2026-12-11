@@ -417,6 +417,7 @@ export function filterKeybindingRows(
   return searchItems(rows, normalizedQuery, (row) => [
     commandLabel(row.command, resolve),
     row.command,
+    ...(row.command === "thread.copyReference" ? [resolve(msg("Pull request"))] : []),
     { value: formatShortcutLabel(row.binding.shortcut, platform), weight: 100, fuzzy: false },
     { value: row.key, weight: 100 },
     { value: row.when, weight: 200, fuzzy: false },
