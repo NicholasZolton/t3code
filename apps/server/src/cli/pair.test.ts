@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - CLI integration exercises Node HTTP and filesystem boundaries.
+// oxlint-disable effecttsgo/node-builtin-import -- CLI integration exercises Node HTTP and filesystem boundaries.
 import * as NodeHttp from "node:http";
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
@@ -145,7 +145,7 @@ function makeTailscaleHarness(): {
   const fetch: typeof globalThis.fetch = async (input, init) => {
     const url = new URL(input instanceof Request ? input.url : input);
     if (url.hostname !== TAILNET_HOST) {
-      // @effect-diagnostics-next-line globalFetch:off - Exercise the configured Fetch implementation against the real HTTP fixture.
+      // oxlint-disable-next-line effecttsgo/global-fetch -- Exercise the configured Fetch implementation against the real HTTP fixture.
       return globalThis.fetch(input, init);
     }
     const target = mappings.get(Number(url.port) || 443);
@@ -153,7 +153,7 @@ function makeTailscaleHarness(): {
       return new Response("Bad Gateway", { status: 502 });
     }
     try {
-      // @effect-diagnostics-next-line globalFetch:off - Stand in for Tailscale's HTTPS proxy while keeping its backend real.
+      // oxlint-disable-next-line effecttsgo/global-fetch -- Stand in for Tailscale's HTTPS proxy while keeping its backend real.
       return await globalThis.fetch(new URL(`${url.pathname}${url.search}`, target), init);
     } catch {
       return new Response("Bad Gateway", { status: 502 });

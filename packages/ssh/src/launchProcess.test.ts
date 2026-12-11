@@ -1,4 +1,3 @@
-// @effect-diagnostics nodeBuiltinImport:off - Exercise the SSH launch shell against an owned HTTP process.
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";

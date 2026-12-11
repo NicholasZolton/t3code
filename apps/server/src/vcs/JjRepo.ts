@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off
+// oxlint-disable effecttsgo/node-builtin-import -- Read colocated Git and Jujutsu workspace metadata.
 import * as NodePath from "node:path";
 
 import * as Effect from "effect/Effect";

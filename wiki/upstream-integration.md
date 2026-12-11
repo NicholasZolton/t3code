@@ -6,19 +6,19 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: opencode/gpt-6.2-astra
-  at: 2026-12-10T17:22:18+00:00
+  at: 2026-12-11T17:06:24+00:00
 verified:
   - by: opencode/gpt-6.2-astra
-    at: 2026-12-10T17:22:18+00:00
+    at: 2026-12-11T17:06:24+00:00
 snapshot:
-  at: 2026-12-10T17:22:18+00:00
-  fork_main: be5458fb359f5d227cfd84f8d0122e27a98692d3
-  upstream_main: d65a9e33d531dea4b2a7211555676788514d355e
-  shared_baseline: 3afb99af907c177ba5af3330210ffd23f14dbd0b
-  last_main_integration: 478aaedc86f2f624f7b60a96a2db27ab4d16df01
-  last_main_upstream: 3afb99af907c177ba5af3330210ffd23f14dbd0b
-  missing_upstream_on_main: 290
-  branch_integration: 2e60cd15cf6917f130eed2123f675b83b1458356
+  at: 2026-12-11T17:06:24+00:00
+  fork_main: df783ac949e835e9b02dce2221afec6c3125c677
+  upstream_main: 0546d8a7003288140259faa75bdaa2700350ba20
+  shared_baseline: d65a9e33d531dea4b2a7211555676788514d355e
+  last_main_integration: df783ac949e835e9b02dce2221afec6c3125c677
+  last_main_upstream: d65a9e33d531dea4b2a7211555676788514d355e
+  missing_upstream_on_main: 454
+  branch_integration: eeb31f739bec36a45155489eb7bb92d657378030
   missing_upstream_on_branch: 0
 sources:
   - id: november-28-upstream
@@ -444,6 +444,10 @@ sources:
 ---
 
 # Upstream integration
+
+## December 11 sync
+
+[PR #116](https://github.com/NicholasZolton/t3code/pull/116) brought fork `main` through `d65a9e33d5`. The [December 11 candidate](https://github.com/NicholasZolton/t3code/commit/eeb31f739bec36a45155489eb7bb92d657378030) adds 454 commits through [upstream `0546d8a700`](https://github.com/pingdotgg/t3code/commit/0546d8a7003288140259faa75bdaa2700350ba20). Upstream now enables linked environments by default; the fork retains tailnet address verification for plain HTTP peers. Worktree folder grouping uses upstream’s collision handling under the creation lock.
 
 ## December 10 sync
 

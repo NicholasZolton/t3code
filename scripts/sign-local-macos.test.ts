@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - Exercise native signing with isolated keychains and OpenSSL.
+// oxlint-disable effecttsgo/node-builtin-import -- Exercise native signing with isolated keychains and OpenSSL.
 
 import * as NodeChildProcess from "node:child_process";
 import * as NodeCrypto from "node:crypto";

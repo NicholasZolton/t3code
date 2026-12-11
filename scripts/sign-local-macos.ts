@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - Native signing shares Promise-based I/O with @electron/osx-sign.
+// oxlint-disable effecttsgo/node-builtin-import -- Native signing shares Promise-based I/O with @electron/osx-sign.
 
 import * as NodeChildProcess from "node:child_process";
 import * as NodeFSP from "node:fs/promises";
