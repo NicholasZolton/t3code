@@ -13,7 +13,7 @@ import { T, useGT, useMessages } from "gt-react";
 import { LinkIcon } from "lucide-react";
 import { useRef, useState } from "react";
 
-import { registerThreadOverlay } from "~/components/chat/threadOverlayRetention";
+import { registerChatOverlay } from "~/components/chat/threadOverlayRetention";
 import { ITEM_ICON_CLASS, type CommandPaletteActionItem } from "~/components/CommandPalette.logic";
 import { Button } from "~/components/ui/button";
 import {
@@ -40,9 +40,9 @@ const dialogThreadAtom = Atom.make<ScopedThreadRef | null>(null).pipe(
   Atom.withLabel("fork:link-issue-dialog-thread"),
 );
 
-registerThreadOverlay((threadKey) => {
+registerChatOverlay((shown) => {
   const threadRef = appAtomRegistry.get(dialogThreadAtom);
-  if (threadRef !== null && scopedThreadKey(threadRef) !== threadKey) {
+  if (threadRef !== null && !shown(scopedThreadKey(threadRef))) {
     appAtomRegistry.set(dialogThreadAtom, null);
   }
 });

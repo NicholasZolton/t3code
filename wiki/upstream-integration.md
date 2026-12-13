@@ -6,19 +6,19 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: opencode/gpt-6.2-astra
-  at: 2026-12-11T17:06:24+00:00
+  at: 2026-12-13T21:58:54+00:00
 verified:
   - by: opencode/gpt-6.2-astra
-    at: 2026-12-11T17:06:24+00:00
+    at: 2026-12-13T21:58:54+00:00
 snapshot:
-  at: 2026-12-11T17:06:24+00:00
-  fork_main: df783ac949e835e9b02dce2221afec6c3125c677
-  upstream_main: 0546d8a7003288140259faa75bdaa2700350ba20
-  shared_baseline: d65a9e33d531dea4b2a7211555676788514d355e
-  last_main_integration: df783ac949e835e9b02dce2221afec6c3125c677
-  last_main_upstream: d65a9e33d531dea4b2a7211555676788514d355e
-  missing_upstream_on_main: 454
-  branch_integration: eeb31f739bec36a45155489eb7bb92d657378030
+  at: 2026-12-13T21:58:54+00:00
+  fork_main: 5e702d3a583e63d691d1340093bcf7f566fecb1f
+  upstream_main: 23294d560b35f6ef05da930acb73d4ed1a2d5e1a
+  shared_baseline: 0546d8a7003288140259faa75bdaa2700350ba20
+  last_main_integration: 5e702d3a583e63d691d1340093bcf7f566fecb1f
+  last_main_upstream: 0546d8a7003288140259faa75bdaa2700350ba20
+  missing_upstream_on_main: 656
+  branch_integration: 2e861d4c326b630cf3162a995db228fa196dcdd1
   missing_upstream_on_branch: 0
 sources:
   - id: november-28-upstream
@@ -445,9 +445,13 @@ sources:
 
 # Upstream integration
 
+## December 13 sync
+
+[PR #117](https://github.com/NicholasZolton/t3code/pull/117) brought fork `main` through `0546d8a700`. The [December 13 candidate](https://github.com/NicholasZolton/t3code/commit/2e861d4c326b630cf3162a995db228fa196dcdd1) adds 656 commits through [upstream `23294d560b`](https://github.com/pingdotgg/t3code/commit/23294d560b35f6ef05da930acb73d4ed1a2d5e1a). Direct Android notifications now share upstream’s foreground-work filter and completion preference with relay delivery. The fork’s Codex quota conversion stays in provider-core, including upstream’s expired-window handling.
+
 ## December 11 sync
 
-[PR #116](https://github.com/NicholasZolton/t3code/pull/116) brought fork `main` through `d65a9e33d5`. The [December 11 candidate](https://github.com/NicholasZolton/t3code/commit/eeb31f739bec36a45155489eb7bb92d657378030) adds 454 commits through [upstream `0546d8a700`](https://github.com/pingdotgg/t3code/commit/0546d8a7003288140259faa75bdaa2700350ba20). Upstream now enables linked environments by default; the fork retains tailnet address verification for plain HTTP peers. Worktree folder grouping uses upstream’s collision handling under the creation lock.
+[PR #116](https://github.com/NicholasZolton/t3code/pull/116) brought fork `main` through `d65a9e33d5`. [PR #117](https://github.com/NicholasZolton/t3code/pull/117) merged as [`5e702d3a58`](https://github.com/NicholasZolton/t3code/commit/5e702d3a583e63d691d1340093bcf7f566fecb1f), adding 454 commits through [upstream `0546d8a700`](https://github.com/pingdotgg/t3code/commit/0546d8a7003288140259faa75bdaa2700350ba20). Upstream now enables linked environments by default; the fork retains tailnet address verification for plain HTTP peers. Worktree folder grouping uses upstream’s collision handling under the creation lock.
 
 ## December 10 sync
 

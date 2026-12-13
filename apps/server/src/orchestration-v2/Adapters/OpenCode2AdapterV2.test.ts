@@ -2134,8 +2134,8 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
                 ev("session.inbox.delivered", { sessionID: CHILD, inboxID: "msg_again_input" }),
                 execStart(CHILD),
                 execOk(CHILD),
-                execOk(),
                 subagentReport("msg_report_2", "SECOND_OK"),
+                execOk(),
               ],
         );
         yield* thread.startTurn("hi");
@@ -2159,6 +2159,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
           );
           return;
         }
+        yield* harness.awaitEventOf("turn.terminal");
         const all = harness.events();
         const secondIdx = all.findIndex(
           (e) =>

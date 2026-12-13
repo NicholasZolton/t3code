@@ -407,6 +407,13 @@ it.live(
           Effect.flip,
         );
         assert.instanceOf(error, ThreadLaunch.ThreadLaunchBaseRefRequiredError);
+        // Colocated workspaces are still Git repositories even though checkpoints are disabled.
+        yield* fs.makeDirectory((yield* Path.Path).join(repo, ".jj"));
+        assert.isFalse(
+          yield* Effect.flatMap(ThreadLaunch.ThreadLaunchService, (launches) =>
+            launches.isNonGitProject(projectId),
+          ).pipe(Effect.provide(makeLaunchFixture({ workspaceRoot: repo }).layer)),
+        );
         const selected = yield* Effect.flatMap(ThreadLaunch.ThreadLaunchService, (launches) =>
           launches.resolveClientWorkspaceStrategy({
             projectId,

@@ -142,7 +142,7 @@ describe("ClientSettings rich text composer", () => {
     expect(decodeClientSettings({ sendShortcut: "mod-enter" }).composerRichTextEnabled).toBe(true);
   });
 
-  it("preserves an explicit opt-out through patches and persistence", () => {
+  it("preserves an explicit opt-out through persistence", () => {
     const preference = { composerRichTextEnabled: false };
     expect(encodeClientSettings(decodeClientSettings(preference))).toMatchObject(preference);
   });
@@ -280,16 +280,12 @@ describe("ClientSettings notifications", () => {
       expect(encodeClientSettings(settings).inAppNotificationsEnabled).toBe(
         inAppNotificationsEnabled,
       );
-      expect(decodeClientSettings({ inAppNotificationsEnabled }).inAppNotificationsEnabled).toBe(
-        inAppNotificationsEnabled,
-      );
     },
   );
 
   it.each(["true", 1, null])(
     "rejects an invalid in-app notification preference %s",
     (inAppNotificationsEnabled) => {
-      expect(() => decodeClientSettings({ inAppNotificationsEnabled })).toThrow();
       expect(() => decodeClientSettings({ inAppNotificationsEnabled })).toThrow();
     },
   );
@@ -299,14 +295,12 @@ describe("ClientSettings notifications", () => {
     (notificationMode) => {
       const settings = decodeClientSettings({ notificationMode });
       expect(encodeClientSettings(settings).notificationMode).toBe(notificationMode);
-      expect(decodeClientSettings({ notificationMode }).notificationMode).toBe(notificationMode);
     },
   );
 
   it.each(["always", true, null])(
     "rejects unsupported notification mode %s",
     (notificationMode) => {
-      expect(() => decodeClientSettings({ notificationMode })).toThrow();
       expect(() => decodeClientSettings({ notificationMode })).toThrow();
     },
   );
@@ -320,9 +314,6 @@ describe("ClientSettings default diff file state", () => {
   it.each([true, false])("preserves a saved collapsed preference of %s", (diffFilesCollapsed) => {
     const settings = decodeClientSettings({ diffFilesCollapsed });
     expect(encodeClientSettings(settings).diffFilesCollapsed).toBe(diffFilesCollapsed);
-    expect(decodeClientSettings({ diffFilesCollapsed }).diffFilesCollapsed).toBe(
-      diffFilesCollapsed,
-    );
   });
 });
 
@@ -334,11 +325,9 @@ describe("ClientSettings diff colors", () => {
   it.each(["red-green", "blue-orange"])("round-trips the %s palette", (diffColorScheme) => {
     const settings = decodeClientSettings({ diffColorScheme });
     expect(encodeClientSettings(settings).diffColorScheme).toBe(diffColorScheme);
-    expect(decodeClientSettings({ diffColorScheme }).diffColorScheme).toBe(diffColorScheme);
   });
 
   it("rejects unsupported palettes", () => {
-    expect(() => decodeClientSettings({ diffColorScheme: "purple-yellow" })).toThrow();
     expect(() => decodeClientSettings({ diffColorScheme: "purple-yellow" })).toThrow();
   });
 });
@@ -351,11 +340,9 @@ describe("ClientSettings chat width", () => {
   it.each(["comfortable", "wide", "full"])("round-trips the %s width", (chatWidth) => {
     const settings = decodeClientSettings({ chatWidth });
     expect(encodeClientSettings(settings).chatWidth).toBe(chatWidth);
-    expect(decodeClientSettings({ chatWidth }).chatWidth).toBe(chatWidth);
   });
 
   it("rejects unsupported widths", () => {
-    expect(() => decodeClientSettings({ chatWidth: "huge" })).toThrow();
     expect(() => decodeClientSettings({ chatWidth: "huge" })).toThrow();
   });
 });
@@ -369,9 +356,6 @@ describe("ClientSettings load balancing", () => {
   it.each([true, false])("preserves a saved choice of %s", (loadBalancingEnabled) => {
     const settings = decodeClientSettings({ loadBalancingEnabled });
     expect(encodeClientSettings(settings).loadBalancingEnabled).toBe(loadBalancingEnabled);
-    expect(decodeClientSettings({ loadBalancingEnabled }).loadBalancingEnabled).toBe(
-      loadBalancingEnabled,
-    );
   });
 });
 
