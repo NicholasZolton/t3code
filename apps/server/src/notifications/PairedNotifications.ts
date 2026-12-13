@@ -46,6 +46,7 @@ import * as AuthSessions from "../persistence/AuthSessions.ts";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as ThreadManagement from "../orchestration-v2/ThreadManagementService.ts";
 import * as ProjectService from "../project/ProjectService.ts";
+import { makeForegroundWorkTracker } from "../orchestration-v2/foregroundWork.ts";
 import { shouldPublishAgentAwarenessEvent } from "../relay/AgentAwarenessRelay.ts";
 import { forkParked } from "../serverActivation.ts";
 import * as NotificationStore from "./NotificationStore.ts";
@@ -478,9 +479,10 @@ const make = Effect.gen(function* () {
     function* () {
       if (!configured || started) return;
       started = true;
+      const isForegroundItem = makeForegroundWorkTracker();
       yield* forkParked(
         Stream.runForEach(threads.streamDomainEvents, (event) =>
-          shouldPublishAgentAwarenessEvent(event)
+          shouldPublishAgentAwarenessEvent(event, isForegroundItem(event))
             ? publishThread(event.threadId).pipe(
                 Effect.catch(() => Effect.logWarning("Could not queue paired agent activity.")),
               )

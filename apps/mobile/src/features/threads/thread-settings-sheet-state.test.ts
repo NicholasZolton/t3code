@@ -12,10 +12,8 @@ import {
   withRememberedModelOptions,
 } from "../../state/use-model-option-memory";
 import {
-  visibleCatalogModels,
   canCommitPendingModel,
-  favoritesFirst,
-  modelMatchesCatalogQuery,
+  favoriteCatalogModels,
   pendingModelAfterPress,
 } from "./thread-settings-sheet-state";
 
@@ -76,72 +74,17 @@ afterEach(() => {
 });
 
 describe("thread settings sheet state", () => {
-  it("keeps favorites in catalog order ahead of other models", () => {
-    const models = [
-      modelOption("first"),
-      modelOption("second"),
-      modelOption("third"),
-      modelOption("fourth"),
-    ];
-    const favorites = new Set([models[2]!.key, models[0]!.key]);
-
-    expect(favoritesFirst(models, favorites).map((model) => model.selection.model)).toEqual([
-      "first",
-      "third",
-      "second",
-      "fourth",
-    ]);
-    expect(models.map((model) => model.selection.model)).toEqual([
-      "first",
-      "second",
-      "third",
-      "fourth",
-    ]);
-    const visible = (query: string, favoritesOnly = false) =>
-      visibleCatalogModels({
-        models,
-        providerLabel: "Codex",
-        query,
-        favoriteKeys: favorites,
-        favoritesOnly,
-        showLegacy: false,
-        isDisplayed: () => false,
-      }).map((model) => model.selection.model);
-    expect(visible("codex")).toEqual(["first", "third", "second", "fourth"]);
-    expect(visible("fir")).toEqual(["first"]);
-    expect(visible("codex", true)).toEqual(["first", "third"]);
-  });
-
-  it("clears staging when the applied model is pressed", () => {
+  it("excludes a retired selection from the visible favorites", () => {
+    const retired = { ...modelOption("old"), isRetired: true };
     expect(
-      pendingModelAfterPress({
-        current: modelOption("gpt-next"),
-        pressed: modelOption("gpt-current"),
-        pressedIsApplied: true,
-      }),
-    ).toBeNull();
+      favoriteCatalogModels(
+        [{ providerKey: "codex", providerLabel: "Codex", models: [retired, modelOption("new")] }],
+        new Set([retired.key]),
+      ),
+    ).toEqual([]);
   });
 
-  it("preserves staged options when the highlighted model is pressed again", () => {
-    const pending = modelOption("gpt-next", [{ id: "effort", value: "high" }]);
-
-    expect(
-      pendingModelAfterPress({
-        current: pending,
-        pressed: modelOption("gpt-next"),
-        pressedIsApplied: false,
-        restoreSelection: withRememberedModelOptions,
-      })?.selection.options,
-    ).toEqual([{ id: "effort", value: "high" }]);
-  });
-  it("finds a model whose name and query encode the same accent differently", () => {
-    const model = { ...modelOption("cafe-pro"), label: "Caf\u00e9 Pro" };
-    expect(modelMatchesCatalogQuery({ model, providerLabel: "Pi", query: "Cafe\u0301 Pro" })).toBe(
-      true,
-    );
-  });
-
-  it("previews remembered options before Save when switching models", () => {
+  it("restores remembered options when switching models", () => {
     const remembered = [
       { id: "effort", value: "high" },
       { id: "serviceTier", value: "priority" },
@@ -150,7 +93,6 @@ describe("thread settings sheet state", () => {
     const pressed = modelOption("gpt-other");
 
     const pending = pendingModelAfterPress({
-      current: modelOption("gpt-next"),
       pressed,
       pressedIsApplied: false,
       restoreSelection: withRememberedModelOptions,
@@ -167,7 +109,7 @@ describe("thread settings sheet state", () => {
     expect(pending?.selection).toEqual(withRememberedModelOptions(pressed.selection));
   });
 
-  it("cannot save a staged model after sign-out removes it from the catalog", () => {
+  it("cannot select a model after sign-out removes it from the catalog", () => {
     const pending = modelOption("gemini-native");
     const group = { providerKey: "codex", providerLabel: "Codex", models: [pending] };
 

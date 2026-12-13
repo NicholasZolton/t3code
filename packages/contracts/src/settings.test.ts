@@ -9,7 +9,6 @@ import {
   ProviderInstanceId,
 } from "./providerInstance.ts";
 import {
-  ClientSettingsPatch,
   ClientSettingsSchema,
   ClaudeSettings,
   DEFAULT_SERVER_SETTINGS,
@@ -23,7 +22,6 @@ import {
 } from "./settings.ts";
 
 const decodeClientSettings = Schema.decodeUnknownSync(ClientSettingsSchema);
-const decodeClientSettingsPatch = Schema.decodeUnknownSync(ClientSettingsPatch);
 const encodeClientSettings = Schema.encodeSync(ClientSettingsSchema);
 const decodeServerSettings = Schema.decodeUnknownSync(ServerSettings);
 const encodeProviderInstanceEnvironment = Schema.encodeSync(ProviderInstanceEnvironment);
@@ -146,7 +144,6 @@ describe("ClientSettings rich text composer", () => {
 
   it("preserves an explicit opt-out through patches and persistence", () => {
     const preference = { composerRichTextEnabled: false };
-    expect(decodeClientSettingsPatch(preference)).toEqual(preference);
     expect(encodeClientSettings(decodeClientSettings(preference))).toMatchObject(preference);
   });
 });
@@ -283,9 +280,9 @@ describe("ClientSettings notifications", () => {
       expect(encodeClientSettings(settings).inAppNotificationsEnabled).toBe(
         inAppNotificationsEnabled,
       );
-      expect(
-        decodeClientSettingsPatch({ inAppNotificationsEnabled }).inAppNotificationsEnabled,
-      ).toBe(inAppNotificationsEnabled);
+      expect(decodeClientSettings({ inAppNotificationsEnabled }).inAppNotificationsEnabled).toBe(
+        inAppNotificationsEnabled,
+      );
     },
   );
 
@@ -293,7 +290,7 @@ describe("ClientSettings notifications", () => {
     "rejects an invalid in-app notification preference %s",
     (inAppNotificationsEnabled) => {
       expect(() => decodeClientSettings({ inAppNotificationsEnabled })).toThrow();
-      expect(() => decodeClientSettingsPatch({ inAppNotificationsEnabled })).toThrow();
+      expect(() => decodeClientSettings({ inAppNotificationsEnabled })).toThrow();
     },
   );
 
@@ -302,9 +299,7 @@ describe("ClientSettings notifications", () => {
     (notificationMode) => {
       const settings = decodeClientSettings({ notificationMode });
       expect(encodeClientSettings(settings).notificationMode).toBe(notificationMode);
-      expect(decodeClientSettingsPatch({ notificationMode }).notificationMode).toBe(
-        notificationMode,
-      );
+      expect(decodeClientSettings({ notificationMode }).notificationMode).toBe(notificationMode);
     },
   );
 
@@ -312,7 +307,7 @@ describe("ClientSettings notifications", () => {
     "rejects unsupported notification mode %s",
     (notificationMode) => {
       expect(() => decodeClientSettings({ notificationMode })).toThrow();
-      expect(() => decodeClientSettingsPatch({ notificationMode })).toThrow();
+      expect(() => decodeClientSettings({ notificationMode })).toThrow();
     },
   );
 });
@@ -325,7 +320,7 @@ describe("ClientSettings default diff file state", () => {
   it.each([true, false])("preserves a saved collapsed preference of %s", (diffFilesCollapsed) => {
     const settings = decodeClientSettings({ diffFilesCollapsed });
     expect(encodeClientSettings(settings).diffFilesCollapsed).toBe(diffFilesCollapsed);
-    expect(decodeClientSettingsPatch({ diffFilesCollapsed }).diffFilesCollapsed).toBe(
+    expect(decodeClientSettings({ diffFilesCollapsed }).diffFilesCollapsed).toBe(
       diffFilesCollapsed,
     );
   });
@@ -339,12 +334,12 @@ describe("ClientSettings diff colors", () => {
   it.each(["red-green", "blue-orange"])("round-trips the %s palette", (diffColorScheme) => {
     const settings = decodeClientSettings({ diffColorScheme });
     expect(encodeClientSettings(settings).diffColorScheme).toBe(diffColorScheme);
-    expect(decodeClientSettingsPatch({ diffColorScheme }).diffColorScheme).toBe(diffColorScheme);
+    expect(decodeClientSettings({ diffColorScheme }).diffColorScheme).toBe(diffColorScheme);
   });
 
   it("rejects unsupported palettes", () => {
     expect(() => decodeClientSettings({ diffColorScheme: "purple-yellow" })).toThrow();
-    expect(() => decodeClientSettingsPatch({ diffColorScheme: "purple-yellow" })).toThrow();
+    expect(() => decodeClientSettings({ diffColorScheme: "purple-yellow" })).toThrow();
   });
 });
 
@@ -356,12 +351,12 @@ describe("ClientSettings chat width", () => {
   it.each(["comfortable", "wide", "full"])("round-trips the %s width", (chatWidth) => {
     const settings = decodeClientSettings({ chatWidth });
     expect(encodeClientSettings(settings).chatWidth).toBe(chatWidth);
-    expect(decodeClientSettingsPatch({ chatWidth }).chatWidth).toBe(chatWidth);
+    expect(decodeClientSettings({ chatWidth }).chatWidth).toBe(chatWidth);
   });
 
   it("rejects unsupported widths", () => {
     expect(() => decodeClientSettings({ chatWidth: "huge" })).toThrow();
-    expect(() => decodeClientSettingsPatch({ chatWidth: "huge" })).toThrow();
+    expect(() => decodeClientSettings({ chatWidth: "huge" })).toThrow();
   });
 });
 
@@ -374,7 +369,7 @@ describe("ClientSettings load balancing", () => {
   it.each([true, false])("preserves a saved choice of %s", (loadBalancingEnabled) => {
     const settings = decodeClientSettings({ loadBalancingEnabled });
     expect(encodeClientSettings(settings).loadBalancingEnabled).toBe(loadBalancingEnabled);
-    expect(decodeClientSettingsPatch({ loadBalancingEnabled }).loadBalancingEnabled).toBe(
+    expect(decodeClientSettings({ loadBalancingEnabled }).loadBalancingEnabled).toBe(
       loadBalancingEnabled,
     );
   });
@@ -384,7 +379,7 @@ describe("ClientSettings composer context strip", () => {
   it("defaults to draft-only and accepts a persistent strip preference", () => {
     expect(decodeClientSettings({}).persistComposerContextStrip).toBe(false);
     expect(
-      decodeClientSettingsPatch({ persistComposerContextStrip: true }).persistComposerContextStrip,
+      decodeClientSettings({ persistComposerContextStrip: true }).persistComposerContextStrip,
     ).toBe(true);
   });
 });
@@ -421,7 +416,7 @@ describe("ClientSettings window capture", () => {
 
   it("accepts capture preference updates", () => {
     expect(
-      decodeClientSettingsPatch({
+      decodeClientSettings({
         snapShotEnabled: true,
         snapShotIncludeAccessibility: false,
         snapShotShortcut: {
@@ -437,7 +432,7 @@ describe("ClientSettings window capture", () => {
         snapShotFlash: false,
         snapShotAnimations: false,
       }),
-    ).toEqual({
+    ).toMatchObject({
       snapShotEnabled: true,
       snapShotIncludeAccessibility: false,
       snapShotShortcut: {
@@ -456,19 +451,19 @@ describe("ClientSettings window capture", () => {
   });
 
   it("rejects unknown capture sounds", () => {
-    expect(() => decodeClientSettingsPatch({ snapShotSound: "doorbell" })).toThrow();
+    expect(() => decodeClientSettings({ snapShotSound: "doorbell" })).toThrow();
   });
 
   it("accepts modifier pair shortcuts", () => {
     expect(
-      decodeClientSettingsPatch({
+      decodeClientSettings({
         snapShotShortcut: { kind: "modifier-pair", modifier: "meta" },
       }),
-    ).toEqual({
+    ).toMatchObject({
       snapShotShortcut: { kind: "modifier-pair", modifier: "meta" },
     });
     expect(() =>
-      decodeClientSettingsPatch({
+      decodeClientSettings({
         snapShotShortcut: { kind: "modifier-pair", modifier: "hyper" },
       }),
     ).toThrow();
@@ -476,7 +471,7 @@ describe("ClientSettings window capture", () => {
 
   it("rejects a capture shortcut with no modifier", () => {
     expect(() =>
-      decodeClientSettingsPatch({
+      decodeClientSettings({
         snapShotShortcut: {
           key: "w",
           metaKey: false,
@@ -493,7 +488,7 @@ describe("ClientSettings window capture", () => {
 describe("ClientSettings proactive panels", () => {
   it("is opt-in and accepts client-local updates", () => {
     expect(decodeClientSettings({}).proactivePanelsEnabled).toBe(false);
-    expect(decodeClientSettingsPatch({ proactivePanelsEnabled: true }).proactivePanelsEnabled).toBe(
+    expect(decodeClientSettings({ proactivePanelsEnabled: true }).proactivePanelsEnabled).toBe(
       true,
     );
   });

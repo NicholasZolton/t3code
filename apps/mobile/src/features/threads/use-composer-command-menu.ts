@@ -42,6 +42,7 @@ import {
 import { USAGE_LIMITS_COMMAND } from "@t3tools/shared/usageLimits";
 import {
   detectComposerTrigger,
+  isTriggerAtPromptStart,
   replaceTextRange,
   serializeComposerFileLink,
   type ComposerTrigger,
@@ -50,6 +51,8 @@ import { normalizeSearchQuery } from "@t3tools/shared/searchRanking";
 import { scoreSearchFields, SEARCH_SECONDARY_FIELD_WEIGHT } from "@t3tools/shared/weightedSearch";
 import { searchProviderSkills } from "@t3tools/client-runtime/providerSkillSearch";
 import {
+  dedupeProviderSkillsByName,
+  dedupeSlashMenuItems,
   getProviderSkillsForSlashMenu,
   getProviderSlashCommandsForSlashMenu,
   resolveProviderSkillsForCwd,
@@ -251,6 +254,7 @@ export function buildComposerModelItems(
     query,
     (option) => ({
       name: option.label,
+      slug: option.slug,
       ...(option.subtitle ? { subProvider: option.subtitle } : {}),
       driverKind: option.providerDriver,
       providerDisplayName: option.providerLabel,
@@ -471,7 +475,7 @@ export function useComposerCommandMenu({
       const commandItems = buildComposerSlashCommandItems(
         {
           query: q,
-          atMessageStart: trigger.rangeStart === 0,
+          atMessageStart: isTriggerAtPromptStart(draftMessage, trigger),
           hasThread,
           hasCompactableConversation,
           offersUsageLimits,
@@ -483,6 +487,7 @@ export function useComposerCommandMenu({
                 slashCommands: getProviderSlashCommandsForSlashMenu(
                   resolveProviderSlashCommandsForCwd(selectedProviderStatus, projectCwd),
                   visibleSkills,
+                  selectedProviderStatus.driver,
                 ),
               }
             : null,
@@ -498,7 +503,7 @@ export function useComposerCommandMenu({
         description: skill.shortDescription ?? skill.description ?? "",
       }));
 
-      return rankSlashCommandItems([...commandItems, ...skillItems], q);
+      return rankSlashCommandItems(dedupeSlashMenuItems([...commandItems, ...skillItems]), q);
     }
 
     if (trigger.kind === "skill") {
@@ -506,13 +511,15 @@ export function useComposerCommandMenu({
         trimLeadingPattern: /^\p{Sc}+/u,
       });
 
-      return searchProviderSkills(skills, normalizedQuery, 20).map((skill) => ({
-        id: `skill:${skill.name}`,
-        type: "skill" as const,
-        skill,
-        label: skill.displayName ?? skill.name,
-        description: skill.shortDescription ?? skill.description ?? "",
-      }));
+      return searchProviderSkills(dedupeProviderSkillsByName(skills), normalizedQuery, 20).map(
+        (skill) => ({
+          id: `skill:${skill.name}`,
+          type: "skill" as const,
+          skill,
+          label: skill.displayName ?? skill.name,
+          description: skill.shortDescription ?? skill.description ?? "",
+        }),
+      );
     }
 
     if (trigger.kind === "path") {
