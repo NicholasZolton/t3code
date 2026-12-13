@@ -1067,16 +1067,16 @@ describe("pooled account columns", () => {
     expect(pool?.windows[0]?.resets.map((reset) => reset.restoresPercent)).toEqual([20, 32]);
   });
   it.each([false, true])("groups Antigravity model families (unnamed: %s)", (unnamed) => {
-    const firstId = unnamed ? "alpha" : "gemini";
+    const firstId = unnamed ? "alpha" : "zeta";
     const firstLabel = unnamed ? "Antigravity" : "Gemini Models";
-    const secondId = unnamed ? "beta" : "3p";
+    const secondId = "beta";
     const secondLabel = unnamed ? "Antigravity" : "Claude and GPT models";
     const antigravity = ProviderDriverKind.make("antigravity");
     const interleaved = [
       {
         id: `${firstId}-weekly`,
         kind: "weekly" as const,
-        label: `${firstLabel} · Weekly`,
+        label: unnamed ? "Antigravity weekly" : "Weekly",
         usedPercent: 55,
         windowDurationMins: 10_080,
       },
@@ -1097,7 +1097,7 @@ describe("pooled account columns", () => {
       {
         id: `${secondId}-weekly`,
         kind: "weekly" as const,
-        label: `${secondLabel} · Weekly`,
+        label: unnamed ? "Antigravity weekly" : "Claude and GPT weekly",
         usedPercent: 25,
         windowDurationMins: 10_080,
       },

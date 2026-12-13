@@ -140,11 +140,17 @@ describe("KeybindingsSettings.logic", () => {
       DEFAULT_RESOLVED_KEYBINDINGS,
       DEFAULT_RESOLVED_KEYBINDINGS.toReversed(),
     ]) {
-      expect(
-        filterKeybindingRows(buildKeybindingRows(bindings), "usage")
-          .slice(0, expected.length)
-          .map((row) => row.command),
-      ).toEqual(expected);
+      const usageCommands = filterKeybindingRows(buildKeybindingRows(bindings), "usage")
+        .map((row) => row.command)
+        .filter((command) => command.startsWith("usage."));
+      // Month and quarter each have separate macOS and non-macOS shortcuts.
+      expect(usageCommands).toEqual(
+        expected.flatMap((command) =>
+          command === "usage.period.month" || command === "usage.period.quarter"
+            ? [command, command]
+            : [command],
+        ),
+      );
       expect(
         buildKeybindingCommandOptions(bindings).filter((command) => command.startsWith("usage.")),
       ).toEqual(expected);
