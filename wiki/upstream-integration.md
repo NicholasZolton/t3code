@@ -6,18 +6,18 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: opencode/gpt-6.2-astra
-  at: 2026-12-14T17:13:01+00:00
+  at: 2026-12-14T17:42:59+00:00
 verified:
   - by: opencode/gpt-6.2-astra
-    at: 2026-12-14T17:13:01+00:00
+    at: 2026-12-14T17:42:59+00:00
 snapshot:
-  at: 2026-12-14T17:13:01+00:00
-  fork_main: 5a98bd446c71b521360b05843b69d54ff63b2ef1
+  at: 2026-12-14T17:42:59+00:00
+  fork_main: 2754a4b4033d1773e7b618fdd9fe03da694e0807
   upstream_main: 7c907c5fc03449a9b928e803519a87a5479a0788
-  shared_baseline: 23294d560b35f6ef05da930acb73d4ed1a2d5e1a
-  last_main_integration: 5a98bd446c71b521360b05843b69d54ff63b2ef1
-  last_main_upstream: 23294d560b35f6ef05da930acb73d4ed1a2d5e1a
-  missing_upstream_on_main: 297
+  shared_baseline: 7c907c5fc03449a9b928e803519a87a5479a0788
+  last_main_integration: 2754a4b4033d1773e7b618fdd9fe03da694e0807
+  last_main_upstream: 7c907c5fc03449a9b928e803519a87a5479a0788
+  missing_upstream_on_main: 0
   branch_integration: 2967955cc64c8b98c51fe9c5ed26f75954142739
   missing_upstream_on_branch: 0
 sources:
@@ -447,7 +447,7 @@ sources:
 
 ## December 14 sync
 
-[PR #118](https://github.com/NicholasZolton/t3code/pull/118) brought fork `main` through `23294d560b`. The [December 14 merge candidate](https://github.com/NicholasZolton/t3code/commit/2967955cc64c8b98c51fe9c5ed26f75954142739) includes the next 297 upstream commits through [`7c907c5fc0`](https://github.com/pingdotgg/t3code/commit/7c907c5fc03449a9b928e803519a87a5479a0788). Upstream’s checkpoint preparation works alongside the fork’s exclusion notices; session discovery still excludes configured managed worktrees.
+[PR #118](https://github.com/NicholasZolton/t3code/pull/118) brought fork `main` through `23294d560b`. [PR #119](https://github.com/NicholasZolton/t3code/pull/119) merged into fork `main` at `2754a4b403`, incorporating the next 297 upstream commits through [`7c907c5fc0`](https://github.com/pingdotgg/t3code/commit/7c907c5fc03449a9b928e803519a87a5479a0788). Upstream’s checkpoint preparation works alongside the fork’s exclusion notices; session discovery still excludes configured managed worktrees.
 
 ## December 13 sync
 

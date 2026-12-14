@@ -2,7 +2,7 @@
 
 ## 2026-12-14
 
-- Recorded the [December 14 merge candidate](upstream-integration.md#december-14-sync) and verified PR #118 on fork `main`.
+- Verified the completed [December 14 sync](upstream-integration.md#december-14-sync): PR #119 reached fork `main` with zero upstream commits missing through `7c907c5fc0`.
 
 ## 2026-12-13
 
