@@ -29,9 +29,9 @@ vi.mock("@clerk/expo", () => ({
   useUser: () => ({ user: null }),
 }));
 vi.mock("@react-navigation/native", () => ({
-  useNavigation: () => ({}),
   useNavigationState: () => null,
 }));
+vi.mock("../layout/account-presentation", () => ({ openAccount: vi.fn() }));
 vi.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ bottom: 0 }) }));
 vi.mock("../cloud/publicConfig", () => ({ hasCloudPublicConfig: () => harness.cloudConfigured }));
 vi.mock("../layout/workspace/navigation-tab-order", () => ({

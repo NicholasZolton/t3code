@@ -6,19 +6,19 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: opencode/gpt-6.2-astra
-  at: 2026-12-13T21:58:54+00:00
+  at: 2026-12-14T17:13:01+00:00
 verified:
   - by: opencode/gpt-6.2-astra
-    at: 2026-12-13T21:58:54+00:00
+    at: 2026-12-14T17:13:01+00:00
 snapshot:
-  at: 2026-12-13T21:58:54+00:00
-  fork_main: 5e702d3a583e63d691d1340093bcf7f566fecb1f
-  upstream_main: 23294d560b35f6ef05da930acb73d4ed1a2d5e1a
-  shared_baseline: 0546d8a7003288140259faa75bdaa2700350ba20
-  last_main_integration: 5e702d3a583e63d691d1340093bcf7f566fecb1f
-  last_main_upstream: 0546d8a7003288140259faa75bdaa2700350ba20
-  missing_upstream_on_main: 656
-  branch_integration: 2e861d4c326b630cf3162a995db228fa196dcdd1
+  at: 2026-12-14T17:13:01+00:00
+  fork_main: 5a98bd446c71b521360b05843b69d54ff63b2ef1
+  upstream_main: 7c907c5fc03449a9b928e803519a87a5479a0788
+  shared_baseline: 23294d560b35f6ef05da930acb73d4ed1a2d5e1a
+  last_main_integration: 5a98bd446c71b521360b05843b69d54ff63b2ef1
+  last_main_upstream: 23294d560b35f6ef05da930acb73d4ed1a2d5e1a
+  missing_upstream_on_main: 297
+  branch_integration: 2967955cc64c8b98c51fe9c5ed26f75954142739
   missing_upstream_on_branch: 0
 sources:
   - id: november-28-upstream
@@ -444,6 +444,10 @@ sources:
 ---
 
 # Upstream integration
+
+## December 14 sync
+
+[PR #118](https://github.com/NicholasZolton/t3code/pull/118) brought fork `main` through `23294d560b`. The [December 14 merge candidate](https://github.com/NicholasZolton/t3code/commit/2967955cc64c8b98c51fe9c5ed26f75954142739) includes the next 297 upstream commits through [`7c907c5fc0`](https://github.com/pingdotgg/t3code/commit/7c907c5fc03449a9b928e803519a87a5479a0788). Upstream’s checkpoint preparation works alongside the fork’s exclusion notices; session discovery still excludes configured managed worktrees.
 
 ## December 13 sync
 
