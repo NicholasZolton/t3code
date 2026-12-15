@@ -476,18 +476,11 @@ export function filterKeybindingRows(
     .map(shortcutSearchToken);
   // A leading +, a doubled separator (cmd++), or a trailing + in ⌘+ denotes the key itself.
   if (/^\+|\+\s*\+|[⌘⌃⌥⇧]\s*\+$/.test(textQuery)) shortcutTokens.push("+");
-  const ranked = searchItems(rows, query.trim(), (row) => [
-    commandLabel(row.command, resolve),
-    row.command,
-    ...(row.command === "thread.copyReference" ? [resolve(msg("Pull request"))] : []),
-    row.key,
-    row.when,
-    row.source,
-  ]);
   const exact = rows.filter((row) => {
     return (
       matches(row.command) ||
       matches(commandLabel(row.command, resolve)) ||
+      (row.command === "thread.copyReference" && matches(resolve(msg("Pull request")))) ||
       matches(row.key) ||
       (row.binding !== null &&
         (matches(formatShortcutLabel(row.binding.shortcut, platform)) ||
@@ -497,7 +490,11 @@ export function filterKeybindingRows(
       (row.source !== "Default" && matches(resolve(KEYBINDING_SOURCE_LABELS[row.source])))
     );
   });
-  return [...new Set([...ranked, ...exact])];
+  if (exact.length > 0) return exact;
+  return searchItems(rows, query.trim(), (row) => [
+    commandLabel(row.command, resolve),
+    row.command,
+  ]);
 }
 
 function collectWhenIdentifiersFromNode(

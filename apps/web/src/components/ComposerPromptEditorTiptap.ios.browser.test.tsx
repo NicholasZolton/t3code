@@ -1,4 +1,5 @@
 import type { Editor } from "@tiptap/core";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@t3tools/shared/keybindings";
 import { createRef } from "react";
 import { expect, it, vi } from "vite-plus/test";
 
@@ -24,6 +25,7 @@ it.each([false, true])(
     const onCommandKeyDown = vi.fn((_key: string, _event: KeyboardEvent) => false);
     await using screen = await render(
       <ComposerPromptEditor
+        keybindings={DEFAULT_RESOLVED_KEYBINDINGS}
         editorRef={createRef<ComposerPromptEditorHandle>()}
         value="line one"
         cursor={8}

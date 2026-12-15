@@ -1,5 +1,9 @@
 # Wiki update log
 
+## 2026-12-15
+
+- Recorded the [December 15 candidate](upstream-integration.md#december-15-sync) and its upstream and fork merge parents.
+
 ## 2026-12-14
 
 - Verified the completed [December 14 sync](upstream-integration.md#december-14-sync): PR #119 reached fork `main` with zero upstream commits missing through `7c907c5fc0`.

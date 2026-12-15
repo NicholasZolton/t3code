@@ -1,5 +1,5 @@
 import type { PullRequestReviewCommentDraft } from "@t3tools/contracts";
-import { useGT } from "gt-react";
+import { useGT, useMessages } from "gt-react";
 import { CheckIcon, CopyIcon } from "lucide-react";
 import { useRef } from "react";
 
@@ -51,9 +51,10 @@ export function CopyPullRequestCommentsButton({
   readonly all?: boolean;
 }) {
   const gt = useGT();
+  const m = useMessages();
   const ref = useRef<HTMLButtonElement>(null);
   const { copyToClipboard, isCopied } = useCopyToClipboard({
-    onError: (error) => showAnchoredCopyErrorToast(ref, error),
+    onError: (error) => showAnchoredCopyErrorToast(ref, error, m),
     timeout: ANCHORED_COPY_TOAST_TIMEOUT_MS,
   });
   const label = all ? gt`Copy all pending comments` : gt`Copy comment`;
