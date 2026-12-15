@@ -6,19 +6,19 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: opencode/gpt-6.2-astra
-  at: 2026-12-14T17:42:59+00:00
+  at: 2026-12-15T17:09:12+00:00
 verified:
   - by: opencode/gpt-6.2-astra
-    at: 2026-12-14T17:42:59+00:00
+    at: 2026-12-15T17:09:12+00:00
 snapshot:
-  at: 2026-12-14T17:42:59+00:00
-  fork_main: 2754a4b4033d1773e7b618fdd9fe03da694e0807
-  upstream_main: 7c907c5fc03449a9b928e803519a87a5479a0788
+  at: 2026-12-15T17:09:12+00:00
+  fork_main: 56dd79148a22261941639cb2af0641c79a7e0933
+  upstream_main: c6ee9f783c3f941352473934e1237afbe90b15f9
   shared_baseline: 7c907c5fc03449a9b928e803519a87a5479a0788
   last_main_integration: 2754a4b4033d1773e7b618fdd9fe03da694e0807
   last_main_upstream: 7c907c5fc03449a9b928e803519a87a5479a0788
-  missing_upstream_on_main: 0
-  branch_integration: 2967955cc64c8b98c51fe9c5ed26f75954142739
+  missing_upstream_on_main: 449
+  branch_integration: b719c320d84672ac0bdf1e7465df6859a35330da
   missing_upstream_on_branch: 0
 sources:
   - id: november-28-upstream
@@ -444,6 +444,10 @@ sources:
 ---
 
 # Upstream integration
+
+## December 15 sync
+
+The candidate merges [upstream `c6ee9f783c`](https://github.com/pingdotgg/t3code/commit/c6ee9f783c3f941352473934e1237afbe90b15f9) with fork `main` at `56dd79148a`. Upstream’s relay runtime uses the same Android notification client as the fork’s direct delivery path. The saved-prompt environment lookup now belongs to upstream’s server settings RPC group.
 
 ## December 14 sync
 

@@ -1,4 +1,4 @@
-import { m } from "./i18n/messages";
+import { mSource as m } from "gt-react";
 import { EnvironmentId } from "@t3tools/contracts";
 import { createElement, useEffect } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
