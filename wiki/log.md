@@ -2,7 +2,7 @@
 
 ## 2026-12-15
 
-- Recorded the [December 15 candidate](upstream-integration.md#december-15-sync) and its upstream and fork merge parents.
+- Verified the [December 15 sync](upstream-integration.md#december-15-sync): PR #120 reached `main` with no commits missing through `c6ee9f783c`.
 
 ## 2026-12-14
 
