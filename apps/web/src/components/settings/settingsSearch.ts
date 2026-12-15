@@ -11,7 +11,7 @@ import {
 } from "@t3tools/client-runtime/source-control-clients";
 import { DEFAULT_KEYBINDINGS } from "@t3tools/shared/keybindings";
 import * as Schema from "effect/Schema";
-import { mFallback, msg, useMessages, type Msg } from "gt-react";
+import { mSource, msg, useMessages, type Msg } from "gt-react";
 import { TYPOGRAPHY_ADVANCED_STORAGE_KEY } from "../../appearanceFonts";
 import { writeLocalStorageValue } from "../../hooks/useLocalStorage";
 import type { MessageResolver } from "../../i18n/messages";
@@ -230,7 +230,6 @@ const KEYBINDING_SEARCH_ITEMS = STATIC_KEYBINDING_COMMANDS.toSorted((left, right
     to: "/settings/keybindings" as const,
     searchTerms: [command, ...defaultKeys],
     secondary: true,
-    ...(defaultKeys.length === 0 ? { targetId: "keybindings" } : {}),
   };
 });
 
@@ -468,6 +467,12 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("latex tex katex equations formulas markdown")],
   },
   {
+    id: "minimap-system-audio",
+    title: msg("Sync minimap to system audio"),
+    to: "/settings/appearance",
+    desktopOnly: true,
+  },
+  {
     id: "panel-animations",
     title: msg("Panel animations"),
     to: "/settings/appearance",
@@ -586,6 +591,12 @@ const SETTINGS_SEARCH_ITEMS = [
         "beta group related threads sidebar machines add to group move to group organize by topic projects forks subagents",
       ),
     ],
+  },
+  {
+    id: "thread-group-tint",
+    title: msg("Group color background"),
+    to: "/settings/labs",
+    searchTerms: [msg("beta thread group tint colour background highlight sidebar")],
   },
   {
     id: "boring-sidebar-multiline",
@@ -1299,6 +1310,12 @@ const SETTINGS_SEARCH_ITEMS = [
     textGeneratorsOnly: true,
   },
   {
+    id: "provider-auto-update",
+    title: msg("Automatically update provider CLIs"),
+    to: "/settings/providers",
+    providerSettingsOnly: true,
+  },
+  {
     id: "provider-health-check-interval",
     title: msg("Health check interval"),
     to: "/settings/providers",
@@ -1934,7 +1951,7 @@ export function settingsForThisPlatform(
 export function searchSettings(
   query: string,
   items: ReadonlyArray<SettingsSearchItem> = SETTINGS_SEARCH_ITEMS,
-  translate: (message: string | Msg) => string = mFallback,
+  translate: (message: string | Msg) => string = mSource,
 ): ReadonlyArray<SettingsSearchItem> {
   const normalizedQuery = normalizeSearchText(query);
   if (normalizedQuery.length === 0) return [];
@@ -1945,15 +1962,15 @@ export function searchSettings(
       const displayedNavLabel = translate(navLabel);
       const score = scoreSearchFields(
         [
-          mFallback(item.title),
+          mSource(item.title),
           {
-            value: mFallback(SETTINGS_SECTION_LABELS[item.to]),
+            value: mSource(SETTINGS_SECTION_LABELS[item.to]),
             weight: SEARCH_SECONDARY_FIELD_WEIGHT,
             fuzzy: false,
           },
           translate(item.title),
           {
-            value: displayedNavLabel === navLabel ? mFallback(navLabel) : displayedNavLabel,
+            value: displayedNavLabel === navLabel ? mSource(navLabel) : displayedNavLabel,
             weight: SEARCH_SECONDARY_FIELD_WEIGHT,
             fuzzy: false,
           },
@@ -1963,7 +1980,7 @@ export function searchSettings(
             fuzzy: false,
           },
           ...(item.searchTerms ?? [])
-            .flatMap((term) => [mFallback(term), translate(term)])
+            .flatMap((term) => [mSource(term), translate(term)])
             .map((value) => ({
               value,
               weight: SEARCH_SECONDARY_FIELD_WEIGHT,

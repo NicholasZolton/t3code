@@ -8,7 +8,6 @@ import * as Path from "effect/Path";
 import { ChildProcessSpawner } from "effect/process";
 
 import * as VcsProcess from "./VcsProcess.ts";
-import * as VcsProjectConfig from "./VcsProjectConfig.ts";
 import * as VcsDriverRegistry from "./VcsDriverRegistry.ts";
 
 const processOutput = (stdout: string): VcsProcess.VcsProcessOutput => ({
@@ -26,83 +25,64 @@ const DETECT_COMMAND = "rev-parse --is-inside-work-tree --show-toplevel --git-co
 
 describe("VcsDriverRegistry", () => {
   it.effect("does not route a Jujutsu-only workspace to Git", () => {
-    let processCalls = 0;
-    const layer = Layer.effect(VcsDriverRegistry.VcsDriverRegistry, VcsDriverRegistry.make).pipe(
-      Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
-      Layer.provide(
-        Layer.mock(VcsProjectConfig.VcsProjectConfig)({
-          resolveKind: (input) => Effect.succeed(input.requestedKind ?? "auto"),
-        }),
-      ),
-      Layer.provide(
-        Layer.mock(VcsProcess.VcsProcess)({
-          run: () =>
-            Effect.sync(() => {
-              processCalls += 1;
-              return processOutput("");
-            }),
-        }),
-      ),
-    );
-
+    const calls: string[] = [];
     return Effect.gen(function* () {
-      const registry = yield* VcsDriverRegistry.VcsDriverRegistry;
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const created = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-jj-registry-" });
       const root = yield* fileSystem.realPath(created);
       yield* fileSystem.makeDirectory(path.join(root, ".jj", "repo"), { recursive: true });
 
-      assert.isNull(yield* registry.detect({ cwd: root }));
-      assert.isNull(yield* registry.detect({ cwd: root, requestedKind: "git" }));
-      const error = yield* Effect.flip(registry.resolve({ cwd: root }));
-      assert.strictEqual(error._tag, "VcsUnsupportedOperationError");
-      assert.match(error.message, /Jujutsu/);
-      assert.strictEqual(processCalls, 0);
-    }).pipe(Effect.provide(layer));
+      yield* Effect.gen(function* () {
+        const registry = yield* VcsDriverRegistry.VcsDriverRegistry;
+        assert.isNull(yield* registry.detect({ cwd: root }));
+        assert.isNull(yield* registry.detect({ cwd: root, requestedKind: "git" }));
+        const error = yield* Effect.flip(registry.resolve({ cwd: root }));
+        assert.strictEqual(error._tag, "VcsUnsupportedOperationError");
+        assert.match(error.message, /Jujutsu/);
+        assert.strictEqual(calls.length, 0);
+      }).pipe(Effect.provide(makeDiskBackedLayer(root, calls)));
+    }).pipe(Effect.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)));
   });
 
   // Answers detection like git: the nearest folder at or above the cwd, up to
   // `rootDir`, that holds `.git` is the repository.
   const makeDiskBackedLayer = (rootDir: string, calls: string[]) =>
-    Layer.effect(VcsDriverRegistry.VcsDriverRegistry, VcsDriverRegistry.make).pipe(
+    VcsDriverRegistry.layer.pipe(
+      Layer.provide(
+        Layer.effect(
+          VcsProcess.VcsProcess,
+          Effect.gen(function* () {
+            const fs = yield* FileSystem.FileSystem;
+            const path = yield* Path.Path;
+            return VcsProcess.VcsProcess.of({
+              run: (input) =>
+                Effect.gen(function* () {
+                  const command = normalizeGitArgs(input.args).join(" ");
+                  calls.push(command);
+                  let repoDir: string | null = input.cwd;
+                  while (repoDir !== null && !(yield* fs.exists(path.join(repoDir, ".git")))) {
+                    repoDir = repoDir === rootDir ? null : path.dirname(repoDir);
+                  }
+                  if (repoDir === null) {
+                    return {
+                      ...processOutput(""),
+                      exitCode: ChildProcessSpawner.ExitCode(128),
+                      stderr: "fatal: not a git repository",
+                    };
+                  }
+                  if (command === DETECT_COMMAND) {
+                    return processOutput(
+                      `true\n${repoDir}\n${path.relative(input.cwd, path.join(repoDir, ".git"))}\n`,
+                    );
+                  }
+                  return processOutput("");
+                }).pipe(Effect.orDie),
+            });
+          }),
+        ),
+      ),
       Layer.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
-      Layer.provide(
-        Layer.mock(VcsProjectConfig.VcsProjectConfig)({
-          resolveKind: (input) => Effect.succeed(input.requestedKind ?? "auto"),
-        }),
-      ),
-      Layer.provide(
-        Layer.mock(VcsProcess.VcsProcess)({
-          run: (input) =>
-            Effect.gen(function* () {
-              const fs = yield* FileSystem.FileSystem;
-              const path = yield* Path.Path;
-              const command = normalizeGitArgs(input.args).join(" ");
-              calls.push(command);
-              let repoDir: string | null = input.cwd;
-              while (repoDir !== null && !(yield* fs.exists(path.join(repoDir, ".git")))) {
-                repoDir = repoDir === rootDir ? null : path.dirname(repoDir);
-              }
-              if (repoDir === null) {
-                return {
-                  ...processOutput(""),
-                  exitCode: ChildProcessSpawner.ExitCode(128),
-                  stderr: "fatal: not a git repository",
-                };
-              }
-              if (command === DETECT_COMMAND) {
-                return processOutput(
-                  `true\n${repoDir}\n${path.relative(input.cwd, path.join(repoDir, ".git"))}\n`,
-                );
-              }
-              return processOutput("");
-            }).pipe(
-              Effect.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
-              Effect.orDie,
-            ),
-        }),
-      ),
     );
 
   it.effect("keeps routing colocated Git but not a nested Jujutsu-only workspace", () =>

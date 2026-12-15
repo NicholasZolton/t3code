@@ -6,7 +6,7 @@ import type {
 } from "@t3tools/contracts";
 import { formatDuration } from "@t3tools/shared/orchestrationTimingCopy";
 import * as DateTime from "effect/DateTime";
-import { mFallback, msg } from "gt-i18n";
+import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 
 interface RunOutputRate {
@@ -67,7 +67,7 @@ const rateFormatter = new Intl.NumberFormat(undefined, { maximumFractionDigits: 
 
 export function formatRunOutputRateLabel(
   rate: RunOutputRate | undefined,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string | undefined {
   if (rate === undefined) return undefined;
   return resolve(
