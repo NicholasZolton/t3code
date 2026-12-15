@@ -377,7 +377,9 @@ export const resolveServerConfig = Effect.fn("config.resolveServerConfig")(funct
     yield* ServerConfig.ensureServerDirectories(derivedPaths);
     yield* fs.makeDirectory(path.dirname(serverTracePath), { recursive: true });
   }
-  const tailscaleServe = yield* TailscaleServe.TailscaleServe;
+  const tailscaleServe = yield* TailscaleServe.TailscaleServe.pipe(
+    Effect.provide(TailscaleServe.layer),
+  );
   const persistedTailscaleSettings = yield* tailscaleServe
     .readSettings(derivedPaths.stateDir)
     .pipe(
@@ -578,7 +580,7 @@ export const resolveServerConfig = Effect.fn("config.resolveServerConfig")(funct
   };
 
   return config;
-}, Effect.provide(TailscaleServe.layer));
+});
 
 export const resolveCliAuthConfig = (
   flags: CliAuthLocationFlags,
