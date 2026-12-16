@@ -8,6 +8,7 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 
 import * as OpenCode2Client from "./v2/OpenCode2Client.ts";
+import type { OpenCodeRuntimeError } from "./OpenCodeRuntime.ts";
 import { readOpenCodeCodexAccount } from "./codexUsageLimits.ts";
 
 const DIRECTORY = AbsolutePath.make("/work");
@@ -44,7 +45,7 @@ type AccountRead = ReturnType<typeof readOpenCodeCodexAccount>;
 
 function readAccount(
   http: HttpClient.HttpClient,
-): Effect.Effect<Effect.Success<AccountRead>, Effect.Error<AccountRead>> {
+): Effect.Effect<Effect.Success<AccountRead>, Effect.Error<AccountRead> | OpenCodeRuntimeError> {
   return Effect.gen(function* () {
     const api = yield* OpenCode2Client.make;
     const { client } = yield* api.connect({

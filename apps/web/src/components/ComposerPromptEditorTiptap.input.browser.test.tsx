@@ -1126,6 +1126,7 @@ it("applies a cursor-only update to a focused composer in a thread pop-out", asy
     createPortal(
       <OwnerWindowContext value={popoutWindow}>
         <ComposerPromptEditor
+          keybindings={DEFAULT_RESOLVED_KEYBINDINGS}
           editorRef={editorRef}
           value="alpha beta"
           cursor={cursor}
