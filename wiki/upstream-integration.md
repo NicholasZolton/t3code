@@ -6,19 +6,19 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: opencode/gpt-6.2-astra
-  at: 2026-12-15T17:18:51+00:00
+  at: 2026-12-16T17:02:37+00:00
 verified:
   - by: opencode/gpt-6.2-astra
-    at: 2026-12-15T17:18:51+00:00
+    at: 2026-12-16T17:02:37+00:00
 snapshot:
-  at: 2026-12-15T17:18:51+00:00
-  fork_main: 0c88646860fdb35675ec1f7a2435a51150269f7c
-  upstream_main: c6ee9f783c3f941352473934e1237afbe90b15f9
+  at: 2026-12-16T17:02:37+00:00
+  fork_main: 76e8f9d82cef7340ab981c8aa510921507d21da7
+  upstream_main: ac646af6b21b2916ac63c19b7fc8115797731a98
   shared_baseline: c6ee9f783c3f941352473934e1237afbe90b15f9
   last_main_integration: 0c88646860fdb35675ec1f7a2435a51150269f7c
   last_main_upstream: c6ee9f783c3f941352473934e1237afbe90b15f9
-  missing_upstream_on_main: 0
-  branch_integration: b719c320d84672ac0bdf1e7465df6859a35330da
+  missing_upstream_on_main: 334
+  branch_integration: ad83c38ca3df35586727f979d2c09268aeb5911b
   missing_upstream_on_branch: 0
 sources:
   - id: november-28-upstream
@@ -444,6 +444,10 @@ sources:
 ---
 
 # Upstream integration
+
+## December 16 sync
+
+The [merge candidate](https://github.com/NicholasZolton/t3code/commit/ad83c38ca3df35586727f979d2c09268aeb5911b) includes all 334 commits through [upstream `ac646af6b2`](https://github.com/pingdotgg/t3code/commit/ac646af6b21b2916ac63c19b7fc8115797731a98). All 922 incoming paths without prior fork changes match upstream. Mobile keeps ranked skill search; upstream’s `:` insertion only offers skills with local instructions.
 
 ## December 15 sync
 

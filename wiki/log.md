@@ -1,5 +1,9 @@
 # Wiki update log
 
+## 2026-12-16
+
+- Recorded the [December 16 merge candidate](upstream-integration.md#december-16-sync) and verified all 334 upstream commits are in its history.
+
 ## 2026-12-15
 
 - Verified the [December 15 sync](upstream-integration.md#december-15-sync): PR #120 reached `main` with no commits missing through `c6ee9f783c`.
