@@ -24,6 +24,7 @@ vi.mock("../../state/projects", () => ({ projectEnvironment: { readFile: vi.fn()
 vi.mock("../../state/server", () => ({
   serverEnvironment: {
     providersValueAtom: vi.fn(),
+    settingsValueAtom: vi.fn(),
     refreshProviders: { label: "refresh-providers", run: () => Effect.succeed({ providers: [] }) },
   },
 }));
@@ -54,6 +55,7 @@ it.each([":", "$", ":range", ":timeout"])(
       if (!pending) importFinished.resolve();
     });
     vi.mocked(serverEnvironment.providersValueAtom).mockReturnValue(Atom.make(null));
+    vi.mocked(serverEnvironment.settingsValueAtom).mockReturnValue(Atom.make(null));
     vi.mocked(getComposerDraftSnapshot).mockReturnValue({ text: draftMessage, attachments: [] });
     const file = Promise.withResolvers<void>();
     vi.mocked(projectEnvironment.readFile).mockReturnValue(

@@ -518,19 +518,18 @@ export function useComposerCommandMenu({
     }
 
     if (trigger.kind === "skill") {
-      const enabledSkills = draftMessage[trigger.rangeStart] === ":"
-        ? skills.filter((skill) => !skill.path.startsWith("acp://"))
-        : skills;
+      const enabledSkills =
+        draftMessage[trigger.rangeStart] === ":"
+          ? skills.filter((skill) => !skill.path.startsWith("acp://"))
+          : skills;
 
-      return searchProviderSkills(enabledSkills, trigger.query, 20).map(
-        (skill) => ({
-          id: `skill:${skill.name}`,
-          type: "skill" as const,
-          skill,
-          label: skill.displayName ?? skill.name,
-          description: skill.shortDescription ?? skill.description ?? "",
-        }),
-      );
+      return searchProviderSkills(enabledSkills, trigger.query, 20).map((skill) => ({
+        id: `skill:${skill.name}`,
+        type: "skill" as const,
+        skill,
+        label: skill.displayName ?? skill.name,
+        description: skill.shortDescription ?? skill.description ?? "",
+      }));
     }
 
     if (trigger.kind === "path") {
