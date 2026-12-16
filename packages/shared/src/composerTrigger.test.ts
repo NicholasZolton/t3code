@@ -117,7 +117,7 @@ describe("detectComposerTrigger", () => {
     },
   );
 
-  it.each(["$"])("detects %s skill prefixes and their source range", (prefix) => {
+  it.each(["$", ":"])("detects %s skill prefixes and their source range", (prefix) => {
     const text = `Use ${prefix}review`;
     expect(detectComposerTrigger(text, text.length)).toEqual({
       kind: "skill",
@@ -175,11 +175,14 @@ describe("detectComposerTrigger", () => {
     "worth $3tn.",
     "only $5+tax",
     "£20+VAT/month",
+    "at 12:30",
+    "smile :)",
+    "pause :...",
   ])("does not open the skill menu for the amount in %j", (text) =>
     expect(detectComposerTrigger(text, text.length)).toBeNull(),
   );
 
-  it.each(["$"])("still detects the skill prefix %j", (text) => {
+  it.each(["$", ":", ":2fa", ":123"])("still detects the skill prefix %j", (text) => {
     expect(detectComposerTrigger(text, text.length)).toMatchObject({
       kind: "skill",
       query: text.slice(1),

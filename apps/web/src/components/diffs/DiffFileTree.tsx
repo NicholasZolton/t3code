@@ -29,7 +29,6 @@ import { Button } from "../ui/button";
 import {
   buildDiffFileTreeUpdates,
   compareDiffFileTreeEntries,
-  collectDirectoryPaths,
   diffFileTreeModel,
   type DiffFileTreeEntry,
 } from "./diffFileTree.logic";
@@ -79,7 +78,7 @@ export function DiffFileTree({
   const presented = diffFileTreeModel(paths);
   const modelPaths = presented.paths;
   const icons = presented.icons;
-  const directoryPaths = collectDirectoryPaths(modelPaths);
+  const directoryPaths = presented.directoryPaths;
   const positions = diffFileTreePositions(modelPaths);
   const viewedLabel = gt({ context: "file marked as viewed" })`Viewed`;
   const renderViewedDecoration: FileTreeRowDecorationRenderer | undefined = isFileViewed

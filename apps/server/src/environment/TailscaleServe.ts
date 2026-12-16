@@ -16,8 +16,11 @@ import * as Schema from "effect/Schema";
 import { ChildProcessSpawner } from "effect/process";
 
 import { writeFileStringAtomically } from "@t3tools/shared/atomicWrite";
-import { formatHostForUrl, isWildcardHost } from "@t3tools/shared/hostClassification";
-import { isLoopbackHost } from "../startupAccess.ts";
+import {
+  formatHostForUrl,
+  isLocalLoopbackHost,
+  isWildcardHost,
+} from "@t3tools/shared/hostClassification";
 
 const Settings = Schema.Struct({ servePort: PortSchema });
 type Settings = typeof Settings.Type;
@@ -67,7 +70,7 @@ export function resolveLocalTarget(target: ServerTarget): LocalTarget | DevServe
       return new DevServerNotProxiableError({ devUrl: devUrl.toString() });
     }
     const localPort = devUrl.port.length > 0 ? Number.parseInt(devUrl.port, 10) : 80;
-    return devUrl.hostname !== "[::1]" && isLoopbackHost(devUrl.hostname)
+    return devUrl.hostname !== "[::1]" && isLocalLoopbackHost(devUrl.hostname)
       ? { localPort }
       : { localPort, localHost: devUrl.hostname };
   }
