@@ -6,18 +6,18 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: opencode/gpt-6.2-astra
-  at: 2026-12-16T17:02:37+00:00
+  at: 2026-12-16T17:41:30+00:00
 verified:
   - by: opencode/gpt-6.2-astra
-    at: 2026-12-16T17:02:37+00:00
+    at: 2026-12-16T17:41:30+00:00
 snapshot:
-  at: 2026-12-16T17:02:37+00:00
-  fork_main: 76e8f9d82cef7340ab981c8aa510921507d21da7
+  at: 2026-12-16T17:41:30+00:00
+  fork_main: f2e359e6f89dbd83de26fab9bbdc1bfa9668892d
   upstream_main: ac646af6b21b2916ac63c19b7fc8115797731a98
-  shared_baseline: c6ee9f783c3f941352473934e1237afbe90b15f9
-  last_main_integration: 0c88646860fdb35675ec1f7a2435a51150269f7c
-  last_main_upstream: c6ee9f783c3f941352473934e1237afbe90b15f9
-  missing_upstream_on_main: 334
+  shared_baseline: ac646af6b21b2916ac63c19b7fc8115797731a98
+  last_main_integration: f2e359e6f89dbd83de26fab9bbdc1bfa9668892d
+  last_main_upstream: ac646af6b21b2916ac63c19b7fc8115797731a98
+  missing_upstream_on_main: 0
   branch_integration: ad83c38ca3df35586727f979d2c09268aeb5911b
   missing_upstream_on_branch: 0
 sources:
@@ -447,7 +447,7 @@ sources:
 
 ## December 16 sync
 
-The [merge candidate](https://github.com/NicholasZolton/t3code/commit/ad83c38ca3df35586727f979d2c09268aeb5911b) includes all 334 commits through [upstream `ac646af6b2`](https://github.com/pingdotgg/t3code/commit/ac646af6b21b2916ac63c19b7fc8115797731a98). All 922 incoming paths without prior fork changes match upstream. Mobile keeps ranked skill search; upstream’s `:` insertion only offers skills with local instructions.
+[PR #121](https://github.com/NicholasZolton/t3code/pull/121) merged into fork `main` at `f2e359e6f8` with all 334 commits through [upstream `ac646af6b2`](https://github.com/pingdotgg/t3code/commit/ac646af6b21b2916ac63c19b7fc8115797731a98). All 922 incoming paths without prior fork changes match upstream. Mobile keeps ranked skill search; upstream’s `:` insertion only offers skills with local instructions.
 
 ## December 15 sync
 

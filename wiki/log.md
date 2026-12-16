@@ -2,7 +2,7 @@
 
 ## 2026-12-16
 
-- Recorded the [December 16 merge candidate](upstream-integration.md#december-16-sync) and verified all 334 upstream commits are in its history.
+- Verified the [December 16 sync](upstream-integration.md#december-16-sync): PR #121 reached `main` with zero commits missing through `ac646af6b2`.
 
 ## 2026-12-15
 
