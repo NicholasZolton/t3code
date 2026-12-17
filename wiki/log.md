@@ -2,7 +2,7 @@
 
 ## 2026-12-17
 
-- Recorded the [December 17 sync candidate](upstream-integration.md#december-17-sync) through `727ae1b7be`.
+- Verified the [December 17 sync](upstream-integration.md#december-17-sync): PR #122 reached `main` with no commits missing through `727ae1b7be`.
 
 ## 2026-12-16
 

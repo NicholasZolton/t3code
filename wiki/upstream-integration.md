@@ -6,18 +6,18 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: opencode/gpt-6.2-astra
-  at: 2026-12-17T17:04:13+00:00
+  at: 2026-12-17T18:26:29+00:00
 verified:
   - by: opencode/gpt-6.2-astra
-    at: 2026-12-17T17:04:13+00:00
+    at: 2026-12-17T18:26:29+00:00
 snapshot:
-  at: 2026-12-17T17:04:13+00:00
-  fork_main: c42f86dbfc0ed6f38a3892fb1fdb47ba36308d93
+  at: 2026-12-17T18:26:29+00:00
+  fork_main: 4aa61149cf6d180a37d8975d87729a1e6e270396
   upstream_main: 727ae1b7be1a16ec7b9f8ea07728092dc6ea623c
-  shared_baseline: ac646af6b21b2916ac63c19b7fc8115797731a98
-  last_main_integration: f2e359e6f89dbd83de26fab9bbdc1bfa9668892d
-  last_main_upstream: ac646af6b21b2916ac63c19b7fc8115797731a98
-  missing_upstream_on_main: 591
+  shared_baseline: 727ae1b7be1a16ec7b9f8ea07728092dc6ea623c
+  last_main_integration: 4aa61149cf6d180a37d8975d87729a1e6e270396
+  last_main_upstream: 727ae1b7be1a16ec7b9f8ea07728092dc6ea623c
+  missing_upstream_on_main: 0
   branch_integration: 4db7a828c948781a32681f6c952e17a69a75c19e
   missing_upstream_on_branch: 0
 sources:
@@ -447,7 +447,7 @@ sources:
 
 ## December 17 sync
 
-The [candidate merge](https://github.com/NicholasZolton/t3code/commit/4db7a828c948781a32681f6c952e17a69a75c19e) adds 591 commits through [upstream `727ae1b7be`](https://github.com/pingdotgg/t3code/commit/727ae1b7be1a16ec7b9f8ea07728092dc6ea623c) to fork `c42f86dbfc`. All 926 incoming paths without prior fork edits match upstream. Mobile output rates use upstream’s timeline feed; the fork’s shared Codex usage converter now follows upstream’s plan-window rule.
+[PR #122](https://github.com/NicholasZolton/t3code/pull/122) merged into fork `main` at `4aa61149cf`, adding 591 commits through [upstream `727ae1b7be`](https://github.com/pingdotgg/t3code/commit/727ae1b7be1a16ec7b9f8ea07728092dc6ea623c) to fork `c42f86dbfc`. All 926 incoming paths without prior fork edits match upstream. Mobile output rates use upstream’s timeline feed; the fork’s shared Codex usage converter now follows upstream’s plan-window rule.
 
 ## December 16 sync
 
