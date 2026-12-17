@@ -95,6 +95,7 @@ export interface VcsDeleteCheckpointRefsInput {
 }
 
 export interface VcsCheckpointOps {
+  readonly prepareCheckpoint?: (cwd: string) => Effect.Effect<void>;
   readonly captureCheckpoint: (
     input: VcsCaptureCheckpointInput,
   ) => Effect.Effect<CheckpointCaptureResult, VcsError>;

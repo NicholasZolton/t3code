@@ -4,9 +4,12 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
+import * as Option from "effect/Option";
+import * as Semaphore from "effect/Semaphore";
 
 import type { CheckpointStoreError } from "./Errors.ts";
 import { isLegacyJjWorkspace, requireNonJjCheckpointWorkspace } from "../vcs/JjRepo.ts";
+import * as ProjectStore from "../orchestration-v2/ProjectStore.ts";
 import type {
   VcsCaptureCheckpointInput,
   VcsCheckpointOps,
@@ -14,6 +17,7 @@ import type {
   CheckpointCaptureResult,
 } from "../vcs/VcsDriver.ts";
 import * as VcsDriverRegistry from "../vcs/VcsDriverRegistry.ts";
+import * as VcsProcess from "../vcs/VcsProcess.ts";
 
 export type CaptureCheckpointInput = VcsCaptureCheckpointInput;
 
@@ -75,6 +79,10 @@ export class CheckpointStore extends Context.Service<
     /** Whether this workspace's VCS driver can capture and restore checkpoints here. */
     readonly supportsCheckpoints: (cwd: string) => Effect.Effect<boolean, CheckpointStoreError>;
 
+    readonly prepareProjectCheckpoint: (
+      cwd: string,
+    ) => Effect.Effect<void, never, ProjectStore.ProjectStoreV2>;
+
     readonly captureCheckpoint: (
       input: CaptureCheckpointInput,
     ) => Effect.Effect<CheckpointCaptureResult, CheckpointStoreError>;
@@ -122,6 +130,26 @@ export const make = Effect.gen(function* () {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const vcsRegistry = yield* VcsDriverRegistry.VcsDriverRegistry;
+  const preparationPermit = yield* Semaphore.make(1);
+
+  const prepareProjectCheckpoint = Effect.fn("CheckpointStore.prepareProjectCheckpoint")(
+    function* (cwd: string) {
+      // Hydrating a project can discover folders and persist changes for an unsent draft.
+      const projects = yield* ProjectStore.ProjectStoreV2;
+      const project = yield* projects.findActiveByWorkspaceRoot(cwd);
+      if (Option.isNone(project)) return;
+      const root = project.value.workspaceRoot;
+      const handle = yield* vcsRegistry.detect({ cwd: root });
+      yield* handle?.driver.checkpoints.prepareCheckpoint?.(root) ?? Effect.void;
+    },
+    (effect) =>
+      effect.pipe(
+        Effect.provideService(VcsProcess.CheckpointPreparation, true),
+        Effect.timeout("3 seconds"),
+        preparationPermit.withPermitsIfAvailable(1),
+        Effect.ignore,
+      ),
+  );
 
   const resolveCheckpoints = Effect.fn("CheckpointStore.resolveCheckpoints")(function* (
     cwd: string,
@@ -221,6 +249,7 @@ export const make = Effect.gen(function* () {
 
   return CheckpointStore.of({
     supportsCheckpoints,
+    prepareProjectCheckpoint,
     captureCheckpoint,
     resolveCleanHead,
     captureHeadCheckpoint,
