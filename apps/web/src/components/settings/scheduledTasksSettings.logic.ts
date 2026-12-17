@@ -296,7 +296,7 @@ export function scheduleFromDraft(
           }
         : null,
       maxDeliveryAgeMinutes,
-      ...(sendWebhookSettings || webhookDedupeDraftChanged(draft)
+      ...(draft.editingId === null || sendWebhookSettings || webhookDedupeDraftChanged(draft)
         ? {
             dedupe: {
               ...(replayKey ? { replayKey } : {}),

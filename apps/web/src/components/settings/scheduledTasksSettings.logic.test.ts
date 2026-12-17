@@ -260,11 +260,12 @@ describe("webhook scheduled tasks", () => {
 
   it("copies to a new task with its filters, leaving the thread and secret behind", () => {
     const filters = [{ path: "body.action", op: "equals", value: "opened" }] as const;
+    const dedupe = { replayKey: "{{headers.delivery-id}}" };
     const draft = copyTaskToDraft(
       {
         ...webhookTask,
         threadId: ThreadId.make("thread:source"),
-        schedule: { type: "webhook", signature, filters },
+        schedule: { type: "webhook", signature, filters, dedupe },
       },
       "project:target",
     );
@@ -274,7 +275,7 @@ describe("webhook scheduled tasks", () => {
       type: "webhook",
       signature,
       maxDeliveryAgeMinutes: null,
-      dedupe: {},
+      dedupe,
       filters,
     });
   });
