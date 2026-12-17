@@ -8,7 +8,7 @@ export type ComposerTriggerKind =
   | "skill"
   | "saved-prompt";
 export type ComposerSlashCommand = "model" | "plan" | "default";
-export const SAVED_PROMPT_TRIGGER_PATTERN = /^>([a-zA-Z0-9_-]*)$/;
+const SAVED_PROMPT_TRIGGER_PATTERN = /^>([a-zA-Z0-9_-]*)$/;
 
 export interface ComposerTrigger {
   kind: ComposerTriggerKind;
