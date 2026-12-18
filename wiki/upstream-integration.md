@@ -6,19 +6,19 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: opencode/gpt-6.2-astra
-  at: 2026-12-17T18:26:29+00:00
+  at: 2026-12-18T17:20:10+00:00
 verified:
   - by: opencode/gpt-6.2-astra
-    at: 2026-12-17T18:26:29+00:00
+    at: 2026-12-18T17:20:10+00:00
 snapshot:
-  at: 2026-12-17T18:26:29+00:00
-  fork_main: 4aa61149cf6d180a37d8975d87729a1e6e270396
-  upstream_main: 727ae1b7be1a16ec7b9f8ea07728092dc6ea623c
+  at: 2026-12-18T17:20:10+00:00
+  fork_main: 86dd91aa2fe3194a2eb42cfb4874591eaf2d1025
+  upstream_main: 12f54fd6c27099a04593a663bbb7c38ca9204b78
   shared_baseline: 727ae1b7be1a16ec7b9f8ea07728092dc6ea623c
   last_main_integration: 4aa61149cf6d180a37d8975d87729a1e6e270396
   last_main_upstream: 727ae1b7be1a16ec7b9f8ea07728092dc6ea623c
-  missing_upstream_on_main: 0
-  branch_integration: 4db7a828c948781a32681f6c952e17a69a75c19e
+  missing_upstream_on_main: 321
+  branch_integration: e377adebb69bdf9a6bce305c60b34841dde37392
   missing_upstream_on_branch: 0
 sources:
   - id: november-28-upstream
@@ -444,6 +444,10 @@ sources:
 ---
 
 # Upstream integration
+
+## December 18 sync
+
+The [candidate merge](https://github.com/NicholasZolton/t3code/commit/e377adebb69bdf9a6bce305c60b34841dde37392) adds 321 commits through [upstream `12f54fd6c2`](https://github.com/pingdotgg/t3code/commit/12f54fd6c27099a04593a663bbb7c38ca9204b78) to fork `86dd91aa2f`. Terminal copy-on-select follows upstream’s move into `packages/terminal-ghostty`. OpenCode uses upstream’s periodic usage refresh while keeping Codex account reads out of the background probe.
 
 ## December 17 sync
 

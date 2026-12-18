@@ -1,5 +1,9 @@
 # Wiki update log
 
+## 2026-12-18
+
+- Recorded the [December 18 candidate](upstream-integration.md#december-18-sync) through `12f54fd6c2`.
+
 ## 2026-12-17
 
 - Verified the [December 17 sync](upstream-integration.md#december-17-sync): PR #122 reached `main` with no commits missing through `727ae1b7be`.
