@@ -3,6 +3,7 @@ import type {
   PullRequestReviewerCandidateList,
 } from "@t3tools/contracts";
 import { searchItems } from "@t3tools/shared/weightedSearch";
+import { foldPullRequestCompletionSearch } from "@t3tools/shared/pullRequestComposerTrigger";
 
 // Loaded rows retain the request state updated by mutations.
 export function mergeReviewerCandidates(
@@ -13,7 +14,10 @@ export function mergeReviewerCandidates(
   const key = (candidate: PullRequestReviewerCandidate) => `${candidate.kind}:${candidate.id}`;
   const known = new Set(loaded.map(key));
   const hostMatches = new Set(searched.map(key));
-  const ranked = searchItems(loaded, query, (candidate) => [candidate.login, candidate.name ?? ""]);
+  const ranked = searchItems(loaded, foldPullRequestCompletionSearch(query), (candidate) => [
+    foldPullRequestCompletionSearch(candidate.login),
+    foldPullRequestCompletionSearch(candidate.name ?? ""),
+  ]);
   const rankedSet = new Set(ranked);
   return [
     ...ranked,
