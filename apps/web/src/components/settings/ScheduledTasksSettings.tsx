@@ -66,9 +66,21 @@ import {
 } from "@t3tools/contracts";
 import {
   isAtomCommandInterrupted,
+  atomCommandFailureMessage,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
-import { msg, T, useGT, useLocale, useMessages, Var, plural, part, type Msg } from "gt-react";
+import {
+  getMessages,
+  msg,
+  T,
+  useGT,
+  useLocale,
+  useMessages,
+  Var,
+  plural,
+  part,
+  type Msg,
+} from "gt-react";
 
 import { useClientSettings, useEnvironmentSettings } from "../../hooks/useSettings";
 import { getCustomModelOptionsByInstance, selectsPlanAgent } from "../../modelSelection";
@@ -1014,7 +1026,7 @@ function ScheduledTaskRow({
         stackedThreadToast({
           type: "error",
           title: gt`Could not update scheduled task`,
-          description: String(squashAtomCommandFailure(result)),
+          description: atomCommandFailureMessage(result, await getMessages()),
         }),
       );
     }
@@ -1404,7 +1416,7 @@ function WebhookEndpointField({
         stackedThreadToast({
           type: "error",
           title: gt`Could not rotate webhook URL`,
-          description: String(squashAtomCommandFailure(result)),
+          description: atomCommandFailureMessage(result, await getMessages()),
         }),
       );
     }

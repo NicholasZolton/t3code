@@ -6,19 +6,19 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: opencode/gpt-6.2-astra
-  at: 2026-12-18T17:55:14+00:00
+  at: 2026-12-19T17:18:43+00:00
 verified:
   - by: opencode/gpt-6.2-astra
-    at: 2026-12-18T17:55:14+00:00
+    at: 2026-12-19T17:18:43+00:00
 snapshot:
-  at: 2026-12-18T17:55:14+00:00
-  fork_main: c9e556bd82ca8162469574d48982a4a3e2c00e3f
-  upstream_main: 12f54fd6c27099a04593a663bbb7c38ca9204b78
+  at: 2026-12-19T17:18:43+00:00
+  fork_main: e84cabdeed87610301c62ba9769df9f36a0fb892
+  upstream_main: f8e4b44288fd77c1bdff7643125b8d4060f1cc9a
   shared_baseline: 12f54fd6c27099a04593a663bbb7c38ca9204b78
   last_main_integration: c9e556bd82ca8162469574d48982a4a3e2c00e3f
   last_main_upstream: 12f54fd6c27099a04593a663bbb7c38ca9204b78
-  missing_upstream_on_main: 0
-  branch_integration: e377adebb69bdf9a6bce305c60b34841dde37392
+  missing_upstream_on_main: 329
+  branch_integration: 2c3cf91f40888f4123eeae3c2599bfe9344b7f7b
   missing_upstream_on_branch: 0
 sources:
   - id: november-28-upstream
@@ -444,6 +444,10 @@ sources:
 ---
 
 # Upstream integration
+
+## December 19 sync
+
+The [candidate merge](https://github.com/NicholasZolton/t3code/commit/2c3cf91f40888f4123eeae3c2599bfe9344b7f7b) adds 329 commits through [upstream `f8e4b44288`](https://github.com/pingdotgg/t3code/commit/f8e4b44288fd77c1bdff7643125b8d4060f1cc9a) to fork `e84cabdeed`. OpenCode 2 now uses upstream’s default-model lookup. Mobile keeps ranked skill search and uses upstream’s file eligibility rule for `:` insertion.
 
 ## December 18 sync
 

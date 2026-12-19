@@ -1,5 +1,9 @@
 # Wiki update log
 
+## 2026-12-19
+
+- Recorded the [December 19 sync candidate](upstream-integration.md#december-19-sync) and retirement of the fork’s OpenCode 2 default-model lookup.
+
 ## 2026-12-18
 
 - Verified the [December 18 sync](upstream-integration.md#december-18-sync): PR #123 reached fork `main` with no missing commits through `12f54fd6c2`.
