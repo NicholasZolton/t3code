@@ -57,6 +57,7 @@ import {
 import { scoreSearchFields, SEARCH_SECONDARY_FIELD_WEIGHT } from "@t3tools/shared/weightedSearch";
 import { searchProviderSkills } from "@t3tools/client-runtime/providerSkillSearch";
 import {
+  providerSkillHasFile,
   providerSkillInstructions,
   dedupeSlashMenuItems,
   getProviderSkillsForSlashMenu,
@@ -534,9 +535,7 @@ export function useComposerCommandMenu({
 
     if (trigger.kind === "skill") {
       const enabledSkills =
-        draftMessage[trigger.rangeStart] === ":"
-          ? skills.filter((skill) => !skill.path.startsWith("acp://"))
-          : skills;
+        draftMessage[trigger.rangeStart] === ":" ? skills.filter(providerSkillHasFile) : skills;
 
       return searchProviderSkills(enabledSkills, trigger.query, 20).map((skill) => ({
         id: `skill:${skill.name}`,
