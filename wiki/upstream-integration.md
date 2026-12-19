@@ -6,20 +6,20 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: opencode/gpt-6.2-astra
-  at: 2026-12-19T17:18:43+00:00
+  at: 2026-12-19T17:56:52+00:00
 verified:
   - by: opencode/gpt-6.2-astra
-    at: 2026-12-19T17:18:43+00:00
+    at: 2026-12-19T17:56:52+00:00
 snapshot:
-  at: 2026-12-19T17:18:43+00:00
-  fork_main: e84cabdeed87610301c62ba9769df9f36a0fb892
-  upstream_main: f8e4b44288fd77c1bdff7643125b8d4060f1cc9a
-  shared_baseline: 12f54fd6c27099a04593a663bbb7c38ca9204b78
-  last_main_integration: c9e556bd82ca8162469574d48982a4a3e2c00e3f
-  last_main_upstream: 12f54fd6c27099a04593a663bbb7c38ca9204b78
-  missing_upstream_on_main: 329
+  at: 2026-12-19T17:56:52+00:00
+  fork_main: a32505555395e07c7cb835435a869257d1378862
+  upstream_main: 108dedb4647f799153be3f24018633f7fcec9658
+  shared_baseline: f8e4b44288fd77c1bdff7643125b8d4060f1cc9a
+  last_main_integration: a32505555395e07c7cb835435a869257d1378862
+  last_main_upstream: f8e4b44288fd77c1bdff7643125b8d4060f1cc9a
+  missing_upstream_on_main: 22
   branch_integration: 2c3cf91f40888f4123eeae3c2599bfe9344b7f7b
-  missing_upstream_on_branch: 0
+  missing_upstream_on_branch: 22
 sources:
   - id: november-28-upstream
     resource: https://github.com/pingdotgg/t3code/commit/3d05b8a3d3498edc47703baa8e3666c444a4eb23
@@ -447,7 +447,7 @@ sources:
 
 ## December 19 sync
 
-The [candidate merge](https://github.com/NicholasZolton/t3code/commit/2c3cf91f40888f4123eeae3c2599bfe9344b7f7b) adds 329 commits through [upstream `f8e4b44288`](https://github.com/pingdotgg/t3code/commit/f8e4b44288fd77c1bdff7643125b8d4060f1cc9a) to fork `e84cabdeed`. OpenCode 2 now uses upstream’s default-model lookup. Mobile keeps ranked skill search and uses upstream’s file eligibility rule for `:` insertion.
+[PR #124](https://github.com/NicholasZolton/t3code/pull/124) merged into fork `main` at `a325055553`, adding all 329 commits through [upstream `f8e4b44288`](https://github.com/pingdotgg/t3code/commit/f8e4b44288fd77c1bdff7643125b8d4060f1cc9a). OpenCode 2 now uses upstream’s default-model lookup. Mobile keeps ranked skill search and uses upstream’s file eligibility rule for `:` insertion. Upstream advanced another 22 commits during verification.
 
 ## December 18 sync
 
