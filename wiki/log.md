@@ -1,5 +1,9 @@
 # Wiki update log
 
+## 2026-12-20
+
+- Recorded the [December 20 sync candidate](upstream-integration.md#december-20-sync) through `6f455be597`.
+
 ## 2026-12-19
 
 - Verified the [December 19 sync](upstream-integration.md#december-19-sync): PR #124 reached fork `main` through `f8e4b44288`; 22 newer upstream commits remained.
