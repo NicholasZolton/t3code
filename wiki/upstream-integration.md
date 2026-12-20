@@ -6,20 +6,20 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: opencode/gpt-6.2-astra
-  at: 2026-12-19T17:56:52+00:00
+  at: 2026-12-20T17:03:46+00:00
 verified:
   - by: opencode/gpt-6.2-astra
-    at: 2026-12-19T17:56:52+00:00
+    at: 2026-12-20T17:03:46+00:00
 snapshot:
-  at: 2026-12-19T17:56:52+00:00
-  fork_main: a32505555395e07c7cb835435a869257d1378862
-  upstream_main: 108dedb4647f799153be3f24018633f7fcec9658
+  at: 2026-12-20T17:03:46+00:00
+  fork_main: 161c198fe5db24d15b2cf26aafe0797c63ceab9d
+  upstream_main: 6f455be597a83b860f6545135743eab99b5ed841
   shared_baseline: f8e4b44288fd77c1bdff7643125b8d4060f1cc9a
   last_main_integration: a32505555395e07c7cb835435a869257d1378862
   last_main_upstream: f8e4b44288fd77c1bdff7643125b8d4060f1cc9a
-  missing_upstream_on_main: 22
-  branch_integration: 2c3cf91f40888f4123eeae3c2599bfe9344b7f7b
-  missing_upstream_on_branch: 22
+  missing_upstream_on_main: 475
+  branch_integration: d4fef6abb419dbb4a321686577f2bc247afb6d6f
+  missing_upstream_on_branch: 0
 sources:
   - id: november-28-upstream
     resource: https://github.com/pingdotgg/t3code/commit/3d05b8a3d3498edc47703baa8e3666c444a4eb23
@@ -444,6 +444,10 @@ sources:
 ---
 
 # Upstream integration
+
+## December 20 sync
+
+Candidate `d4fef6abb4` adds 475 commits through [upstream `6f455be597`](https://github.com/pingdotgg/t3code/commit/6f455be597a83b860f6545135743eab99b5ed841) to fork `161c198fe5`. All 785 incoming paths without prior fork edits match upstream. Approval waits use upstream’s serialized watch updates, and SSH launches close the inherited lock descriptor whether or not a working directory was saved.
 
 ## December 19 sync
 
