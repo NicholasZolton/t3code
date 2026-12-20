@@ -6,20 +6,20 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: opencode/gpt-6.2-astra
-  at: 2026-12-20T17:03:46+00:00
+  at: 2026-12-20T17:54:17+00:00
 verified:
   - by: opencode/gpt-6.2-astra
-    at: 2026-12-20T17:03:46+00:00
+    at: 2026-12-20T17:54:17+00:00
 snapshot:
-  at: 2026-12-20T17:03:46+00:00
-  fork_main: 161c198fe5db24d15b2cf26aafe0797c63ceab9d
-  upstream_main: 6f455be597a83b860f6545135743eab99b5ed841
-  shared_baseline: f8e4b44288fd77c1bdff7643125b8d4060f1cc9a
-  last_main_integration: a32505555395e07c7cb835435a869257d1378862
-  last_main_upstream: f8e4b44288fd77c1bdff7643125b8d4060f1cc9a
-  missing_upstream_on_main: 475
+  at: 2026-12-20T17:54:17+00:00
+  fork_main: c82ca1cf99f8be09992893f2541a8c2b95f2e3f3
+  upstream_main: 31aba624e1335ae4f6125f188f3515d33c9c0532
+  shared_baseline: 6f455be597a83b860f6545135743eab99b5ed841
+  last_main_integration: c82ca1cf99f8be09992893f2541a8c2b95f2e3f3
+  last_main_upstream: 6f455be597a83b860f6545135743eab99b5ed841
+  missing_upstream_on_main: 14
   branch_integration: d4fef6abb419dbb4a321686577f2bc247afb6d6f
-  missing_upstream_on_branch: 0
+  missing_upstream_on_branch: 14
 sources:
   - id: november-28-upstream
     resource: https://github.com/pingdotgg/t3code/commit/3d05b8a3d3498edc47703baa8e3666c444a4eb23
@@ -447,7 +447,7 @@ sources:
 
 ## December 20 sync
 
-Candidate `d4fef6abb4` adds 475 commits through [upstream `6f455be597`](https://github.com/pingdotgg/t3code/commit/6f455be597a83b860f6545135743eab99b5ed841) to fork `161c198fe5`. All 785 incoming paths without prior fork edits match upstream. Approval waits use upstream’s serialized watch updates, and SSH launches close the inherited lock descriptor whether or not a working directory was saved.
+[PR #125](https://github.com/NicholasZolton/t3code/pull/125) merged at `c82ca1cf99`, adding 475 commits through [upstream `6f455be597`](https://github.com/pingdotgg/t3code/commit/6f455be597a83b860f6545135743eab99b5ed841) to fork `161c198fe5`. Upstream advanced another 14 commits during verification. All 785 incoming paths without prior fork edits match upstream. Approval waits use upstream’s serialized watch updates, and SSH launches close the inherited lock descriptor whether or not a working directory was saved.
 
 ## December 19 sync
 

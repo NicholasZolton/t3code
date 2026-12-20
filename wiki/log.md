@@ -2,7 +2,7 @@
 
 ## 2026-12-20
 
-- Recorded the [December 20 sync candidate](upstream-integration.md#december-20-sync) through `6f455be597`.
+- Verified [PR #125’s December 20 sync](upstream-integration.md#december-20-sync) on fork `main` through `6f455be597`; 14 newer commits remained.
 
 ## 2026-12-19
 
