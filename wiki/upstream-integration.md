@@ -6,20 +6,20 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: opencode/gpt-6.2-astra
-  at: 2026-12-20T17:54:17+00:00
+  at: 2026-12-21T17:03:19+00:00
 verified:
   - by: opencode/gpt-6.2-astra
-    at: 2026-12-20T17:54:17+00:00
+    at: 2026-12-21T17:03:19+00:00
 snapshot:
-  at: 2026-12-20T17:54:17+00:00
-  fork_main: c82ca1cf99f8be09992893f2541a8c2b95f2e3f3
-  upstream_main: 31aba624e1335ae4f6125f188f3515d33c9c0532
+  at: 2026-12-21T17:03:19+00:00
+  fork_main: b9feddac2a61c70c07b3568863efcfd3b41145c9
+  upstream_main: 337ffc02b922a9bd2ea331e181cb44304026e5a1
   shared_baseline: 6f455be597a83b860f6545135743eab99b5ed841
   last_main_integration: c82ca1cf99f8be09992893f2541a8c2b95f2e3f3
   last_main_upstream: 6f455be597a83b860f6545135743eab99b5ed841
-  missing_upstream_on_main: 14
-  branch_integration: d4fef6abb419dbb4a321686577f2bc247afb6d6f
-  missing_upstream_on_branch: 14
+  missing_upstream_on_main: 453
+  branch_integration: a259a58ca5c6310e6e84eb74795ce08fd1175f7f
+  missing_upstream_on_branch: 0
 sources:
   - id: november-28-upstream
     resource: https://github.com/pingdotgg/t3code/commit/3d05b8a3d3498edc47703baa8e3666c444a4eb23
@@ -444,6 +444,10 @@ sources:
 ---
 
 # Upstream integration
+
+## December 21 sync
+
+The [candidate merge](https://github.com/NicholasZolton/t3code/commit/a259a58ca5c6310e6e84eb74795ce08fd1175f7f) adds all 453 commits from fork `b9feddac2a` through [upstream `337ffc02b9`](https://github.com/pingdotgg/t3code/commit/337ffc02b922a9bd2ea331e181cb44304026e5a1). Settings navigation now uses upstream’s page helper. The fork’s diff-header tint follows upstream into its extracted stylesheet; ranked icon search now lives in the shared icon picker. Mobile file links offer both the upstream diff action and the fork download action.
 
 ## December 20 sync
 
