@@ -6,20 +6,20 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: opencode/gpt-6.2-astra
-  at: 2026-12-21T17:03:19+00:00
+  at: 2026-12-21T17:53:11+00:00
 verified:
   - by: opencode/gpt-6.2-astra
-    at: 2026-12-21T17:03:19+00:00
+    at: 2026-12-21T17:53:11+00:00
 snapshot:
-  at: 2026-12-21T17:03:19+00:00
-  fork_main: b9feddac2a61c70c07b3568863efcfd3b41145c9
-  upstream_main: 337ffc02b922a9bd2ea331e181cb44304026e5a1
-  shared_baseline: 6f455be597a83b860f6545135743eab99b5ed841
-  last_main_integration: c82ca1cf99f8be09992893f2541a8c2b95f2e3f3
-  last_main_upstream: 6f455be597a83b860f6545135743eab99b5ed841
-  missing_upstream_on_main: 453
+  at: 2026-12-21T17:53:11+00:00
+  fork_main: 6ea66c7a5917721d487cc5c65a7a1079e5f323b3
+  upstream_main: 5ff9242712964e48b62de7126eec862068cf28c5
+  shared_baseline: 337ffc02b922a9bd2ea331e181cb44304026e5a1
+  last_main_integration: 6ea66c7a5917721d487cc5c65a7a1079e5f323b3
+  last_main_upstream: 337ffc02b922a9bd2ea331e181cb44304026e5a1
+  missing_upstream_on_main: 14
   branch_integration: a259a58ca5c6310e6e84eb74795ce08fd1175f7f
-  missing_upstream_on_branch: 0
+  missing_upstream_on_branch: 14
 sources:
   - id: november-28-upstream
     resource: https://github.com/pingdotgg/t3code/commit/3d05b8a3d3498edc47703baa8e3666c444a4eb23
@@ -447,7 +447,7 @@ sources:
 
 ## December 21 sync
 
-The [candidate merge](https://github.com/NicholasZolton/t3code/commit/a259a58ca5c6310e6e84eb74795ce08fd1175f7f) adds all 453 commits from fork `b9feddac2a` through [upstream `337ffc02b9`](https://github.com/pingdotgg/t3code/commit/337ffc02b922a9bd2ea331e181cb44304026e5a1). Settings navigation now uses upstream’s page helper. The fork’s diff-header tint follows upstream into its extracted stylesheet; ranked icon search now lives in the shared icon picker. Mobile file links offer both the upstream diff action and the fork download action.
+[PR #126](https://github.com/NicholasZolton/t3code/pull/126) merged at `6ea66c7a59`, adding all 453 commits from fork `b9feddac2a` through [upstream `337ffc02b9`](https://github.com/pingdotgg/t3code/commit/337ffc02b922a9bd2ea331e181cb44304026e5a1). Upstream advanced another 14 commits during verification. Settings navigation now uses upstream’s page helper. The fork’s diff-header tint follows upstream into its extracted stylesheet; ranked icon search now lives in the shared icon picker. Mobile file links offer both the upstream diff action and the fork download action.
 
 ## December 20 sync
 
