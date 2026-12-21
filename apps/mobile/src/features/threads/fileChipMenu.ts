@@ -78,6 +78,8 @@ export function fileChipMenu(
   target: FileChipTarget,
   resolve: MessageResolver = mSource,
   resolveLibraryKind?: (mimeType: string) => "image" | "video" | null,
+  /** Whether a turn of the thread changed the file, so its diff can open at it. */
+  canOpenInDiff = false,
   download?: MarkdownFileContextMenuAction | null,
 ): MarkdownFileContextMenu {
   const metadata = fileChipMetadata(target);
@@ -85,6 +87,7 @@ export function fileChipMenu(
   return {
     title: target.fullPath ?? target.relativePath ?? "",
     actions: [
+      ...(canOpenInDiff ? [{ id: "open-in-diff", title: resolve(msg("Open diff")) }] : []),
       ...(target.fullPath ? [{ id: "copy-full-path", title: resolve(msg("Copy full path")) }] : []),
       ...(target.relativePath
         ? [{ id: "copy-relative-path", title: resolve(msg("Copy relative path")) }]

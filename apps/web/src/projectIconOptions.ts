@@ -1,7 +1,7 @@
+import { searchIconNames } from "@t3tools/client-runtime/icon-search";
 import { ProjectMonogramText } from "@t3tools/contracts";
 import { countProjectMonogramGraphemes } from "@t3tools/shared/projectMonogram";
 import * as Schema from "effect/Schema";
-import { searchItems } from "@t3tools/shared/weightedSearch";
 import { msg, type Msg } from "gt-react";
 import { lucideIconNames } from "./lib/lucideIconByName";
 export { PROJECT_ICON_COLORS, projectIconColorClassName } from "./projectIconColors";
@@ -191,9 +191,7 @@ export const PROJECT_EMOJI_CATEGORIES: ReadonlyArray<{
 export const PROJECT_EMOJIS = PROJECT_EMOJI_CATEGORIES.flatMap((category) => category.emojis);
 
 export function filterProjectIconNames(query: string): ReadonlyArray<string> {
-  const normalized = query.trim();
-  if (!normalized) return CATEGORY_ICONS;
-  return searchItems(lucideIconNames, normalized, (name) => [name], 60);
+  return searchIconNames(lucideIconNames, query) ?? CATEGORY_ICONS;
 }
 
 // The server also rejects monograms longer than two graphemes (ProjectCommands.ts).
