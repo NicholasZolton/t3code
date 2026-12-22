@@ -62,6 +62,10 @@ vi.mock("../layout/adaptive-workspace-context", () => ({
 }));
 vi.mock("../../native/native-layout-metrics", () => ({ useNativeColumnLayoutMetrics: () => null }));
 vi.mock("../../components/ui/Pane", () => ({ usePaneRole: () => null }));
+vi.mock("../../state/presentation", async () => {
+  const { Atom } = await import("effect/reactivity");
+  return { mcpFailuresByEnvironmentAtom: Atom.make([]) };
+});
 vi.mock("../../state/use-remote-environment-registry", () => ({
   useSavedRemoteConnections: () => ({ savedConnectionsById: {} }),
 }));

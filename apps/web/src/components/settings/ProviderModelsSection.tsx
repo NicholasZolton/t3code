@@ -9,6 +9,7 @@ import {
 } from "@t3tools/contracts";
 import { isReasoningControl } from "@t3tools/client-runtime/model-traits";
 import { type CustomModelDefinition, normalizeCustomModelSlug } from "@t3tools/shared/model";
+import { foldSearchText } from "@t3tools/shared/path";
 
 import { useStableCallback } from "../../hooks/useStableCallback";
 import type { MessageResolver } from "../../i18n/messages";
@@ -181,7 +182,7 @@ export function ProviderModelsSection({
   ).length;
   const flagMissingReasoning = models.some(hasReasoningControl);
   const showFilter = models.length > FILTER_THRESHOLD;
-  const normalizedFilter = filter.trim().normalize("NFC").toLowerCase();
+  const normalizedFilter = foldSearchText(filter.trim());
   const isFiltering = showFilter && normalizedFilter.length > 0;
   const visibleModels = isFiltering
     ? searchItems(displayModels, normalizedFilter, (model) => [model.name, model.slug])
@@ -349,7 +350,6 @@ export function ProviderModelsSection({
       <div className="flex flex-wrap items-center justify-between gap-2">
         {showFilter ? (
           <Input
-            dir="auto"
             value={filter}
             onChange={(event) => setFilter(event.target.value)}
             onKeyDown={(event) => {
