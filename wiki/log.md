@@ -2,7 +2,7 @@
 
 ## 2026-12-22
 
-- Recorded the [December 22 sync candidate](upstream-integration.md#december-22-sync) through `a37773b577`; four newer upstream commits remain.
+- Verified the [December 22 sync](upstream-integration.md#december-22-sync) on fork `main` through `a37773b577`; 16 newer upstream commits remained.
 
 ## 2026-12-21
 
