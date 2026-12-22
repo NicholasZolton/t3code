@@ -43,6 +43,7 @@ const config = {
   clerkPublishableKey: "unused",
   clerkJwtAudience: "unused",
   apnsDeliveryJobSigningSecret: Redacted.make("unused"),
+  managedEndpointConnectorTokenKey: Redacted.make("unused"),
   cloudMintPrivateKey: Redacted.make("unused"),
   cloudMintPublicKey: "unused",
   managedEndpointBaseDomain: undefined,

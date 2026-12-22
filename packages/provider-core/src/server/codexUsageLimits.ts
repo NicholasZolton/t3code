@@ -278,8 +278,10 @@ export function codexMessageResetAt(
   return DateTime.isGreaterThan(resetAt, failedAt) ? DateTime.formatIso(resetAt) : null;
 }
 
+const isResetDelay = Schema.is(Schema.Int.check(Schema.isGreaterThan(0)));
 const CodexUsageWindow = Schema.Struct({
   used_percent: Schema.Finite,
+  reset_after_seconds: Schema.optional(Schema.Unknown),
   reset_at: Schema.optionalKey(Schema.NullOr(Schema.Finite)),
   limit_window_seconds: Schema.optionalKey(Schema.Int.check(Schema.isGreaterThan(0))),
 });
@@ -296,6 +298,7 @@ export const CodexUsage = Schema.Struct({
 
 export function codexUsageToLimits(input: {
   readonly usage: typeof CodexUsage.Type;
+  readonly receivedAtMs?: number;
   readonly checkedAt: string;
 }): ServerProviderUsageLimits {
   const window = (
@@ -304,7 +307,11 @@ export function codexUsageToLimits(input: {
     value
       ? {
           usedPercent: value.used_percent,
-          resetsAt: value.reset_at ?? null,
+          resetsAt:
+            value.reset_at ??
+            (input.receivedAtMs !== undefined && isResetDelay(value.reset_after_seconds)
+              ? input.receivedAtMs / 1000 + value.reset_after_seconds
+              : null),
           ...(value.limit_window_seconds === undefined
             ? {}
             : { windowDurationMins: Math.ceil(value.limit_window_seconds / 60) }),

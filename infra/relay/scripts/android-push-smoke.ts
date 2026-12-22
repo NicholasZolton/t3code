@@ -89,6 +89,7 @@ const main = Effect.gen(function* () {
     clerkPublishableKey: "",
     clerkJwtAudience: "",
     apnsDeliveryJobSigningSecret: Redacted.make(""),
+    managedEndpointConnectorTokenKey: Redacted.make(""),
     cloudMintPrivateKey: Redacted.make(""),
     cloudMintPublicKey: "",
     managedEndpointBaseDomain: undefined,

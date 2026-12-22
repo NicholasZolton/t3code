@@ -25,6 +25,8 @@ Open files from agent file links, the file picker, or the Diff pane to read or e
   - Android 10 and later saves to **Files → Downloads**. Check the notification shade for progress.
   - On iOS and older Android devices, the share sheet lets you choose where to send the file.
 
+- Edits save on their own. If an agent changes the same file while you edit it, T3 Code keeps both texts and asks which one to use.
+
 ## Inline review comments
 
 Select lines in any diff or workspace file to leave a review comment. Comments attach to your composer as inline context chips so you can collect feedback across multiple files and send it to the agent in one message.
