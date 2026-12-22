@@ -1,5 +1,9 @@
 # Wiki update log
 
+## 2026-12-22
+
+- Recorded the [December 22 sync candidate](upstream-integration.md#december-22-sync) through `a37773b577`; four newer upstream commits remain.
+
 ## 2026-12-21
 
 - Verified [PR #126’s December 21 sync](upstream-integration.md#december-21-sync) on fork `main` through `337ffc02b9`; 14 newer commits remained.

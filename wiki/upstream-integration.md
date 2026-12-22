@@ -6,20 +6,20 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: opencode/gpt-6.2-astra
-  at: 2026-12-21T17:53:11+00:00
+  at: 2026-12-22T17:07:31+00:00
 verified:
   - by: opencode/gpt-6.2-astra
-    at: 2026-12-21T17:53:11+00:00
+    at: 2026-12-22T17:07:31+00:00
 snapshot:
-  at: 2026-12-21T17:53:11+00:00
-  fork_main: 6ea66c7a5917721d487cc5c65a7a1079e5f323b3
-  upstream_main: 5ff9242712964e48b62de7126eec862068cf28c5
+  at: 2026-12-22T17:07:31+00:00
+  fork_main: d432dfed2774b384bb7aa0450502f9b67307ae44
+  upstream_main: 49ade3db01b420d3b388ccd4568c5dd51b725134
   shared_baseline: 337ffc02b922a9bd2ea331e181cb44304026e5a1
   last_main_integration: 6ea66c7a5917721d487cc5c65a7a1079e5f323b3
   last_main_upstream: 337ffc02b922a9bd2ea331e181cb44304026e5a1
-  missing_upstream_on_main: 14
-  branch_integration: a259a58ca5c6310e6e84eb74795ce08fd1175f7f
-  missing_upstream_on_branch: 14
+  missing_upstream_on_main: 352
+  branch_integration: fc7270ed7cc3b827a7c7fd93ea0598af5672595a
+  missing_upstream_on_branch: 4
 sources:
   - id: november-28-upstream
     resource: https://github.com/pingdotgg/t3code/commit/3d05b8a3d3498edc47703baa8e3666c444a4eb23
@@ -444,6 +444,10 @@ sources:
 ---
 
 # Upstream integration
+
+## December 22 sync
+
+Candidate `fc7270ed7c` merges 348 commits from [upstream `a37773b577`](https://github.com/pingdotgg/t3code/commit/a37773b5775466391d658ff2fd42d55a39915d4c) into fork `d432dfed27`. Four newer upstream commits arrived during verification. The fork’s shared Codex usage decoder now honors relative reset times from a hub response, using the receipt time rather than the start of the probe.
 
 ## December 21 sync
 
