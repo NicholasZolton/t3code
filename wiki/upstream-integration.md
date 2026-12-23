@@ -6,20 +6,20 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: codex/gpt-6.3-astra
-  at: 2026-12-23T19:28:52+00:00
+  at: 2026-12-23T20:03:36+00:00
 verified:
   - by: codex/gpt-6.3-astra
-    at: 2026-12-23T19:28:52+00:00
+    at: 2026-12-23T20:03:36+00:00
 snapshot:
-  at: 2026-12-23T19:28:52+00:00
-  fork_main: 5fec8cf0d57aeec86e018a14299a6a7bb0775115
-  upstream_main: 0dd9c1b03167a6562c3ca90b34bc12f1ca2eac1e
-  shared_baseline: a37773b5775466391d658ff2fd42d55a39915d4c
-  last_main_integration: 6aa4dc268bfd2254929750a9b3bd1f38ef279b9d
-  last_main_upstream: a37773b5775466391d658ff2fd42d55a39915d4c
-  missing_upstream_on_main: 375
+  at: 2026-12-23T20:03:36+00:00
+  fork_main: 8f4a16f1c7f8e1a8a6b3668a83599ab6e671eff0
+  upstream_main: 5b20416c1bf9e472abacc4aab8f676135149ea5e
+  shared_baseline: 0dd9c1b03167a6562c3ca90b34bc12f1ca2eac1e
+  last_main_integration: 8f4a16f1c7f8e1a8a6b3668a83599ab6e671eff0
+  last_main_upstream: 0dd9c1b03167a6562c3ca90b34bc12f1ca2eac1e
+  missing_upstream_on_main: 16
   branch_integration: 160efc5a9533b2fc6d38323f7ddf3f39184a86f1
-  missing_upstream_on_branch: 0
+  missing_upstream_on_branch: 16
 sources:
   - id: november-28-upstream
     resource: https://github.com/pingdotgg/t3code/commit/3d05b8a3d3498edc47703baa8e3666c444a4eb23
@@ -447,7 +447,7 @@ sources:
 
 ## December 23 sync
 
-The [candidate merge](https://github.com/NicholasZolton/t3code/commit/160efc5a9533b2fc6d38323f7ddf3f39184a86f1) includes all 375 commits missing from fork `5fec8cf0d57` through [upstream `0dd9c1b0316`](https://github.com/pingdotgg/t3code/commit/0dd9c1b03167a6562c3ca90b34bc12f1ca2eac1e). Fork main still shares baseline `a37773b577`. Session imports honor explicitly added scratch roots while excluding configured worktree directories.
+[PR #128](https://github.com/NicholasZolton/t3code/pull/128) merged at `8f4a16f1c7f`, bringing 375 commits into fork `5fec8cf0d57` through [upstream `0dd9c1b0316`](https://github.com/pingdotgg/t3code/commit/0dd9c1b03167a6562c3ca90b34bc12f1ca2eac1e). At verification, [16 newer commits](https://github.com/pingdotgg/t3code/compare/0dd9c1b03167a6562c3ca90b34bc12f1ca2eac1e...5b20416c1bf9e472abacc4aab8f676135149ea5e) remained upstream. Session imports honor explicitly added scratch roots while excluding configured worktree directories.
 
 ## December 22 sync
 
