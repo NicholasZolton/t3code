@@ -8,7 +8,7 @@ import {
 } from "@t3tools/client-runtime/state/thread-inbox";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import {
   hasUnseenCompletion,
   resolveThreadListStatus,
@@ -51,7 +51,8 @@ import {
   adjacentGroupMembers,
   placePinnedGroups,
 } from "@t3tools/client-runtime/state/thread-groups";
-import { EnvironmentId, ProjectId, ProviderInstanceId, RunId, ThreadId } from "@t3tools/contracts";
+import { EnvironmentId, ProjectId, RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 
 import { DEFAULT_INTERACTION_MODE, DEFAULT_RUNTIME_MODE, type Thread } from "../types";
 import { makeThreadFixture, type ThreadFixtureOverrides } from "../test-fixtures";
@@ -140,15 +141,16 @@ describe("searchThreadList", () => {
   ];
   const now = Date.parse("2026-10-23T00:00:00.000Z");
   const contentKeys = (...ids: ReadonlyArray<string>) =>
-    new Set(
-      ids.map((id) =>
+    new Map(
+      ids.map((id) => [
         threadSearchMatchKey({ environmentId: localEnvironmentId, threadId: ThreadId.make(id) }),
-      ),
+        {},
+      ]),
     );
 
   it("ignores content matches for threads outside the sidebar collection", () => {
     expect(searchThreadList(threads, "work", contentKeys("thread-missing"), now)).toEqual({
-      titleMatches: [threads[0], threads[2], threads[3]],
+      results: [threads[0], threads[2], threads[3]],
       contentMatches: [],
     });
   });

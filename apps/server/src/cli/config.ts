@@ -7,7 +7,7 @@ import {
 } from "@t3tools/shared/observability";
 import * as OtelEnvironment from "@t3tools/shared/otelEnvironment";
 import { parsePersistedServerObservabilitySettings } from "@t3tools/shared/serverSettings";
-import { DesktopBackendBootstrap } from "@t3tools/contracts";
+import { DesktopBackendBootstrap } from "@t3tools/contracts/desktopBootstrap";
 import { DEFAULT_TAILSCALE_SERVE_PORT } from "@t3tools/tailscale";
 import * as Config from "effect/Config";
 import * as Duration from "effect/Duration";

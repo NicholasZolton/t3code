@@ -1,8 +1,10 @@
-import { AuthTerminalOperateScope, type EnvironmentId } from "@t3tools/contracts";
+import { AuthTerminalOperateScope } from "@t3tools/contracts/auth";
+import { type EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { PinnedPortForward } from "@t3tools/contracts/settings";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import * as Stream from "effect/Stream";
 
 import {

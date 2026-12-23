@@ -5,21 +5,21 @@ description: Main and branch integration boundaries and fork compatibility excep
 tags: [upstream, fork, integration]
 status: stable
 generated:
-  by: opencode/gpt-6.2-astra
-  at: 2026-12-22T18:15:32+00:00
+  by: codex/gpt-6.3-astra
+  at: 2026-12-23T19:28:52+00:00
 verified:
-  - by: opencode/gpt-6.2-astra
-    at: 2026-12-22T18:15:32+00:00
+  - by: codex/gpt-6.3-astra
+    at: 2026-12-23T19:28:52+00:00
 snapshot:
-  at: 2026-12-22T18:15:32+00:00
-  fork_main: 6aa4dc268bfd2254929750a9b3bd1f38ef279b9d
-  upstream_main: dae274ea78fb8dec8b156846eb5f3685ebf1001e
+  at: 2026-12-23T19:28:52+00:00
+  fork_main: 5fec8cf0d57aeec86e018a14299a6a7bb0775115
+  upstream_main: 0dd9c1b03167a6562c3ca90b34bc12f1ca2eac1e
   shared_baseline: a37773b5775466391d658ff2fd42d55a39915d4c
   last_main_integration: 6aa4dc268bfd2254929750a9b3bd1f38ef279b9d
   last_main_upstream: a37773b5775466391d658ff2fd42d55a39915d4c
-  missing_upstream_on_main: 16
-  branch_integration: fc7270ed7cc3b827a7c7fd93ea0598af5672595a
-  missing_upstream_on_branch: 16
+  missing_upstream_on_main: 375
+  branch_integration: 160efc5a9533b2fc6d38323f7ddf3f39184a86f1
+  missing_upstream_on_branch: 0
 sources:
   - id: november-28-upstream
     resource: https://github.com/pingdotgg/t3code/commit/3d05b8a3d3498edc47703baa8e3666c444a4eb23
@@ -444,6 +444,10 @@ sources:
 ---
 
 # Upstream integration
+
+## December 23 sync
+
+The [candidate merge](https://github.com/NicholasZolton/t3code/commit/160efc5a9533b2fc6d38323f7ddf3f39184a86f1) includes all 375 commits missing from fork `5fec8cf0d57` through [upstream `0dd9c1b0316`](https://github.com/pingdotgg/t3code/commit/0dd9c1b03167a6562c3ca90b34bc12f1ca2eac1e). Fork main still shares baseline `a37773b577`. Session imports honor explicitly added scratch roots while excluding configured worktree directories.
 
 ## December 22 sync
 

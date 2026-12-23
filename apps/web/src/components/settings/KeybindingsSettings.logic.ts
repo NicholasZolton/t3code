@@ -1,13 +1,13 @@
 import { searchItems } from "@t3tools/shared/weightedSearch";
 import {
   STATIC_KEYBINDING_COMMANDS,
-  type ClientSettings,
   type KeybindingCommand,
   type KeybindingShortcut,
   type KeybindingWhenNode,
   type ResolvedKeybindingRule,
   type ResolvedKeybindingsConfig,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/keybindings";
+import type { ClientSettings } from "@t3tools/contracts/settings";
 import {
   DEFAULT_RESOLVED_KEYBINDINGS,
   createKeybindingShortcutMatcher,

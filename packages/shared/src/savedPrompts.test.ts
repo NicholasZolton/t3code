@@ -7,7 +7,7 @@ import {
   type SavedPromptTransferMode,
 } from "./savedPrompts.ts";
 import { applyServerSettingsPatch } from "./serverSettings.ts";
-import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts";
+import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
 
 describe("planSavedPromptTransfer", () => {
   it.each<{ mode: SavedPromptTransferMode; review: string; keepRemote: boolean }>([

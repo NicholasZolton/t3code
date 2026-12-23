@@ -1,5 +1,6 @@
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import type { AssetResource, EnvironmentId, ThreadId } from "@t3tools/contracts";
+import type { AssetResource } from "@t3tools/contracts/assets";
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import { hostPreviewMimeTypeFromExtension } from "@t3tools/shared/filePreview";
 import { fileBasename } from "@t3tools/shared/path";
 import { useGT, useMessages } from "gt-react-native";

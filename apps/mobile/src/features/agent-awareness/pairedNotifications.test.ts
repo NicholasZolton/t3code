@@ -1,9 +1,10 @@
 import { beforeEach, vi } from "vite-plus/test";
 import { describe, expect, it } from "@effect/vitest";
-import { EnvironmentId, type PairedNotificationRegistration } from "@t3tools/contracts";
+import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { type PairedNotificationRegistration } from "@t3tools/contracts/environmentHttp";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type { Preferences } from "../../persistence/mobile-preferences";
 import type { SavedRemoteConnection } from "../../lib/connection";
 

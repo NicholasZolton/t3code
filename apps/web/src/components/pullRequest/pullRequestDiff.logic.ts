@@ -1,5 +1,8 @@
 import type { FileDiffMetadata } from "@pierre/diffs";
-import type { PullRequestDiffSide, PullRequestReviewPosition } from "@t3tools/contracts";
+import type {
+  PullRequestDiffSide,
+  PullRequestReviewPosition,
+} from "@t3tools/contracts/pullRequest";
 
 export function getReviewPositionAnchor(position: PullRequestReviewPosition): {
   line: number;

@@ -1,4 +1,4 @@
-import { PortSchema } from "@t3tools/contracts";
+import { PortSchema } from "@t3tools/contracts/baseSchemas";
 import {
   DEFAULT_TAILSCALE_SERVE_PORT,
   disableTailscaleServe,
@@ -13,7 +13,7 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
-import { ChildProcessSpawner } from "effect/process";
+import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import { writeFileStringAtomically } from "@t3tools/shared/atomicWrite";
 import {

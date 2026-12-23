@@ -1,5 +1,5 @@
 import { mSource as m } from "gt-react";
-import { EnvironmentId } from "@t3tools/contracts";
+import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { createElement, useEffect } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { render } from "../test/render";

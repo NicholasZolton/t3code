@@ -1,7 +1,7 @@
 import type {
   PairedNotificationRegistration,
   PairedNotificationReference,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/environmentHttp";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

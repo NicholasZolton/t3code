@@ -1,4 +1,4 @@
-import type { ServerProviderSkill } from "@t3tools/contracts";
+import type { ServerProviderSkill } from "@t3tools/contracts/server";
 import { formatProviderSkillDisplayName } from "@t3tools/shared/inlineSkills";
 import { normalizeSearchQuery } from "@t3tools/shared/searchRanking";
 import {

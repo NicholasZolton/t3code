@@ -1,4 +1,4 @@
-import type { ServerSettings } from "@t3tools/contracts";
+import type { ServerSettings } from "@t3tools/contracts/settings";
 import { savedPromptEnvironmentNames } from "@t3tools/shared/savedPrompts";
 
 /** Resolve only names referenced by a saved prompt, using this server's process environment. */

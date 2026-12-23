@@ -1,7 +1,7 @@
-import { T, useGT } from "gt-react-native";
+import { T, msg, useGT, useMessages } from "gt-react-native";
 import * as Cause from "effect/Cause";
 import { useAtomValue } from "@effect/atom-react";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useState, type JSX } from "react";
 import { Platform } from "react-native";
 
@@ -30,6 +30,7 @@ import { SettingsRow } from "./components/SettingsRow";
 
 export function PairedNotificationSettings(): JSX.Element | null {
   const gt = useGT();
+  const m = useMessages();
   const preferences = useAtomValue(mobilePreferencesAtom);
   const save = useAtomCommand(saveMobilePreferences, { reportFailure: false });
   const statuses = useAtomValue(pairedNotificationStatusesAtom);
@@ -128,7 +129,7 @@ export function PairedNotificationSettings(): JSX.Element | null {
             pending.has(connection.environmentId)
               ? gt`Updating…`
               : registrations[connection.environmentId]?.enabled
-                ? (statuses[connection.environmentId]?.message ?? gt`Checking registration…`)
+                ? m(statuses[connection.environmentId]?.message ?? msg("Checking registration…"))
                 : gt`Off`
           }
           disabled={

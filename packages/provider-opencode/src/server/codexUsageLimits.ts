@@ -1,6 +1,7 @@
 import type { OpenCodeClient } from "@opencode/client/effect";
 import { Integration } from "@opencode/schema/integration";
-import { ProviderDriverKind, type UsageLimitSourceAccount } from "@t3tools/contracts";
+import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+import { type UsageLimitSourceAccount } from "@t3tools/contracts/providerUsageLimits";
 import {
   CodexUsage,
   codexPlanLabel,
