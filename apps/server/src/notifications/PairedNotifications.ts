@@ -1,13 +1,12 @@
+import { AuthOrchestrationReadScope } from "@t3tools/contracts/auth";
+import { type AuthSessionId, type ThreadId } from "@t3tools/contracts/baseSchemas";
 import {
-  AuthOrchestrationReadScope,
-  type AuthSessionId,
   type PairedNotificationDestination,
   type PairedNotificationReference,
   type PairedNotificationRegistration,
   type PairedNotificationStatus,
-  type OrchestrationV2ThreadShell,
-  type ThreadId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/environmentHttp";
+import { type OrchestrationV2ThreadShell } from "@t3tools/contracts/orchestrationV2";
 import type {
   RelayAgentActivityState,
   RelayAgentAwarenessPreferences,

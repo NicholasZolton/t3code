@@ -1,19 +1,19 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { describe, expect, it } from "@effect/vitest";
+import { AuthOrchestrationReadScope } from "@t3tools/contracts/auth";
 import {
-  AuthOrchestrationReadScope,
   AuthSessionId,
   EnvironmentId,
-  OrchestrationV2ThreadShell,
-  Project,
   ProjectId,
-  ProviderInstanceId,
   RunId,
   RuntimeRequestId,
   ThreadId,
-  type PairedNotificationRegistration,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/baseSchemas";
+import { OrchestrationV2ThreadShell } from "@t3tools/contracts/orchestrationV2";
+import { Project } from "@t3tools/contracts/project";
+import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { type PairedNotificationRegistration } from "@t3tools/contracts/environmentHttp";
 import * as FcmClient from "@t3tools/shared/FcmClient";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";

@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { msg } from "gt-react";
 import { PinIcon, RotateCwIcon, SquareIcon } from "lucide-react";
 import type { MessageResolver } from "~/i18n/messages";

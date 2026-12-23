@@ -1,11 +1,12 @@
+import { useGT } from "gt-react-native";
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import {
   planSavedPromptTransfer,
   SAVED_PROMPT_TRANSFER_MODES,
   type SavedPromptTransferMode,
 } from "@t3tools/shared/savedPrompts";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { useState, type ReactNode } from "react";
 import { View } from "react-native";
 
@@ -20,6 +21,7 @@ import { SettingsSection } from "./components/SettingsSection";
 import { useSettingsEnvironmentFilter } from "./settings-environment-filter";
 
 export function SharePromptsSection(): ReactNode {
+  const gt = useGT();
   const { availableTargets, selectedTargets } = useSettingsEnvironmentFilter();
   const update = useAtomCommand(serverEnvironment.updateSettings, { reportFailure: false });
   const [open, setOpen] = useState(false);
@@ -62,7 +64,7 @@ export function SharePromptsSection(): ReactNode {
         }),
       })),
     ).catch((error: unknown) => {
-      Dialog.alert("Prompts not saved", error instanceof Error ? error.message : "Try again.");
+      Dialog.alert(gt`Prompts not saved`, error instanceof Error ? error.message : gt`Try again.`);
       return null;
     });
     setPending(false);
@@ -71,17 +73,19 @@ export function SharePromptsSection(): ReactNode {
     const saved = results.filter(({ result }) => result._tag === "Success");
     if (failed.length > 0) {
       Dialog.alert(
-        "Prompts not saved",
+        gt`Prompts not saved`,
         [
-          `Could not save on ${failed.map(({ label }) => label).join(", ")}.`,
-          ...(saved.length > 0 ? [`Saved on ${saved.map(({ label }) => label).join(", ")}.`] : []),
+          gt`Could not save on ${{ destinations: failed.map(({ label }) => label).join(", ") }}.`,
+          ...(saved.length > 0
+            ? [gt`Saved on ${{ destinations: saved.map(({ label }) => label).join(", ") }}.`]
+            : []),
         ].join(" "),
       );
       return;
     }
     Dialog.alert(
-      mode === "sync" ? "Prompts synced" : "Prompts copied",
-      `Saved on ${saved.map(({ label }) => label).join(", ")}.`,
+      mode === "sync" ? gt`Prompts synced` : gt`Prompts copied`,
+      gt`Saved on ${{ destinations: saved.map(({ label }) => label).join(", ") }}.`,
     );
     setOpen(false);
   };
@@ -93,19 +97,19 @@ export function SharePromptsSection(): ReactNode {
       return;
     }
     Dialog.alert(
-      "Sync prompts?",
-      `Make prompts on ${writes.map(({ label }) => label).join(", ")} exactly match ${source.label}? This replaces matching prompts and deletes ${writes.reduce((count, target) => count + target.removed.length, 0)} destination-only prompts. The source is not changed.`,
+      gt`Sync prompts?`,
+      gt`Make prompts on ${{ destinations: writes.map(({ label }) => label).join(", ") }} exactly match ${{ source: source.label }}? This replaces matching prompts and deletes ${{ removed: writes.reduce((count, target) => count + target.removed.length, 0) }} destination-only prompts. The source is not changed.`,
       [
-        { text: "Cancel" },
-        { text: "Sync prompts", style: "destructive", onPress: () => void transfer() },
+        { text: gt`Cancel` },
+        { text: gt`Sync prompts`, style: "destructive", onPress: () => void transfer() },
       ],
     );
   };
 
   return (
-    <SettingsSection title="Share prompts">
+    <SettingsSection title={gt`Share prompts`}>
       <ListActionRow
-        label="Copy or sync"
+        label={gt`Copy or sync`}
         disabled={pending || selectedTargets.length === 0}
         onPress={() => {
           setMode("copy");
@@ -123,20 +127,15 @@ export function SharePromptsSection(): ReactNode {
         <>
           <View className="gap-2 px-4 py-3">
             <Text className="text-sm text-foreground-muted">
-              Changes run once, not automatically. Variables are copied as written. The source is
-              not changed.
+              {gt`Changes run once, not automatically. Variables are copied as written. The source is not changed.`}
             </Text>
             <Text className="text-sm text-foreground-muted">
-              Destinations:{" "}
-              {destinations
-                .map(({ label, displayUrl }) => (displayUrl ? `${label} · ${displayUrl}` : label))
-                .join(", ")}
-              .
+              {gt`Destinations: ${{ environments: destinations.map(({ label, displayUrl }) => (displayUrl ? `${label} · ${displayUrl}` : label)).join(", ") }}.`}
             </Text>
-            <Text className="font-t3-medium">Source environment</Text>
+            <Text className="font-t3-medium">{gt`Source environment`}</Text>
             {sources.length === 0 ? (
               <Text className="text-sm text-foreground-muted">
-                Connect another environment to copy or sync its prompts here.
+                {gt`Connect another environment to copy or sync its prompts here.`}
               </Text>
             ) : null}
           </View>
@@ -163,26 +162,25 @@ export function SharePromptsSection(): ReactNode {
           {writes.map((target) => (
             <View key={target.environmentId} className="gap-1 px-4 py-3">
               <Text className="text-xs text-foreground-muted">
-                {target.label}: {target.added} added, {target.updated} replaced,{" "}
-                {target.removed.length} removed.
+                {gt`${{ environment: target.label }}: ${{ added: target.added }} added, ${{ replaced: target.updated }} replaced, ${{ removed: target.removed.length }} removed.`}
               </Text>
               {target.removed.length > 0 ? (
                 <Text className="text-xs text-danger-foreground">
-                  Remove: {target.removed.map((name) => `>${name}`).join(", ")}
+                  {gt`Remove: ${{ names: target.removed.map((name) => `>${name}`).join(", ") }}`}
                 </Text>
               ) : null}
             </View>
           ))}
           <ListActionRow
-            label={mode === "sync" ? "Sync prompts" : "Copy prompts"}
+            label={mode === "sync" ? gt`Sync prompts` : gt`Copy prompts`}
             tone={mode === "sync" ? "danger" : "default"}
             loading={pending}
             disabled={!canWrite || writes.length === 0}
             description={
               !canWrite
-                ? "You need settings permission on each destination."
+                ? gt`You need settings permission on each destination.`
                 : writes.length === 0
-                  ? "No changes with these options."
+                  ? gt`No changes with these options.`
                   : undefined
             }
             onPress={requestTransfer}

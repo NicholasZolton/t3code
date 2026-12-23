@@ -1,3 +1,4 @@
+import { T, useGT } from "gt-react";
 import { useState } from "react";
 import {
   SAVED_PROMPT_BODY_MAX_LENGTH,
@@ -27,6 +28,7 @@ import { useUpdateScopedSettings } from "./useScopedSettings";
 import { SharePromptsButton } from "./SharePromptsButton";
 
 export function PromptsSettings() {
+  const gt = useGT();
   const { scope, targets } = useSettingsScope();
   const updateSettings = useUpdateScopedSettings();
   const [editing, setEditing] = useState<string | null>(null);
@@ -40,7 +42,7 @@ export function PromptsSettings() {
   if (scope.kind === "project" || scope.kind === "checkout") {
     return (
       <SettingsScopeNotice target="environment">
-        Choose a machine to edit its reusable prompts.
+        {gt`Choose a machine to edit its reusable prompts.`}
       </SettingsScopeNotice>
     );
   }
@@ -63,29 +65,33 @@ export function PromptsSettings() {
     <SettingsPageContainer>
       <SettingsSection
         id="saved-prompts"
-        title="Reusable prompts"
+        title={gt`Reusable prompts`}
         variant="plain"
         headerAction={
           <div className="flex flex-wrap justify-end gap-2">
             <SharePromptsButton />
             <Button size="xs" variant="outline" onClick={() => open(null)}>
               <PlusIcon />
-              Add prompt
+              <T>Add prompt</T>
             </Button>
           </div>
         }
       >
         <p className="px-3 pb-2 text-xs leading-relaxed text-muted-foreground sm:px-4">
-          Type <code className="font-mono text-foreground">&gt;name</code> in the composer to insert
-          a saved prompt.
-          {targets.length > 1 ? " Changes apply to every selected machine." : null}
+          <T>
+            Type <code className="font-mono text-foreground">&gt;name</code> in the composer to
+            insert a saved prompt.
+          </T>
+          {targets.length > 1 ? gt` Changes apply to every selected machine.` : null}
         </p>
         <SettingsGroup>
           {Object.keys(prompts).length === 0 ? (
             <div className="px-3 py-7 sm:px-4">
-              <p className="text-sm font-medium">No reusable prompts yet</p>
+              <p className="text-sm font-medium">
+                <T>No reusable prompts yet</T>
+              </p>
               <p className="mt-1 text-xs text-muted-foreground">
-                Add one to reuse your instructions across conversations.
+                <T>Add one to reuse your instructions across conversations.</T>
               </p>
             </div>
           ) : (
@@ -97,7 +103,7 @@ export function PromptsSettings() {
                   className="flex flex-wrap items-center gap-3 px-3 pt-2 pb-3 sm:px-4"
                 >
                   <div className="min-w-40 flex-1">
-                    <code className="text-sm font-medium text-foreground">&gt;{promptName}</code>
+                    <code className="text-sm font-medium text-foreground">{`>${promptName}`}</code>
                     <p className="line-clamp-2 whitespace-pre-line wrap-anywhere text-xs text-muted-foreground">
                       {promptBody}
                     </p>
@@ -108,19 +114,21 @@ export function PromptsSettings() {
                         <Button
                           size="icon-sm"
                           variant="ghost-muted"
-                          aria-label={`Options for >${promptName}`}
+                          aria-label={gt`Options for >${{ promptName }}`}
                         />
                       }
                     >
                       <MoreVerticalIcon />
                     </MenuTrigger>
                     <MenuPopup align="end">
-                      <MenuItem onClick={() => open(promptName)}>Edit</MenuItem>
+                      <MenuItem onClick={() => open(promptName)}>
+                        <T>Edit</T>
+                      </MenuItem>
                       <MenuItem
                         variant="destructive"
                         onClick={() => updateSettings({ savedPrompts: { [promptName]: null } })}
                       >
-                        Delete
+                        <T>Delete</T>
                       </MenuItem>
                     </MenuPopup>
                   </Menu>
@@ -132,9 +140,9 @@ export function PromptsSettings() {
       <Dialog open={editing !== null} onOpenChange={(isOpen) => !isOpen && setEditing(null)}>
         <DialogPopup className="sm:max-w-xl">
           <DialogHeader>
-            <DialogTitle>{editing ? `Edit >${editing}` : "Add prompt"}</DialogTitle>
+            <DialogTitle>{editing ? gt`Edit >${{ editing }}` : gt`Add prompt`}</DialogTitle>
             <DialogDescription>
-              Insert this prompt by typing its short name after &gt; in the composer.
+              <T>Insert this prompt by typing its short name after &gt; in the composer.</T>
             </DialogDescription>
           </DialogHeader>
           <DialogPanel>
@@ -154,11 +162,13 @@ export function PromptsSettings() {
               }}
             >
               <div className="space-y-2">
-                <Label htmlFor="saved-prompt-name">Short name</Label>
+                <Label htmlFor="saved-prompt-name">
+                  <T>Short name</T>
+                </Label>
                 <InputGroup>
                   <InputGroupAddon>
                     <span aria-hidden className="font-mono text-muted-foreground">
-                      &gt;
+                      {">"}
                     </span>
                   </InputGroupAddon>
                   <InputGroupInput
@@ -167,7 +177,7 @@ export function PromptsSettings() {
                     value={name}
                     maxLength={SAVED_PROMPT_NAME_MAX_LENGTH}
                     onChange={(event) => setName(event.target.value)}
-                    placeholder="pr"
+                    placeholder={gt`pr`}
                     aria-describedby="saved-prompt-name-hint"
                     aria-invalid={
                       name.length > 0 && (nameTaken || !SAVED_PROMPT_NAME_PATTERN.test(trimmedName))
@@ -176,18 +186,20 @@ export function PromptsSettings() {
                 </InputGroup>
                 <p id="saved-prompt-name-hint" className="text-xs text-muted-foreground">
                   {nameTaken
-                    ? "A prompt with this name already exists."
-                    : "Letters, numbers, hyphens, and underscores. Start with a letter or number."}
+                    ? gt`A prompt with this name already exists.`
+                    : gt`Letters, numbers, hyphens, and underscores. Start with a letter or number.`}
                 </p>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="saved-prompt-body">Prompt</Label>
+                <Label htmlFor="saved-prompt-body">
+                  <T>Prompt</T>
+                </Label>
                 <Textarea
                   id="saved-prompt-body"
                   value={body}
                   maxLength={SAVED_PROMPT_BODY_MAX_LENGTH}
                   onChange={(event) => setBody(event.target.value)}
-                  placeholder="Go ahead and file a PR…"
+                  placeholder={gt`Go ahead and file a PR…`}
                   rows={6}
                   aria-describedby="saved-prompt-body-hint"
                 />
@@ -195,20 +207,22 @@ export function PromptsSettings() {
                   id="saved-prompt-body-hint"
                   className="text-xs leading-relaxed text-muted-foreground"
                 >
-                  Use <code className="font-mono text-foreground">{"{{env.NAME}}"}</code> for a
-                  variable on the host or{" "}
-                  <code className="font-mono text-foreground">{"{{clipboard}}"}</code> for this
-                  device’s clipboard.
+                  <T>
+                    Use <code className="font-mono text-foreground">{"{{env.NAME}}"}</code> for a
+                    variable on the host or{" "}
+                    <code className="font-mono text-foreground">{"{{clipboard}}"}</code> for this
+                    device’s clipboard.
+                  </T>
                 </p>
               </div>
             </form>
           </DialogPanel>
           <DialogFooter variant="bare">
             <Button variant="outline" onClick={() => setEditing(null)}>
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button type="submit" form="saved-prompt-form" disabled={!canSave}>
-              {editing ? "Save changes" : "Add prompt"}
+              {editing ? gt`Save changes` : gt`Add prompt`}
             </Button>
           </DialogFooter>
         </DialogPopup>

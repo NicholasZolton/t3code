@@ -5,12 +5,12 @@ import * as Effect from "effect/Effect";
 import type * as FileSystem from "effect/FileSystem";
 import type * as Path from "effect/Path";
 
+import { GitCommandError } from "@t3tools/contracts/git";
 import {
-  GitCommandError,
   type VcsError,
   VcsRepositoryDetectionError,
   VcsUnsupportedOperationError,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vcs";
 
 export const jjOnlyWorkspaceMessage =
   "This Jujutsu workspace has no Git checkout. Use jj directly, or open a separate Git checkout.";

@@ -1,3 +1,4 @@
+import { T, useGT } from "gt-react-native";
 import { useState } from "react";
 import {
   SAVED_PROMPT_BODY_MAX_LENGTH,
@@ -18,6 +19,7 @@ import { useSettingsEnvironmentFilter } from "./settings-environment-filter";
 import { SharePromptsSection } from "./SharePromptsSection";
 
 export function SettingsPromptsRouteScreen() {
+  const gt = useGT();
   const environmentMenu = useSettingsEnvironmentMenu();
   const insets = useSafeAreaInsets();
   const { selectedTargets, selectedProjectKey } = useSettingsEnvironmentFilter();
@@ -55,43 +57,45 @@ export function SettingsPromptsRouteScreen() {
         ),
       );
       if (results.some((result) => result._tag !== "Success")) {
-        Dialog.alert("Prompt not saved", "One or more machines could not save the prompt.");
+        Dialog.alert(gt`Prompt not saved`, gt`One or more machines could not save the prompt.`);
       } else {
         setEditing(null);
       }
     } catch (error) {
-      Dialog.alert("Prompt not saved", error instanceof Error ? error.message : "Try again.");
+      Dialog.alert(gt`Prompt not saved`, error instanceof Error ? error.message : gt`Try again.`);
     }
     setPending(false);
   };
 
   return (
-    <SettingsScreen title="Prompts" menus={[environmentMenu]}>
+    <SettingsScreen title={gt`Prompts`} menus={[environmentMenu]}>
       <ScreenScrollView
         contentContainerClassName="gap-5 px-5 pt-4"
         contentContainerStyle={{ paddingBottom: Math.max(insets.bottom, 18) + 18 }}
       >
         <Text className="text-sm text-foreground-muted">
-          Type &gt; followed by a short name in the composer. {"{{env.NAME}}"} reads from the host
-          machine; {"{{clipboard}}"} reads this device’s clipboard.
+          <T>
+            Type &gt; followed by a short name in the composer. {"{{env.NAME}}"} reads from the host
+            machine; {"{{clipboard}}"} reads this device’s clipboard.
+          </T>
         </Text>
         {selectedProjectKey !== null ? (
           <Text className="text-sm text-foreground-muted">
-            Select environments instead of a project to edit prompts.
+            <T>Select environments instead of a project to edit prompts.</T>
           </Text>
         ) : null}
         {selectedTargets.length > 1 ? (
           <Text className="text-xs text-foreground-muted">
-            Changes are saved to every selected machine.
+            <T>Changes are saved to every selected machine.</T>
           </Text>
         ) : null}
         {selectedProjectKey === null ? (
-          <SettingsSection title="Reusable prompts">
+          <SettingsSection title={gt`Reusable prompts`}>
             {Object.entries(prompts)
               .sort(([a], [b]) => a.localeCompare(b))
               .map(([promptName, promptBody]) => (
                 <View key={promptName} className="gap-1 border-b border-border p-4">
-                  <Text className="font-t3-medium">&gt;{promptName}</Text>
+                  <Text className="font-t3-medium">{`>${promptName}`}</Text>
                   <Text numberOfLines={2} className="text-xs text-foreground-muted">
                     {promptBody}
                   </Text>
@@ -101,15 +105,17 @@ export function SettingsPromptsRouteScreen() {
                       onPress={() => open(promptName)}
                       accessibilityRole="button"
                     >
-                      <Text className="text-primary">Edit</Text>
+                      <Text className="text-primary">
+                        <T>Edit</T>
+                      </Text>
                     </Pressable>
                     <Pressable
                       disabled={pending}
                       onPress={() =>
-                        Dialog.alert("Delete prompt?", `Remove >${promptName}?`, [
-                          { text: "Cancel" },
+                        Dialog.alert(gt`Delete prompt?`, gt`Remove >${{ promptName }}?`, [
+                          { text: gt`Cancel` },
                           {
-                            text: "Delete",
+                            text: gt`Delete`,
                             style: "destructive",
                             onPress: () => void write({ [promptName]: null }),
                           },
@@ -117,35 +123,43 @@ export function SettingsPromptsRouteScreen() {
                       }
                       accessibilityRole="button"
                     >
-                      <Text className="text-danger-foreground">Delete</Text>
+                      <Text className="text-danger-foreground">
+                        <T>Delete</T>
+                      </Text>
                     </Pressable>
                   </View>
                 </View>
               ))}
             <Pressable className="p-4" accessibilityRole="button" onPress={() => open(null)}>
-              <Text className="text-primary">Add prompt</Text>
+              <Text className="text-primary">
+                <T>Add prompt</T>
+              </Text>
             </Pressable>
           </SettingsSection>
         ) : null}
         {selectedProjectKey === null ? <SharePromptsSection /> : null}
         {editing !== null && selectedProjectKey === null ? (
           <View className="gap-3 rounded-2xl border border-border p-4">
-            <Text className="font-t3-medium">Short name</Text>
+            <Text className="font-t3-medium">
+              <T>Short name</T>
+            </Text>
             <TextInput
               value={name}
               onChangeText={setName}
               maxLength={SAVED_PROMPT_NAME_MAX_LENGTH}
-              placeholder="pr"
+              placeholder={gt`pr`}
               autoCapitalize="none"
               autoCorrect={false}
               className="rounded-lg border border-border p-3 text-foreground"
             />
-            <Text className="font-t3-medium">Prompt</Text>
+            <Text className="font-t3-medium">
+              <T>Prompt</T>
+            </Text>
             <TextInput
               value={body}
               onChangeText={setBody}
               maxLength={SAVED_PROMPT_BODY_MAX_LENGTH}
-              placeholder="Go ahead and file a PR…"
+              placeholder={gt`Go ahead and file a PR…`}
               multiline
               className="min-h-32 rounded-lg border border-border p-3 text-foreground"
               textAlignVertical="top"
@@ -161,10 +175,14 @@ export function SettingsPromptsRouteScreen() {
                   })
                 }
               >
-                <Text className="text-primary">Save</Text>
+                <Text className="text-primary">
+                  <T>Save</T>
+                </Text>
               </Pressable>
               <Pressable accessibilityRole="button" onPress={() => setEditing(null)}>
-                <Text>Cancel</Text>
+                <Text>
+                  <T>Cancel</T>
+                </Text>
               </Pressable>
             </View>
           </View>

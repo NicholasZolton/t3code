@@ -1,4 +1,4 @@
-import type { ServerProviderSkill } from "@t3tools/contracts";
+import type { ServerProviderSkill } from "@t3tools/contracts/server";
 import { scoreProviderSkill } from "@t3tools/client-runtime/providerSkillSearch";
 
 export function scoreSlashSkillQuery(skill: ServerProviderSkill, query: string): number | null {

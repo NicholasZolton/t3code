@@ -1,5 +1,6 @@
+import { msg } from "gt-react-native";
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import {
   getPairedNotificationStatus,
   registerPairedNotifications,
@@ -9,7 +10,8 @@ import {
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import Constants from "expo-constants";
 import * as Notifications from "expo-notifications";
 import { useEffect, useRef } from "react";
@@ -109,7 +111,7 @@ const updateRegistration = Effect.fn("updatePairedNotificationRegistration")(fun
   if (!target) return yield* new PairedNotificationSetupError({ reason: "connection" });
   if (!registration.enabled) {
     yield* unregisterPairedNotifications(target, registration.registrationId);
-    setStatus(connection.environmentId, { registered: false, message: "Off" });
+    setStatus(connection.environmentId, { registered: false, message: msg("Off") });
     return;
   }
   const packageName = Constants.expoConfig?.android?.package;
@@ -135,7 +137,7 @@ const updateRegistration = Effect.fn("updatePairedNotificationRegistration")(fun
     return yield* new PairedNotificationSetupError({ reason: "registration" });
   setStatus(connection.environmentId, {
     registered: true,
-    message: "Encrypted alerts and activity sent directly by this server",
+    message: msg("Encrypted alerts and activity sent directly by this server"),
   });
 });
 
@@ -234,7 +236,7 @@ export function usePairedNotificationSync(): void {
                 message:
                   error instanceof Error
                     ? error.message
-                    : "Reconnect or enable again to refresh registration",
+                    : msg("Reconnect or enable again to refresh registration"),
               });
           }
         }),
