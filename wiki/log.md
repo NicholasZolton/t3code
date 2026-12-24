@@ -2,7 +2,7 @@
 
 ## 2026-12-24
 
-- Recorded the [December 24 candidate](upstream-integration.md#december-24-sync) through `e5087024629` pending merge.
+- Verified [PR #129’s December 24 sync](upstream-integration.md#december-24-sync) on fork main through `e5087024629`. Two newer upstream commits remained.
 
 ## 2026-12-23
 

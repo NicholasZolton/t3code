@@ -6,20 +6,20 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: codex/gpt-6.3-astra
-  at: 2026-12-24T17:04:32+00:00
+  at: 2026-12-24T17:43:49+00:00
 verified:
   - by: codex/gpt-6.3-astra
-    at: 2026-12-24T17:04:32+00:00
+    at: 2026-12-24T17:43:49+00:00
 snapshot:
-  at: 2026-12-24T17:04:32+00:00
-  fork_main: 4635d6bf92e6cbb9ffd0599c6a7885c24d1db815
-  upstream_main: e5087024629e051c09c5b7df19c6053489e90787
-  shared_baseline: 0dd9c1b03167a6562c3ca90b34bc12f1ca2eac1e
-  last_main_integration: 8f4a16f1c7f8e1a8a6b3668a83599ab6e671eff0
-  last_main_upstream: 0dd9c1b03167a6562c3ca90b34bc12f1ca2eac1e
-  missing_upstream_on_main: 224
+  at: 2026-12-24T17:43:49+00:00
+  fork_main: 4b2902bff3aab37a70bb33f08d8a78cee0593f3c
+  upstream_main: fc43fbbf069e78baad59f4a5fc952d8dc70c6d0d
+  shared_baseline: e5087024629e051c09c5b7df19c6053489e90787
+  last_main_integration: 4b2902bff3aab37a70bb33f08d8a78cee0593f3c
+  last_main_upstream: e5087024629e051c09c5b7df19c6053489e90787
+  missing_upstream_on_main: 2
   branch_integration: 2cdabe91a3f7325445eaa3e365b28c69878bdc39
-  missing_upstream_on_branch: 0
+  missing_upstream_on_branch: 2
 sources:
   - id: november-28-upstream
     resource: https://github.com/pingdotgg/t3code/commit/3d05b8a3d3498edc47703baa8e3666c444a4eb23
@@ -447,7 +447,7 @@ sources:
 
 ## December 24 sync
 
-[Candidate `2cdabe91a3f`](https://github.com/NicholasZolton/t3code/commit/2cdabe91a3f7325445eaa3e365b28c69878bdc39) merges 224 commits through [upstream `e5087024629`](https://github.com/pingdotgg/t3code/commit/e5087024629e051c09c5b7df19c6053489e90787) into fork `4635d6bf92e`. At verification, fork main still ended at that base. Weighted model search and account notices now use upstream’s shared implementations with the fork’s ranking and account handling.
+[PR #129](https://github.com/NicholasZolton/t3code/pull/129) merged at `4b2902bff3a`, bringing 224 commits into fork `4635d6bf92e` through [upstream `e5087024629`](https://github.com/pingdotgg/t3code/commit/e5087024629e051c09c5b7df19c6053489e90787). At verification, [two newer commits](https://github.com/pingdotgg/t3code/compare/e5087024629e051c09c5b7df19c6053489e90787...fc43fbbf069e78baad59f4a5fc952d8dc70c6d0d) remained upstream. Weighted model search and account notices now use upstream’s shared implementations with the fork’s ranking and account handling.
 
 ## December 23 sync
 
