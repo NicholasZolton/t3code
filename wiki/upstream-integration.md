@@ -6,20 +6,20 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: codex/gpt-6.3-astra
-  at: 2026-12-23T20:03:36+00:00
+  at: 2026-12-24T17:04:32+00:00
 verified:
   - by: codex/gpt-6.3-astra
-    at: 2026-12-23T20:03:36+00:00
+    at: 2026-12-24T17:04:32+00:00
 snapshot:
-  at: 2026-12-23T20:03:36+00:00
-  fork_main: 8f4a16f1c7f8e1a8a6b3668a83599ab6e671eff0
-  upstream_main: 5b20416c1bf9e472abacc4aab8f676135149ea5e
+  at: 2026-12-24T17:04:32+00:00
+  fork_main: 4635d6bf92e6cbb9ffd0599c6a7885c24d1db815
+  upstream_main: e5087024629e051c09c5b7df19c6053489e90787
   shared_baseline: 0dd9c1b03167a6562c3ca90b34bc12f1ca2eac1e
   last_main_integration: 8f4a16f1c7f8e1a8a6b3668a83599ab6e671eff0
   last_main_upstream: 0dd9c1b03167a6562c3ca90b34bc12f1ca2eac1e
-  missing_upstream_on_main: 16
-  branch_integration: 160efc5a9533b2fc6d38323f7ddf3f39184a86f1
-  missing_upstream_on_branch: 16
+  missing_upstream_on_main: 224
+  branch_integration: 2cdabe91a3f7325445eaa3e365b28c69878bdc39
+  missing_upstream_on_branch: 0
 sources:
   - id: november-28-upstream
     resource: https://github.com/pingdotgg/t3code/commit/3d05b8a3d3498edc47703baa8e3666c444a4eb23
@@ -444,6 +444,10 @@ sources:
 ---
 
 # Upstream integration
+
+## December 24 sync
+
+[Candidate `2cdabe91a3f`](https://github.com/NicholasZolton/t3code/commit/2cdabe91a3f7325445eaa3e365b28c69878bdc39) merges 224 commits through [upstream `e5087024629`](https://github.com/pingdotgg/t3code/commit/e5087024629e051c09c5b7df19c6053489e90787) into fork `4635d6bf92e`. At verification, fork main still ended at that base. Weighted model search and account notices now use upstream’s shared implementations with the fork’s ranking and account handling.
 
 ## December 23 sync
 

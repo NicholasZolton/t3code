@@ -245,7 +245,7 @@ function providersWithLimits(providers: readonly ServerProvider[]): readonly Ser
   );
 }
 
-export function providerLimitAccounts(providers: readonly ServerProvider[]): ReadonlyArray<{
+function providerLimitAccounts(providers: readonly ServerProvider[]): ReadonlyArray<{
   readonly provider: ServerProvider;
   readonly account: UsageLimitSourceAccount;
 }> {
@@ -254,7 +254,7 @@ export function providerLimitAccounts(providers: readonly ServerProvider[]): Rea
   );
 }
 
-export function limitProviderName(provider: ServerProvider): string {
+function limitProviderName(provider: ServerProvider): string {
   return (
     provider.displayName?.trim() ||
     PROVIDER_DISPLAY_NAMES[provider.driver] ||
