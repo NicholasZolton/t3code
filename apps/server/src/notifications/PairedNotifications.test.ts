@@ -127,6 +127,7 @@ const fixture = Effect.fnUntraced(function* (configured = true) {
         Effect.succeedSome({
           sessionId,
           subject: "paired-client",
+          proofKeyThumbprint: null,
           scopes: [AuthOrchestrationReadScope],
           method: "bearer-access-token",
           client: {
