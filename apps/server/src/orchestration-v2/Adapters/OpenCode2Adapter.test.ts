@@ -1987,6 +1987,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
     "reconciles missed child admission (pending=%s, attachment missed=%s, inbox=%s)",
     ([pendingInput, missedAttachment, inboxState]) =>
       Effect.gen(function* () {
+        const prompt = { id: "", time: { created: 1 }, text: "hi", type: "user" };
         const { harness, thread, session } = yield* openResumed(
           [
             ...bgLaunch(CHILD),
@@ -2072,12 +2073,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
                   ],
                   finish: "stop",
                 },
-                {
-                  id: turnNativeId(1, yield* DateTime.now),
-                  time: { created: 1 },
-                  text: "hi",
-                  type: "user",
-                },
+                prompt,
               ],
               cursor: {},
             }),
@@ -2128,7 +2124,12 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
                   ev("session.execution.succeeded", { sessionID: SESSION }),
                 ]),
           ],
-          { external: inboxState !== "ready" },
+          {
+            external: inboxState !== "ready",
+            onPrompt: (input) => {
+              prompt.id = (input as { id: string }).id;
+            },
+          },
         );
         if (inboxState !== "ready") {
           yield* (yield* thread.startTurn("hi")).awaitTerminal();
