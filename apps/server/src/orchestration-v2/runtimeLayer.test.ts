@@ -3802,7 +3802,8 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         ...key,
         watching: true,
       });
-      assert.deepEqual(yield* watchOf, started);
+      const renewed = { ...started, requestedAt: started.startedAt };
+      assert.deepEqual(yield* watchOf, renewed);
       yield* orchestrator.dispatch({
         type: "thread.pull-request.watch",
         commandId: CommandId.make("pr-watch-disable-approval-wait"),
@@ -3811,7 +3812,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         watching: true,
         waitForApproval: false,
       });
-      assert.deepEqual(yield* watchOf, { ...started, waitForApproval: false });
+      assert.deepEqual(yield* watchOf, { ...renewed, waitForApproval: false });
 
       const recorded = { ...started, headSha: "abc123", failedChecks: ["lint"], wakes: 1 };
       yield* orchestrator.dispatch({
@@ -3822,7 +3823,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         startedAt: started.startedAt,
         watch: recorded,
       });
-      const expected = { ...recorded, waitForApproval: false };
+      const expected = { ...recorded, requestedAt: renewed.requestedAt, waitForApproval: false };
       assert.deepEqual(yield* watchOf, expected);
       assert.isTrue((yield* maintenance.rebuild).valid);
       assert.deepEqual(yield* watchOf, expected);

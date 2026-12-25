@@ -69,7 +69,7 @@ describe("provider models", () => {
     };
     expect(bulkHideModels(listProviderModels(lists, new Map(), "m3"))).toEqual({
       hidden: true,
-      slugs: ["m39", "m3", "m30", "m32", "m33", "m34", "m35", "m36", "m37", "m38"],
+      slugs: ["m3", "m39", "m30", "m32", "m33", "m34", "m35", "m36", "m37", "m38", "m13", "m23"],
     });
     expect(bulkHideModels(listProviderModels(lists, new Map(), "m31"))).toEqual({
       hidden: false,

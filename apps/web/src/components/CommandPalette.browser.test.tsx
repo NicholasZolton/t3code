@@ -267,7 +267,7 @@ describe("CommandPalette open intents", () => {
     await using _screen = await render(<CommandPalette>{null}</CommandPalette>);
 
     openCommandPalette({});
-    await userEvent.fill(page.getByRole("combobox"), "stack");
+    await userEvent.fill(page.getByRole("combobox"), "stack merge");
     const rows = page.getByRole("option");
     await expect.element(rows.nth(1)).toMatchTextContent("Show linked items");
     await expect.element(rows.first()).toHaveAttribute("data-active");
