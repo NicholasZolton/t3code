@@ -74,6 +74,7 @@ import {
   PULL_REQUEST_DIFF_VIEWED_KEY,
 } from "~/fork/pullRequestDiffViewedShortcut";
 import { observeIntersection } from "~/lib/observeIntersection";
+import { isElementOfAnyWindow } from "~/lib/ownerWindow";
 import { useLocalStorage } from "~/hooks/useLocalStorage";
 import { useStableCallback } from "~/hooks/useStableCallback";
 import { useClientSettings, updateClientSettings } from "~/hooks/useSettings";
@@ -2201,10 +2202,8 @@ function PullRequestCodeTab({
           onClickCapture={(event) => {
             const composedPath = event.nativeEvent.composedPath?.() ?? [];
             for (const node of composedPath) {
-              if (!(node instanceof HTMLElement)) continue;
-              if (node instanceof HTMLButtonElement || node instanceof HTMLAnchorElement) {
-                return;
-              }
+              if (!isElementOfAnyWindow(node)) continue;
+              if (node.matches("button, a")) return;
               if (node.hasAttribute("data-viewed-toggle")) return;
               if (node.hasAttribute("data-diffs-header")) {
                 const fileKey = getDiffHeaderFileKey(node);
