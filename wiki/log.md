@@ -2,7 +2,7 @@
 
 ## 2026-12-25
 
-- Prepared the [December 25 sync](upstream-integration.md#december-25-sync) through `31e4649d991` for review.
+- Prepared the [December 25 sync](upstream-integration.md#december-25-sync) through `5d17be6fdf7` for review.
 
 ## 2026-12-24
 
