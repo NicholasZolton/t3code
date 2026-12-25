@@ -2,7 +2,7 @@
 
 ## 2026-12-25
 
-- Prepared the [December 25 sync](upstream-integration.md#december-25-sync) through `5d17be6fdf7` for review.
+- Verified the [December 25 sync](upstream-integration.md#december-25-sync) through `5d17be6fdf7` on fork main.
 
 ## 2026-12-24
 
