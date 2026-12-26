@@ -6,20 +6,20 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: codex/gpt-6.3-astra
-  at: 2026-12-26T17:28:13+00:00
+  at: 2026-12-26T17:31:12+00:00
 verified:
   - by: codex/gpt-6.3-astra
-    at: 2026-12-26T17:28:13+00:00
+    at: 2026-12-26T17:31:12+00:00
 snapshot:
-  at: 2026-12-26T17:28:13+00:00
-  fork_main: 0436f1608bb51b8f75f78db189ae1318f37c31a6
-  upstream_main: 71a0e00402c5d079f4ae7fb39ddf3d118dd45bf6
-  shared_baseline: 5d17be6fdf7f5715a6e226b0bad2822d4b63d69e
-  last_main_integration: 0cb837a7f316067cc326a14edf3992f5bdccd19c
-  last_main_upstream: 5d17be6fdf7f5715a6e226b0bad2822d4b63d69e
-  missing_upstream_on_main: 302
+  at: 2026-12-26T17:31:12+00:00
+  fork_main: 9922d5d71ca4bf717617c94b68d9b14317f7c020
+  upstream_main: 73e9abd2e8bc529eae93cb32703d28ae4a47b07e
+  shared_baseline: 71a0e00402c5d079f4ae7fb39ddf3d118dd45bf6
+  last_main_integration: 9922d5d71ca4bf717617c94b68d9b14317f7c020
+  last_main_upstream: 71a0e00402c5d079f4ae7fb39ddf3d118dd45bf6
+  missing_upstream_on_main: 1
   branch_integration: f7d6926f3c9d253b50d8c174720c95ad9a5b110c
-  missing_upstream_on_branch: 0
+  missing_upstream_on_branch: 1
 sources:
   - id: november-28-upstream
     resource: https://github.com/pingdotgg/t3code/commit/3d05b8a3d3498edc47703baa8e3666c444a4eb23
@@ -447,7 +447,7 @@ sources:
 
 ## December 26 sync
 
-Candidate merges `be8c8bf24d24d22036cb346363e1a3b0e3220b35`, `58b2740937e2648be55fa886eeb1c4581cb1c3a6`, and `f7d6926f3c9d253b50d8c174720c95ad9a5b110c` combine fork `0436f1608bb` with [302 upstream commits](https://github.com/pingdotgg/t3code/compare/5d17be6fdf7f5715a6e226b0bad2822d4b63d69e...71a0e00402c5d079f4ae7fb39ddf3d118dd45bf6). The fork’s port-forward dialog now mounts in upstream’s command palette host so it remains available before the palette first opens.
+[PR #131](https://github.com/NicholasZolton/t3code/pull/131) reached fork main at `9922d5d71ca4bf717617c94b68d9b14317f7c020`. Merges `be8c8bf24d24d22036cb346363e1a3b0e3220b35`, `58b2740937e2648be55fa886eeb1c4581cb1c3a6`, and `f7d6926f3c9d253b50d8c174720c95ad9a5b110c` combine fork `0436f1608bb` with [302 upstream commits](https://github.com/pingdotgg/t3code/compare/5d17be6fdf7f5715a6e226b0bad2822d4b63d69e...71a0e00402c5d079f4ae7fb39ddf3d118dd45bf6). The fork’s port-forward dialog now mounts in upstream’s command palette host so it remains available before the palette first opens. At verification, one newer [terminal write optimization](https://github.com/pingdotgg/t3code/commit/73e9abd2e8bc529eae93cb32703d28ae4a47b07e) remained upstream.
 
 ## December 25 sync
 

@@ -2,7 +2,7 @@
 
 ## 2026-12-26
 
-- Recorded the [December 26 candidate merge](upstream-integration.md#december-26-sync) through `71a0e00402c`.
+- Verified the [December 26 sync](upstream-integration.md#december-26-sync) on fork main through `71a0e00402c`. One newer upstream commit remained.
 
 ## 2026-12-25
 
