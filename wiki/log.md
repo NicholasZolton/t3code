@@ -2,7 +2,7 @@
 
 ## 2026-12-26
 
-- Recorded the [December 26 candidate merge](upstream-integration.md#december-26-sync) through `2178082885e`.
+- Recorded the [December 26 candidate merge](upstream-integration.md#december-26-sync) through `71a0e00402c`.
 
 ## 2026-12-25
 

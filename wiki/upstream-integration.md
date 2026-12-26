@@ -6,19 +6,19 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: codex/gpt-6.3-astra
-  at: 2026-12-26T17:15:03+00:00
+  at: 2026-12-26T17:28:13+00:00
 verified:
   - by: codex/gpt-6.3-astra
-    at: 2026-12-26T17:15:03+00:00
+    at: 2026-12-26T17:28:13+00:00
 snapshot:
-  at: 2026-12-26T17:15:03+00:00
+  at: 2026-12-26T17:28:13+00:00
   fork_main: 0436f1608bb51b8f75f78db189ae1318f37c31a6
-  upstream_main: 2178082885ea9040bbd1ef0963429333bc1850b5
+  upstream_main: 71a0e00402c5d079f4ae7fb39ddf3d118dd45bf6
   shared_baseline: 5d17be6fdf7f5715a6e226b0bad2822d4b63d69e
   last_main_integration: 0cb837a7f316067cc326a14edf3992f5bdccd19c
   last_main_upstream: 5d17be6fdf7f5715a6e226b0bad2822d4b63d69e
-  missing_upstream_on_main: 300
-  branch_integration: 58b2740937e2648be55fa886eeb1c4581cb1c3a6
+  missing_upstream_on_main: 302
+  branch_integration: f7d6926f3c9d253b50d8c174720c95ad9a5b110c
   missing_upstream_on_branch: 0
 sources:
   - id: november-28-upstream
@@ -447,7 +447,7 @@ sources:
 
 ## December 26 sync
 
-Candidate merges `be8c8bf24d24d22036cb346363e1a3b0e3220b35` and `58b2740937e2648be55fa886eeb1c4581cb1c3a6` combine fork `0436f1608bb` with [300 upstream commits](https://github.com/pingdotgg/t3code/compare/5d17be6fdf7f5715a6e226b0bad2822d4b63d69e...2178082885ea9040bbd1ef0963429333bc1850b5). The fork’s port-forward dialog now mounts in upstream’s command palette host so it remains available before the palette first opens.
+Candidate merges `be8c8bf24d24d22036cb346363e1a3b0e3220b35`, `58b2740937e2648be55fa886eeb1c4581cb1c3a6`, and `f7d6926f3c9d253b50d8c174720c95ad9a5b110c` combine fork `0436f1608bb` with [302 upstream commits](https://github.com/pingdotgg/t3code/compare/5d17be6fdf7f5715a6e226b0bad2822d4b63d69e...71a0e00402c5d079f4ae7fb39ddf3d118dd45bf6). The fork’s port-forward dialog now mounts in upstream’s command palette host so it remains available before the palette first opens.
 
 ## December 25 sync
 
