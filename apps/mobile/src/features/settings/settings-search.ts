@@ -109,6 +109,8 @@ const SETTINGS_SEARCH_TERMS = {
   ],
   SettingsPrompts: ["saved prompts", "reusable prompts", "slash commands"],
   SettingsVoice: [
+    msg("Model memory"),
+    msg("Unload now"),
     msg("Raw audio"),
     msg({ context: "settings search keyword" })`microphone`,
     msg({ context: "settings search keyword" })`dictation`,
@@ -223,6 +225,14 @@ const SETTINGS_SEARCH_TERMS = {
     msg({ context: "settings search keyword" })`unarchive`,
   ],
   SettingsProviderAccounts: [
+    msg("Show in Usage"),
+    msg("Native sessions"),
+    msg("Automatic updates"),
+    msg("Status checks"),
+    msg("Compact idle threads"),
+    msg({ context: "settings field, the program a provider runs" })`Command`,
+    msg("Display name"),
+    msg("Name"),
     msg({ context: "settings search keyword" })`provider accounts`,
     "codex",
     "claude",
@@ -249,6 +259,8 @@ const SETTINGS_SEARCH_TERMS = {
     "ghq",
   ],
   SettingsWorktrees: [
+    msg("Worktree branch naming"),
+    msg("Branch naming instructions"),
     msg({ context: "settings search keyword" })`worktree`,
     msg({ context: "settings search keyword" })`branch naming`,
     msg({ context: "settings search keyword" })`branch prefix`,
