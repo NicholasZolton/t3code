@@ -1,5 +1,9 @@
 # Wiki update log
 
+## 2026-12-26
+
+- Recorded the [December 26 candidate merge](upstream-integration.md#december-26-sync) through `71a0e00402c`.
+
 ## 2026-12-25
 
 - Verified the [December 25 sync](upstream-integration.md#december-25-sync) through `5d17be6fdf7` on fork main.

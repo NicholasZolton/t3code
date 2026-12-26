@@ -6,20 +6,20 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: codex/gpt-6.3-astra
-  at: 2026-12-25T17:33:34+00:00
+  at: 2026-12-26T17:28:13+00:00
 verified:
   - by: codex/gpt-6.3-astra
-    at: 2026-12-25T17:33:34+00:00
+    at: 2026-12-26T17:28:13+00:00
 snapshot:
-  at: 2026-12-25T17:33:34+00:00
-  fork_main: 0cb837a7f316067cc326a14edf3992f5bdccd19c
-  upstream_main: 6faf9697963119ea31590330e9ed2c3d343dad91
+  at: 2026-12-26T17:28:13+00:00
+  fork_main: 0436f1608bb51b8f75f78db189ae1318f37c31a6
+  upstream_main: 71a0e00402c5d079f4ae7fb39ddf3d118dd45bf6
   shared_baseline: 5d17be6fdf7f5715a6e226b0bad2822d4b63d69e
   last_main_integration: 0cb837a7f316067cc326a14edf3992f5bdccd19c
   last_main_upstream: 5d17be6fdf7f5715a6e226b0bad2822d4b63d69e
-  missing_upstream_on_main: 2
-  branch_integration: 1e2e6bb8fd6492ec02ad5b70aff0d095eb666f8d
-  missing_upstream_on_branch: 2
+  missing_upstream_on_main: 302
+  branch_integration: f7d6926f3c9d253b50d8c174720c95ad9a5b110c
+  missing_upstream_on_branch: 0
 sources:
   - id: november-28-upstream
     resource: https://github.com/pingdotgg/t3code/commit/3d05b8a3d3498edc47703baa8e3666c444a4eb23
@@ -445,9 +445,13 @@ sources:
 
 # Upstream integration
 
+## December 26 sync
+
+Candidate merges `be8c8bf24d24d22036cb346363e1a3b0e3220b35`, `58b2740937e2648be55fa886eeb1c4581cb1c3a6`, and `f7d6926f3c9d253b50d8c174720c95ad9a5b110c` combine fork `0436f1608bb` with [302 upstream commits](https://github.com/pingdotgg/t3code/compare/5d17be6fdf7f5715a6e226b0bad2822d4b63d69e...71a0e00402c5d079f4ae7fb39ddf3d118dd45bf6). The fork’s port-forward dialog now mounts in upstream’s command palette host so it remains available before the palette first opens.
+
 ## December 25 sync
 
-[PR #130](https://github.com/NicholasZolton/t3code/pull/130) reached fork main at `0cb837a7f316067cc326a14edf3992f5bdccd19c`. Successive merges `bdca4e3996f4e1e7ec5c19e36bc1ae487e976c14` and `1e2e6bb8fd6492ec02ad5b70aff0d095eb666f8d` combine fork `0fba9f632c6bf74e05de605a16b656340ca30fb5` with [233 upstream commits](https://github.com/pingdotgg/t3code/compare/e5087024629e051c09c5b7df19c6053489e90787...5d17be6fdf7f5715a6e226b0bad2822d4b63d69e) through `5d17be6fdf7`. The merge keeps the fork’s OpenCode child reuse handling alongside upstream’s recovery of lost background work. The snapshot above records the remaining gap at verification.
+[PR #130](https://github.com/NicholasZolton/t3code/pull/130) reached fork main at `0cb837a7f316067cc326a14edf3992f5bdccd19c`. Successive merges `bdca4e3996f4e1e7ec5c19e36bc1ae487e976c14` and `1e2e6bb8fd6492ec02ad5b70aff0d095eb666f8d` combine fork `0fba9f632c6bf74e05de605a16b656340ca30fb5` with [233 upstream commits](https://github.com/pingdotgg/t3code/compare/e5087024629e051c09c5b7df19c6053489e90787...5d17be6fdf7f5715a6e226b0bad2822d4b63d69e) through `5d17be6fdf7`. The merge keeps the fork’s OpenCode child reuse handling alongside upstream’s recovery of lost background work. Two newer upstream commits remained at verification.
 
 ## December 24 sync
 
