@@ -14,6 +14,7 @@ import * as Sink from "effect/Sink";
 import * as Stream from "effect/Stream";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
+import type * as HttpClient from "effect/http/HttpClient";
 import * as HttpRouter from "effect/http/HttpRouter";
 import * as HttpServer from "effect/http/HttpServer";
 import * as HttpServerRequest from "effect/http/HttpServerRequest";
@@ -227,6 +228,7 @@ export const layerLinkingEnvironment = <E = never>(
     readonly tailnet?: ReadonlyArray<string>;
   } = {},
   settings = ServerSettings.layerTest(),
+  httpClient: Layer.Layer<HttpClient.HttpClient> = FetchHttpClient.layer,
 ) =>
   PeerMcpClient.layer.pipe(
     Layer.provideMerge(PeerLinks.layer),
@@ -234,7 +236,7 @@ export const layerLinkingEnvironment = <E = never>(
     Layer.provideMerge(settings),
     Layer.provideMerge(database),
     Layer.provideMerge(secrets),
-    Layer.provide(FetchHttpClient.layer),
+    Layer.provide(httpClient),
     // Peers here are served on 127.0.0.1, so only `localhost` stands for this machine.
     Layer.provide(Layer.succeed(PeerLinks.LoopbackHost, (host) => host === "localhost")),
     // Services that act for this environment, such as delegation, name it too.

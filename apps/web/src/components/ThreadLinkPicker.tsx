@@ -127,7 +127,6 @@ export function ThreadLinkPicker({
   const projectNameFor = (thread: EnvironmentThreadShell) =>
     projectNames.get(scopedProjectKey(scopeProjectRef(thread.environmentId, thread.projectId)));
   const matches = threadLinkMatcher(query);
-  const scores = new Map<EnvironmentThreadShell, number>();
   const { candidates, matchesElsewhere } = threadLinkCandidates(
     threads,
     environmentId,
@@ -137,14 +136,9 @@ export function ThreadLinkPicker({
         [thread.title, { value: projectName, weight: SEARCH_SECONDARY_FIELD_WEIGHT }],
         query,
       );
-      if (score === null) return matches(`${thread.title} ${projectName}`);
-      scores.set(thread, score);
-      return true;
+      const rank = matches(`${thread.title} ${projectName}`);
+      return score === null ? rank : rank + 1 / (2 + score);
     },
-  );
-  candidates.sort(
-    (a, b) =>
-      (scores.get(a) ?? Number.MAX_SAFE_INTEGER) - (scores.get(b) ?? Number.MAX_SAFE_INTEGER),
   );
   const notice = threadLinkPickerNotice({
     localPending: localSearch.isPending,
