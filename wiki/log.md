@@ -1,5 +1,9 @@
 # Wiki update log
 
+## 2026-12-27
+
+- Recorded the [December 27 candidate](upstream-integration.md#december-27-sync) through `063555e85ce` and updated the Tailscale route exception.
+
 ## 2026-12-26
 
 - Verified the [December 26 sync](upstream-integration.md#december-26-sync) on fork main through `71a0e00402c`. One newer upstream commit remained.

@@ -6,21 +6,24 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: codex/gpt-6.3-astra
-  at: 2026-12-26T17:31:12+00:00
+  at: 2026-12-27T17:05:33+00:00
 verified:
   - by: codex/gpt-6.3-astra
-    at: 2026-12-26T17:31:12+00:00
+    at: 2026-12-27T17:05:33+00:00
 snapshot:
-  at: 2026-12-26T17:31:12+00:00
-  fork_main: 9922d5d71ca4bf717617c94b68d9b14317f7c020
-  upstream_main: 73e9abd2e8bc529eae93cb32703d28ae4a47b07e
+  at: 2026-12-27T17:05:33+00:00
+  fork_main: 7f7b96d37209423ad7ed1d271489170e73b08f6e
+  upstream_main: 063555e85ce5d3d890605963195c017486258543
   shared_baseline: 71a0e00402c5d079f4ae7fb39ddf3d118dd45bf6
   last_main_integration: 9922d5d71ca4bf717617c94b68d9b14317f7c020
   last_main_upstream: 71a0e00402c5d079f4ae7fb39ddf3d118dd45bf6
-  missing_upstream_on_main: 1
-  branch_integration: f7d6926f3c9d253b50d8c174720c95ad9a5b110c
-  missing_upstream_on_branch: 1
+  missing_upstream_on_main: 232
+  branch_integration: fc8880dec21e47529e390da251ff41b21d411ad5
+  missing_upstream_on_branch: 0
 sources:
+  - id: december-27-upstream
+    resource: https://github.com/pingdotgg/t3code/commit/063555e85ce5d3d890605963195c017486258543
+    title: Upstream tip for the December 27 candidate
   - id: november-28-upstream
     resource: https://github.com/pingdotgg/t3code/commit/3d05b8a3d3498edc47703baa8e3666c444a4eb23
     title: Pinned upstream tip for the November 28 integration
@@ -444,6 +447,10 @@ sources:
 ---
 
 # Upstream integration
+
+## December 27 sync
+
+Candidate merge `fc8880dec21e47529e390da251ff41b21d411ad5` combines fork main `7f7b96d37209423ad7ed1d271489170e73b08f6e` with [232 upstream commits](https://github.com/pingdotgg/t3code/compare/71a0e00402c5d079f4ae7fb39ddf3d118dd45bf6...063555e85ce5d3d890605963195c017486258543). All are on the branch and still absent from fork main at the snapshot. The fork keeps verified Tailscale IPv4 routes alongside upstream’s LAN support and uses upstream’s numeric thread ranking with weighted matches as a tiebreaker.[^december-27-upstream]
 
 ## December 26 sync
 
@@ -1312,9 +1319,9 @@ cache.[^fnox-provider-secrets]
 
 ## Tailscale IPv4 addresses for linked environments
 
-Linking sends a pairing code, then a bearer token, to the peer, so `PeerLinks`
-refuses plain http unless the network encrypts it. Upstream allows only loopback,
-MagicDNS names and Tailscale IPv6 there, and refuses a bare `100.64.0.0/10`
+Upstream permits plain HTTP to private LAN IPv4 literals when no encrypted route is offered.
+It treats loopback, MagicDNS names and Tailscale IPv6 as protected routes.
+It refuses a bare `100.64.0.0/10`
 address because carrier-grade NAT shares that range. That made linking from
 `nicholas-dev` to a desktop impossible: the desktop advertises its Tailscale
 IPv4 address, and `nicholas-dev` resolves no MagicDNS names. The fork also
@@ -1651,3 +1658,5 @@ git log --reverse --oneline origin/main..upstream/main
 [^upstream-nov23-policy]: Upstream compatibility policy checked against fork 0.1.11.
 
 [^upstream-desktop-forwards]: Upstream desktop port forwarding and its loopback access model.
+
+[^december-27-upstream]: Upstream tip and the merge parents recorded in the snapshot.
