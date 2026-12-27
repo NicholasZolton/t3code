@@ -2,7 +2,7 @@
 
 ## 2026-12-27
 
-- Recorded the [December 27 candidate](upstream-integration.md#december-27-sync) through `7eb10693674` and updated the Tailscale route exception.
+- Verified the [December 27 sync](upstream-integration.md#december-27-sync) on fork main through `7eb10693674`. Three newer commits remained upstream.
 
 ## 2026-12-26
 
