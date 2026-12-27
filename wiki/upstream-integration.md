@@ -6,23 +6,23 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: codex/gpt-6.3-astra
-  at: 2026-12-27T17:05:33+00:00
+  at: 2026-12-27T17:12:34+00:00
 verified:
   - by: codex/gpt-6.3-astra
-    at: 2026-12-27T17:05:33+00:00
+    at: 2026-12-27T17:12:34+00:00
 snapshot:
-  at: 2026-12-27T17:05:33+00:00
+  at: 2026-12-27T17:12:34+00:00
   fork_main: 7f7b96d37209423ad7ed1d271489170e73b08f6e
-  upstream_main: 063555e85ce5d3d890605963195c017486258543
+  upstream_main: 7eb106936743312df737b3432aed5a712f9e62d8
   shared_baseline: 71a0e00402c5d079f4ae7fb39ddf3d118dd45bf6
   last_main_integration: 9922d5d71ca4bf717617c94b68d9b14317f7c020
   last_main_upstream: 71a0e00402c5d079f4ae7fb39ddf3d118dd45bf6
-  missing_upstream_on_main: 232
-  branch_integration: fc8880dec21e47529e390da251ff41b21d411ad5
+  missing_upstream_on_main: 234
+  branch_integration: 7602903804895d575df921034567c71344f3b382
   missing_upstream_on_branch: 0
 sources:
   - id: december-27-upstream
-    resource: https://github.com/pingdotgg/t3code/commit/063555e85ce5d3d890605963195c017486258543
+    resource: https://github.com/pingdotgg/t3code/commit/7eb106936743312df737b3432aed5a712f9e62d8
     title: Upstream tip for the December 27 candidate
   - id: november-28-upstream
     resource: https://github.com/pingdotgg/t3code/commit/3d05b8a3d3498edc47703baa8e3666c444a4eb23
@@ -450,7 +450,7 @@ sources:
 
 ## December 27 sync
 
-Candidate merge `fc8880dec21e47529e390da251ff41b21d411ad5` combines fork main `7f7b96d37209423ad7ed1d271489170e73b08f6e` with [232 upstream commits](https://github.com/pingdotgg/t3code/compare/71a0e00402c5d079f4ae7fb39ddf3d118dd45bf6...063555e85ce5d3d890605963195c017486258543). All are on the branch and still absent from fork main at the snapshot. The fork keeps verified Tailscale IPv4 routes alongside upstream’s LAN support and uses upstream’s numeric thread ranking with weighted matches as a tiebreaker.[^december-27-upstream]
+Candidate merges `fc8880dec21e47529e390da251ff41b21d411ad5` and `7602903804895d575df921034567c71344f3b382` combine fork main `7f7b96d37209423ad7ed1d271489170e73b08f6e` with [234 upstream commits](https://github.com/pingdotgg/t3code/compare/71a0e00402c5d079f4ae7fb39ddf3d118dd45bf6...7eb106936743312df737b3432aed5a712f9e62d8). All are on the branch and still absent from fork main at the snapshot. The fork keeps verified Tailscale IPv4 routes alongside upstream’s LAN support and uses upstream’s numeric thread ranking with weighted matches as a tiebreaker.[^december-27-upstream]
 
 ## December 26 sync
 

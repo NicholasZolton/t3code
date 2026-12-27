@@ -2,7 +2,7 @@
 
 ## 2026-12-27
 
-- Recorded the [December 27 candidate](upstream-integration.md#december-27-sync) through `063555e85ce` and updated the Tailscale route exception.
+- Recorded the [December 27 candidate](upstream-integration.md#december-27-sync) through `7eb10693674` and updated the Tailscale route exception.
 
 ## 2026-12-26
 
