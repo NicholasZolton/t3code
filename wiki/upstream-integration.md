@@ -6,21 +6,24 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: codex/gpt-6.3-astra
-  at: 2026-12-27T17:42:46+00:00
+  at: 2026-12-28T17:02:51+00:00
 verified:
   - by: codex/gpt-6.3-astra
-    at: 2026-12-27T17:42:46+00:00
+    at: 2026-12-28T17:02:51+00:00
 snapshot:
-  at: 2026-12-27T17:42:46+00:00
-  fork_main: 1e832ce22d54450b0e08cc0905000fc0683640ce
-  upstream_main: f7fb7a026de6a653dddcfd2c60531bda51281420
+  at: 2026-12-28T17:02:51+00:00
+  fork_main: df71850767e9e84511df136abdbc4760dec7c081
+  upstream_main: ecbdded58f2653f4a8fb67b3cb418cabc9eca7b2
   shared_baseline: 7eb106936743312df737b3432aed5a712f9e62d8
   last_main_integration: 1e832ce22d54450b0e08cc0905000fc0683640ce
   last_main_upstream: 7eb106936743312df737b3432aed5a712f9e62d8
-  missing_upstream_on_main: 3
-  branch_integration: 7602903804895d575df921034567c71344f3b382
-  missing_upstream_on_branch: 3
+  missing_upstream_on_main: 281
+  branch_integration: ece02c09148cd71634132acdfa0d1d33ade79784
+  missing_upstream_on_branch: 0
 sources:
+  - id: december-28-upstream
+    resource: https://github.com/pingdotgg/t3code/commit/ecbdded58f2653f4a8fb67b3cb418cabc9eca7b2
+    title: December 28 upstream tip
   - id: december-27-upstream
     resource: https://github.com/pingdotgg/t3code/commit/7eb106936743312df737b3432aed5a712f9e62d8
     title: Upstream tip merged on December 27
@@ -447,6 +450,10 @@ sources:
 ---
 
 # Upstream integration
+
+## December 28 sync
+
+Candidate `ece02c09148cd71634132acdfa0d1d33ade79784` combines fork main `df71850767e9e84511df136abdbc4760dec7c081` with [281 upstream commits](https://github.com/pingdotgg/t3code/compare/7eb106936743312df737b3432aed5a712f9e62d8...ecbdded58f2653f4a8fb67b3cb418cabc9eca7b2). Fork main still lacks these changes. The scheduled task editor retains cross-machine copying alongside upstream’s handling of concurrent edits. OpenCode recovery includes resumed child sessions when processing lost work.[^december-28-upstream]
 
 ## December 27 sync
 
@@ -1660,3 +1667,5 @@ git log --reverse --oneline origin/main..upstream/main
 [^upstream-desktop-forwards]: Upstream desktop port forwarding and its loopback access model.
 
 [^december-27-upstream]: Upstream tip and the merge parents recorded in the snapshot.
+
+[^december-28-upstream]: [December 28 upstream tip](https://github.com/pingdotgg/t3code/commit/ecbdded58f2653f4a8fb67b3cb418cabc9eca7b2).

@@ -1,5 +1,9 @@
 # Wiki update log
 
+## 2026-12-28
+
+- Prepared the [December 28 sync](upstream-integration.md#december-28-sync) through `ecbdded58f2`. All 281 commits await integration on fork main.
+
 ## 2026-12-27
 
 - Verified the [December 27 sync](upstream-integration.md#december-27-sync) on fork main through `7eb10693674`. Three newer commits remained upstream.
