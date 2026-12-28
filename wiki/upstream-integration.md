@@ -6,20 +6,20 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: codex/gpt-6.3-astra
-  at: 2026-12-28T17:28:32+00:00
+  at: 2026-12-28T17:35:58+00:00
 verified:
   - by: codex/gpt-6.3-astra
-    at: 2026-12-28T17:28:32+00:00
+    at: 2026-12-28T17:35:58+00:00
 snapshot:
-  at: 2026-12-28T17:28:32+00:00
-  fork_main: df71850767e9e84511df136abdbc4760dec7c081
-  upstream_main: 66218e3716e309eb5c89dccafb14c2a9ec9e7780
-  shared_baseline: 7eb106936743312df737b3432aed5a712f9e62d8
-  last_main_integration: 1e832ce22d54450b0e08cc0905000fc0683640ce
-  last_main_upstream: 7eb106936743312df737b3432aed5a712f9e62d8
-  missing_upstream_on_main: 286
+  at: 2026-12-28T17:35:58+00:00
+  fork_main: 990803e232fe37088207feda6ceb6bd32fc32a65
+  upstream_main: bac783861127bf78c0ade2c34b7d0f52609d1866
+  shared_baseline: 66218e3716e309eb5c89dccafb14c2a9ec9e7780
+  last_main_integration: 990803e232fe37088207feda6ceb6bd32fc32a65
+  last_main_upstream: 66218e3716e309eb5c89dccafb14c2a9ec9e7780
+  missing_upstream_on_main: 3
   branch_integration: 4a8dda71db648658cc24b80dc6585afdb2160bdf
-  missing_upstream_on_branch: 0
+  missing_upstream_on_branch: 3
 sources:
   - id: december-28-upstream
     resource: https://github.com/pingdotgg/t3code/commit/66218e3716e309eb5c89dccafb14c2a9ec9e7780
@@ -453,7 +453,7 @@ sources:
 
 ## December 28 sync
 
-Candidate `4a8dda71db648658cc24b80dc6585afdb2160bdf` combines fork main `df71850767e9e84511df136abdbc4760dec7c081` with [286 upstream commits](https://github.com/pingdotgg/t3code/compare/7eb106936743312df737b3432aed5a712f9e62d8...66218e3716e309eb5c89dccafb14c2a9ec9e7780). Fork main still lacks these changes. The scheduled task editor retains cross-machine copying alongside upstream’s handling of concurrent edits. OpenCode recovery includes resumed child sessions when processing lost work.[^december-28-upstream]
+[PR #133](https://github.com/NicholasZolton/t3code/pull/133) reached fork main at `990803e232fe37088207feda6ceb6bd32fc32a65`. Integration `4a8dda71db648658cc24b80dc6585afdb2160bdf` combines fork main `df71850767e9e84511df136abdbc4760dec7c081` with [286 upstream commits](https://github.com/pingdotgg/t3code/compare/7eb106936743312df737b3432aed5a712f9e62d8...66218e3716e309eb5c89dccafb14c2a9ec9e7780). [Three newer commits](https://github.com/pingdotgg/t3code/compare/66218e3716e309eb5c89dccafb14c2a9ec9e7780...bac783861127bf78c0ade2c34b7d0f52609d1866) remained upstream at verification. The scheduled task editor retains cross-machine copying alongside upstream’s handling of concurrent edits. OpenCode recovery includes resumed child sessions when processing lost work.[^december-28-upstream]
 
 ## December 27 sync
 

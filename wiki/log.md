@@ -2,7 +2,7 @@
 
 ## 2026-12-28
 
-- Prepared the [December 28 sync](upstream-integration.md#december-28-sync) through `66218e3716e`. All 286 commits await integration on fork main.
+- Verified the [December 28 sync](upstream-integration.md#december-28-sync) on fork main through `66218e3716e`. Three newer commits remained upstream.
 
 ## 2026-12-27
 
