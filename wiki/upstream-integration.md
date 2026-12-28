@@ -6,23 +6,23 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: codex/gpt-6.3-astra
-  at: 2026-12-28T17:02:51+00:00
+  at: 2026-12-28T17:03:42+00:00
 verified:
   - by: codex/gpt-6.3-astra
-    at: 2026-12-28T17:02:51+00:00
+    at: 2026-12-28T17:03:42+00:00
 snapshot:
-  at: 2026-12-28T17:02:51+00:00
+  at: 2026-12-28T17:03:42+00:00
   fork_main: df71850767e9e84511df136abdbc4760dec7c081
-  upstream_main: ecbdded58f2653f4a8fb67b3cb418cabc9eca7b2
+  upstream_main: 6a7ec8d1c590c5cd5a90b4111004f35b726ebeba
   shared_baseline: 7eb106936743312df737b3432aed5a712f9e62d8
   last_main_integration: 1e832ce22d54450b0e08cc0905000fc0683640ce
   last_main_upstream: 7eb106936743312df737b3432aed5a712f9e62d8
-  missing_upstream_on_main: 281
-  branch_integration: ece02c09148cd71634132acdfa0d1d33ade79784
+  missing_upstream_on_main: 283
+  branch_integration: 8185b1c94afe6cbc5a1d574fa569ac27fbc2543d
   missing_upstream_on_branch: 0
 sources:
   - id: december-28-upstream
-    resource: https://github.com/pingdotgg/t3code/commit/ecbdded58f2653f4a8fb67b3cb418cabc9eca7b2
+    resource: https://github.com/pingdotgg/t3code/commit/6a7ec8d1c590c5cd5a90b4111004f35b726ebeba
     title: December 28 upstream tip
   - id: december-27-upstream
     resource: https://github.com/pingdotgg/t3code/commit/7eb106936743312df737b3432aed5a712f9e62d8
@@ -453,7 +453,7 @@ sources:
 
 ## December 28 sync
 
-Candidate `ece02c09148cd71634132acdfa0d1d33ade79784` combines fork main `df71850767e9e84511df136abdbc4760dec7c081` with [281 upstream commits](https://github.com/pingdotgg/t3code/compare/7eb106936743312df737b3432aed5a712f9e62d8...ecbdded58f2653f4a8fb67b3cb418cabc9eca7b2). Fork main still lacks these changes. The scheduled task editor retains cross-machine copying alongside upstream’s handling of concurrent edits. OpenCode recovery includes resumed child sessions when processing lost work.[^december-28-upstream]
+Candidate `8185b1c94afe6cbc5a1d574fa569ac27fbc2543d` combines fork main `df71850767e9e84511df136abdbc4760dec7c081` with [283 upstream commits](https://github.com/pingdotgg/t3code/compare/7eb106936743312df737b3432aed5a712f9e62d8...6a7ec8d1c590c5cd5a90b4111004f35b726ebeba). Fork main still lacks these changes. The scheduled task editor retains cross-machine copying alongside upstream’s handling of concurrent edits. OpenCode recovery includes resumed child sessions when processing lost work.[^december-28-upstream]
 
 ## December 27 sync
 
@@ -1668,4 +1668,4 @@ git log --reverse --oneline origin/main..upstream/main
 
 [^december-27-upstream]: Upstream tip and the merge parents recorded in the snapshot.
 
-[^december-28-upstream]: [December 28 upstream tip](https://github.com/pingdotgg/t3code/commit/ecbdded58f2653f4a8fb67b3cb418cabc9eca7b2).
+[^december-28-upstream]: [December 28 upstream tip](https://github.com/pingdotgg/t3code/commit/6a7ec8d1c590c5cd5a90b4111004f35b726ebeba).
