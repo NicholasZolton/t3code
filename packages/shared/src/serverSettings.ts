@@ -52,19 +52,6 @@ const decodeServerObservabilitySettingsJson = Schema.decodeUnknownOption(
   ServerObservabilitySettingsJson,
 );
 
-/** Older servers can accept a settings patch while silently dropping fields they do not know. */
-export function worktreeSettingsPatchApplied(
-  patch: ServerSettingsPatch,
-  saved: ServerSettings | undefined,
-): boolean {
-  return (
-    (patch.worktreesDirectory === undefined ||
-      saved?.worktreesDirectory === patch.worktreesDirectory) &&
-    (patch.worktreeProjectFolders === undefined ||
-      saved?.worktreeProjectFolders === patch.worktreeProjectFolders)
-  );
-}
-
 export function isModelSelectionProviderEnabled(
   settings: ServerSettings,
   selection: ModelSelection,

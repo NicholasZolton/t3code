@@ -2,6 +2,7 @@ import { useRightPanelWidth } from "../fork/useRightPanelWidth";
 import { useState } from "react";
 
 import { type ResizableWidthHandlers, useResizableWidth } from "./useResizableWidth";
+import { THREAD_MAIN_CONTENT_MIN_WIDTH } from "../components/threadSidebarWidth";
 import { observeResize } from "../lib/observeResize";
 
 export interface PreviewPanelInlineSize {
@@ -31,28 +32,45 @@ export function usePreviewPanelInlineSize(
   const [maxWidth, setMaxWidth] = useState(() =>
     getPreviewPanelMaxWidth(typeof window === "undefined" ? 1280 : window.innerWidth),
   );
+  const [comfortableWidth, setComfortableWidth] = useState(Infinity);
+  // A default that follows the window may shrink with it, but not grow.
+  const nextDefaultWidth = options.defaultWidth ?? PREVIEW_PANEL_DEFAULT_WIDTH;
+  const [defaultWidth, setDefaultWidth] = useState(nextDefaultWidth);
+  if (nextDefaultWidth < defaultWidth) setDefaultWidth(nextDefaultWidth);
   const openingWidth = useRightPanelWidth(
     options.widthStorageKey ?? PREVIEW_PANEL_WIDTH_STORAGE_KEY,
-    options.defaultWidth ?? PREVIEW_PANEL_DEFAULT_WIDTH,
+    defaultWidth,
   );
-  const { width, handlers } = useResizableWidth({
+  const { width, keepWidth, handlers } = useResizableWidth({
     ...openingWidth,
     minWidth: PREVIEW_PANEL_MIN_WIDTH,
     maxWidth,
+    // A narrow row still fits the default beside a smaller column.
+    softMaxWidth: Math.max(openingWidth.defaultWidth, comfortableWidth),
     edge: "left",
   });
   const observeRow = (host: HTMLElement) => {
     const row = container ?? (enabled ? host.parentElement : null) ?? null;
     // The panel's own window: a thread pop-out has its own width.
     const view = host.ownerDocument.defaultView ?? window;
-    // Only the derived cap is stored: the row resizes every frame of a sidebar
-    // drag, but an unchanged cap skips re-rendering the owner.
+    // Only the derived caps are stored: the row resizes every frame of a sidebar
+    // drag, but unchanged caps skip re-rendering the owner.
     let rowWidth: number | undefined;
+    let viewportWidth = Infinity;
     const updateMaxWidth = () => {
-      setMaxWidth(getPreviewPanelMaxWidth(view.innerWidth, rowWidth));
+      viewportWidth = view.innerWidth;
+      const nextMaxWidth = getPreviewPanelMaxWidth(viewportWidth, rowWidth);
+      setMaxWidth(nextMaxWidth);
+      if (rowWidth === undefined) return;
+      // Past the hard cap it changes nothing.
+      setComfortableWidth(
+        Math.min(nextMaxWidth, Math.floor(rowWidth) - THREAD_MAIN_CONTENT_MIN_WIDTH),
+      );
     };
     let frame = 0;
     const onResize = () => {
+      // Runs before the wider row is measured, while the old width is still rendered.
+      if (view.innerWidth > viewportWidth) keepWidth();
       if (frame !== 0) return;
       frame = view.requestAnimationFrame(() => {
         frame = 0;
