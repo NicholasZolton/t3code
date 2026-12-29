@@ -2,7 +2,7 @@
 
 ## 2026-12-29
 
-- Recorded the [December 29 candidate](upstream-integration.md#december-29-sync) through `58e43c72f1f`, pending merge to fork main.
+- Recorded the [December 29 candidate](upstream-integration.md#december-29-sync) through `cf43364ba64`, pending merge to fork main.
 
 ## 2026-12-28
 

@@ -6,23 +6,23 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: codex/gpt-6.3-astra
-  at: 2026-12-29T17:04:03+00:00
+  at: 2026-12-29T17:04:36+00:00
 verified:
   - by: codex/gpt-6.3-astra
-    at: 2026-12-29T17:04:03+00:00
+    at: 2026-12-29T17:04:36+00:00
 snapshot:
-  at: 2026-12-29T17:04:03+00:00
+  at: 2026-12-29T17:04:36+00:00
   fork_main: e2f8b87fa8db2c967643a8d5f0dbfc089dca7a04
-  upstream_main: 58e43c72f1f92aa9899da7019dd3151a27e0be90
+  upstream_main: cf43364ba64824a38eec3920fb296770a6b19ac6
   shared_baseline: 66218e3716e309eb5c89dccafb14c2a9ec9e7780
   last_main_integration: 990803e232fe37088207feda6ceb6bd32fc32a65
   last_main_upstream: 66218e3716e309eb5c89dccafb14c2a9ec9e7780
-  missing_upstream_on_main: 277
-  branch_integration: d2c242a483eb8dc38d03a71114914172d19c88ad
+  missing_upstream_on_main: 278
+  branch_integration: d0e80080b732d123680b643ac1729f52f4b8098d
   missing_upstream_on_branch: 0
 sources:
   - id: december-29-upstream
-    resource: https://github.com/pingdotgg/t3code/commit/58e43c72f1f92aa9899da7019dd3151a27e0be90
+    resource: https://github.com/pingdotgg/t3code/commit/cf43364ba64824a38eec3920fb296770a6b19ac6
     title: December 29 upstream tip
   - id: december-28-upstream
     resource: https://github.com/pingdotgg/t3code/commit/66218e3716e309eb5c89dccafb14c2a9ec9e7780
@@ -456,7 +456,7 @@ sources:
 
 ## December 29 sync
 
-Candidate `d2c242a483eb8dc38d03a71114914172d19c88ad` combines fork main `e2f8b87fa8db2c967643a8d5f0dbfc089dca7a04` with [277 upstream commits](https://github.com/pingdotgg/t3code/compare/66218e3716e309eb5c89dccafb14c2a9ec9e7780...58e43c72f1f92aa9899da7019dd3151a27e0be90). The candidate includes the entire upstream snapshot. Fork main still lacks those commits. Mobile uses upstream’s shared save queue to detect unsupported worktree settings. Percentage-based panel widths keep drag adjustments local to the session while following upstream’s resize limits.[^december-29-upstream]
+Candidate `d0e80080b732d123680b643ac1729f52f4b8098d` combines fork main `e2f8b87fa8db2c967643a8d5f0dbfc089dca7a04` with [278 upstream commits](https://github.com/pingdotgg/t3code/compare/66218e3716e309eb5c89dccafb14c2a9ec9e7780...cf43364ba64824a38eec3920fb296770a6b19ac6). The candidate includes the entire upstream snapshot. Fork main still lacks those commits. Mobile uses upstream’s shared save queue to detect unsupported worktree settings. Percentage-based panel widths keep drag adjustments local to the session while following upstream’s resize limits.[^december-29-upstream]
 
 ## December 28 sync
 
@@ -1675,6 +1675,6 @@ git log --reverse --oneline origin/main..upstream/main
 
 [^december-27-upstream]: Upstream tip and the merge parents recorded in the snapshot.
 
-[^december-29-upstream]: [December 29 upstream tip](https://github.com/pingdotgg/t3code/commit/58e43c72f1f92aa9899da7019dd3151a27e0be90).
+[^december-29-upstream]: [December 29 upstream tip](https://github.com/pingdotgg/t3code/commit/cf43364ba64824a38eec3920fb296770a6b19ac6).
 
 [^december-28-upstream]: [December 28 upstream tip](https://github.com/pingdotgg/t3code/commit/66218e3716e309eb5c89dccafb14c2a9ec9e7780).
