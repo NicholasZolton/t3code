@@ -2,7 +2,7 @@
 
 ## 2026-12-29
 
-- Recorded the [December 29 candidate](upstream-integration.md#december-29-sync) through `cf43364ba64`, pending merge to fork main.
+- Verified the [December 29 sync](upstream-integration.md#december-29-sync) on fork main through `cf43364ba64`. Five newer commits remained upstream.
 
 ## 2026-12-28
 

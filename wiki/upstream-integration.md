@@ -6,20 +6,20 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: codex/gpt-6.3-astra
-  at: 2026-12-29T17:04:36+00:00
+  at: 2026-12-29T17:30:22+00:00
 verified:
   - by: codex/gpt-6.3-astra
-    at: 2026-12-29T17:04:36+00:00
+    at: 2026-12-29T17:30:22+00:00
 snapshot:
-  at: 2026-12-29T17:04:36+00:00
-  fork_main: e2f8b87fa8db2c967643a8d5f0dbfc089dca7a04
-  upstream_main: cf43364ba64824a38eec3920fb296770a6b19ac6
-  shared_baseline: 66218e3716e309eb5c89dccafb14c2a9ec9e7780
-  last_main_integration: 990803e232fe37088207feda6ceb6bd32fc32a65
-  last_main_upstream: 66218e3716e309eb5c89dccafb14c2a9ec9e7780
-  missing_upstream_on_main: 278
+  at: 2026-12-29T17:30:22+00:00
+  fork_main: 8041eed14ea8377a6959f8878508eab43b9f3db2
+  upstream_main: 1abf8eaa2d1c666dbc2698d39b77d8be8a1568d9
+  shared_baseline: cf43364ba64824a38eec3920fb296770a6b19ac6
+  last_main_integration: 8041eed14ea8377a6959f8878508eab43b9f3db2
+  last_main_upstream: cf43364ba64824a38eec3920fb296770a6b19ac6
+  missing_upstream_on_main: 5
   branch_integration: d0e80080b732d123680b643ac1729f52f4b8098d
-  missing_upstream_on_branch: 0
+  missing_upstream_on_branch: 5
 sources:
   - id: december-29-upstream
     resource: https://github.com/pingdotgg/t3code/commit/cf43364ba64824a38eec3920fb296770a6b19ac6
@@ -456,7 +456,7 @@ sources:
 
 ## December 29 sync
 
-Candidate `d0e80080b732d123680b643ac1729f52f4b8098d` combines fork main `e2f8b87fa8db2c967643a8d5f0dbfc089dca7a04` with [278 upstream commits](https://github.com/pingdotgg/t3code/compare/66218e3716e309eb5c89dccafb14c2a9ec9e7780...cf43364ba64824a38eec3920fb296770a6b19ac6). The candidate includes the entire upstream snapshot. Fork main still lacks those commits. Mobile uses upstream’s shared save queue to detect unsupported worktree settings. Percentage-based panel widths keep drag adjustments local to the session while following upstream’s resize limits.[^december-29-upstream]
+[PR #134](https://github.com/NicholasZolton/t3code/pull/134) reached fork main at `8041eed14ea8377a6959f8878508eab43b9f3db2`. Integration `d0e80080b732d123680b643ac1729f52f4b8098d` combines fork main `e2f8b87fa8db2c967643a8d5f0dbfc089dca7a04` with [278 upstream commits](https://github.com/pingdotgg/t3code/compare/66218e3716e309eb5c89dccafb14c2a9ec9e7780...cf43364ba64824a38eec3920fb296770a6b19ac6). [Five newer commits](https://github.com/pingdotgg/t3code/compare/cf43364ba64824a38eec3920fb296770a6b19ac6...1abf8eaa2d1c666dbc2698d39b77d8be8a1568d9) remained upstream at verification. Mobile uses upstream’s shared save queue to detect unsupported worktree settings. Percentage-based panel widths keep drag adjustments local to the session while following upstream’s resize limits.[^december-29-upstream]
 
 ## December 28 sync
 
