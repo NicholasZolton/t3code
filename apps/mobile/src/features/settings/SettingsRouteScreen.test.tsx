@@ -86,6 +86,10 @@ vi.mock("./components/SettingsEnvironmentFilterHeader", () => ({
 vi.mock("./components/SettingsRow", () => ({
   SettingsRow: ({ label }: { label: string }) => <button>{label}</button>,
 }));
+vi.mock("./useHiddenSettings", () => ({
+  useHiddenSettingsState: () => ({ hiddenSettingsUnlocked: false, foldBackgroundUpdates: false }),
+  useOpenHiddenSettings: () => () => false,
+}));
 vi.mock("./settings-environment-filter", () => ({
   useSettingsEnvironmentFilter: () => ({
     selectedTargets: [],
