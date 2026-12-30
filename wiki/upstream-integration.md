@@ -6,21 +6,24 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: codex/gpt-6.3-astra
-  at: 2026-12-29T17:30:22+00:00
+  at: 2026-12-30T17:04:44+00:00
 verified:
   - by: codex/gpt-6.3-astra
-    at: 2026-12-29T17:30:22+00:00
+    at: 2026-12-30T17:04:44+00:00
 snapshot:
-  at: 2026-12-29T17:30:22+00:00
-  fork_main: 8041eed14ea8377a6959f8878508eab43b9f3db2
-  upstream_main: 1abf8eaa2d1c666dbc2698d39b77d8be8a1568d9
+  at: 2026-12-30T17:04:44+00:00
+  fork_main: 152455d5d9840a782234f4bcd11e847a5ccffe4f
+  upstream_main: 9c5672727750820697a419e0ce241fc936628c3b
   shared_baseline: cf43364ba64824a38eec3920fb296770a6b19ac6
   last_main_integration: 8041eed14ea8377a6959f8878508eab43b9f3db2
   last_main_upstream: cf43364ba64824a38eec3920fb296770a6b19ac6
-  missing_upstream_on_main: 5
-  branch_integration: d0e80080b732d123680b643ac1729f52f4b8098d
-  missing_upstream_on_branch: 5
+  missing_upstream_on_main: 303
+  branch_integration: 40bbf8cfe6bc4713d81468a43e42a0e3aa6f5e4a
+  missing_upstream_on_branch: 0
 sources:
+  - id: december-30-upstream
+    resource: https://github.com/pingdotgg/t3code/commit/9c5672727750820697a419e0ce241fc936628c3b
+    title: December 30 upstream tip
   - id: december-29-upstream
     resource: https://github.com/pingdotgg/t3code/commit/cf43364ba64824a38eec3920fb296770a6b19ac6
     title: December 29 upstream tip
@@ -453,6 +456,10 @@ sources:
 ---
 
 # Upstream integration
+
+## December 30 sync
+
+Fork main `152455d5d9840a782234f4bcd11e847a5ccffe4f` still lacks the candidate merge. Integration `40bbf8cfe6bc4713d81468a43e42a0e3aa6f5e4a` combines fork main `152455d5d9840a782234f4bcd11e847a5ccffe4f` with [303 upstream commits](https://github.com/pingdotgg/t3code/compare/cf43364ba64824a38eec3920fb296770a6b19ac6...9c5672727750820697a419e0ce241fc936628c3b). At verification, fork main lacked 303 commits from upstream `9c5672727750820697a419e0ce241fc936628c3b`. Bulk snooze follows upstream’s visible thread selection. OpenCode reconciles resumed child sessions before their parents while using upstream’s lost-task reporting.[^december-30-upstream]
 
 ## December 29 sync
 
@@ -1678,3 +1685,5 @@ git log --reverse --oneline origin/main..upstream/main
 [^december-29-upstream]: [December 29 upstream tip](https://github.com/pingdotgg/t3code/commit/cf43364ba64824a38eec3920fb296770a6b19ac6).
 
 [^december-28-upstream]: [December 28 upstream tip](https://github.com/pingdotgg/t3code/commit/66218e3716e309eb5c89dccafb14c2a9ec9e7780).
+
+[^december-30-upstream]: [Upstream source at 9c567272775](https://github.com/pingdotgg/t3code/commit/9c5672727750820697a419e0ce241fc936628c3b).
