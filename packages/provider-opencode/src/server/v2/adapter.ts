@@ -5174,7 +5174,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
                 ((tool.name === "shell" && tool.input["background"] !== true) ||
                   (tool.name === "execute" && part.state.metadata["background"] === true));
               if (part.state.status === "completed") {
-                const call = state.calls.get(part.id);
+                const call = state.calls.get(`${turn.scope}${part.id}`);
                 if (call !== undefined && part.state.metadata?.["status"] === "running") {
                   const childId = stringField(part.state.metadata, "sessionID");
                   if (childId !== undefined) yield* attachChild(call, childId);
