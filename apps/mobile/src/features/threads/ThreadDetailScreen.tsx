@@ -45,7 +45,6 @@ import { type EnvironmentConnectionPhase } from "@t3tools/client-runtime/connect
 import type { ThreadStructureVisibleTurnItem } from "@t3tools/client-runtime/state/models";
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
 import type { RunOutputRates } from "@t3tools/client-runtime/fork/run-output-rate";
-import type { HandoffEndpoints } from "@t3tools/client-runtime/handoff";
 import { cutOffRun } from "@t3tools/client-runtime/state/thread-history-merge";
 import { hasPendingMergeBack } from "@t3tools/client-runtime/state/thread-workflows";
 import { queuedRunEditBlockedReason } from "@t3tools/client-runtime/queued-run-edit";
@@ -75,6 +74,7 @@ import type {
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import {
   isProviderNativeSubagentThread,
+  type OrchestrationV2PromptSuggestion,
   type OrchestrationV2ProviderSession,
 } from "@t3tools/contracts/orchestrationV2";
 import type { UsageLimitsReport } from "@t3tools/contracts/providerUsageLimits";
@@ -308,7 +308,6 @@ export interface ThreadDetailScreenProps {
   readonly selectedThreadFeed?: ReadonlyArray<ThreadFeedEntry>;
   readonly pendingCreationMessage?: QueuedThreadMessage | null;
   readonly runOutputRates?: RunOutputRates | undefined;
-  readonly pendingHandoff?: HandoffEndpoints | null;
   readonly activityRun: ThreadFeedLatestRun | null;
   readonly activeWorkStartedAt: string | null;
   readonly runlessWorkActive?: boolean;
@@ -348,7 +347,7 @@ export interface ThreadDetailScreenProps {
   readonly threadCwd: string | null;
   readonly selectedThreadQueueCount: number;
   /** The provider's predicted next prompt, offered while the composer is empty. */
-  readonly promptSuggestion?: string | null;
+  readonly promptSuggestion?: OrchestrationV2PromptSuggestion;
   readonly queuedMessages: ReadonlyArray<QueuedThreadMessage>;
   readonly dispatchingMessageId: MessageId | null;
   readonly serverConfig: T3ServerConfig | null;
@@ -1851,7 +1850,6 @@ function ThreadDetailBody(
           });
         }
       : undefined,
-    pendingHandoff: props.pendingHandoff,
     statusLines,
     footer: props.missingWorkspace ? (
       <MissingWorkspaceCard thread={props.selectedThread} workspace={props.missingWorkspace} />

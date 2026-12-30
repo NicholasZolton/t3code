@@ -1075,7 +1075,7 @@ export default function DiffPanel({
   const fileTreeEntries = fileTreeOpen
     ? diffFileTreeEntries(shownFileEntries.map((entry) => entry.fileDiff))
     : EMPTY_FILE_TREE_ENTRIES;
-  const codeViewReveal = useCodeViewFileReveal();
+  const codeViewReveal = useCodeViewFileReveal(codeViewMountKey);
   const codeViewRef = useRef<AnnotatableCodeViewHandle | null>(null);
   const loadPlaceholderFile = useStableCallback((fileKey: string) => {
     const file = renderableFileEntries.find((entry) => entry.fileKey === fileKey);
@@ -1099,7 +1099,7 @@ export default function DiffPanel({
     codeViewScroll.flushAfterRender();
     codeViewReveal.flush();
   });
-  const revealDiffFile = useStableCallback((filePath: string) => {
+  const revealDiffFile = useStableCallback((filePath: string, onPositioned?: () => void) => {
     const index = renderableFileEntries.findIndex(
       (candidate) => resolveFileDiffPath(candidate.fileDiff) === filePath,
     );
@@ -1121,25 +1121,63 @@ export default function DiffPanel({
       return next;
     });
     if (lazySource) requestFile(filePath);
-    codeViewReveal.request(file.fileKey);
+    codeViewReveal.request(file.fileKey, undefined, onPositioned);
     return true;
   });
 
-  // A file another view asked to reveal (a chat diff link): retried as the diff loads until it
-  // holds the file, then not again until a new request, so it does not undo what the user did since.
-  const externalRevealRef = useRef<string | null>(null);
+  // A file another view asked to reveal (a chat diff link): retried as the diff loads until the
+  // viewer positions it, then not again until a new request, so it does not undo what the user did since.
+  const externalRevealKey =
+    collapseScopeKey === null || !selectedFilePath
+      ? null
+      : JSON.stringify([selectedFilePath, selectedFileRevealRequestId]);
+  const scopedExternalRevealKey =
+    externalRevealKey === null ? null : JSON.stringify([collapseScopeKey, externalRevealKey]);
+  const queuedExternalRevealRef = useRef<string | null>(null);
+  const rememberExternalReveal = () => {
+    if (collapseScopeKey === null || externalRevealKey === null) return;
+    useDiffPanelSessionStore.getState().rememberRevealedFile(collapseScopeKey, externalRevealKey);
+  };
+  const cancelCodeViewReveal = () => {
+    codeViewReveal.cancel();
+    if (
+      scopedExternalRevealKey !== null &&
+      queuedExternalRevealRef.current === scopedExternalRevealKey
+    ) {
+      queuedExternalRevealRef.current = null;
+      rememberExternalReveal();
+    }
+  };
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- reveals an externally requested file in the diff viewer, retrying as the diff DOM loads
   useEffect(() => {
-    if (!selectedFilePath) {
-      externalRevealRef.current = null;
+    if (
+      queuedExternalRevealRef.current !== null &&
+      queuedExternalRevealRef.current !== scopedExternalRevealKey
+    ) {
+      queuedExternalRevealRef.current = null;
+      codeViewReveal.cancel();
+    }
+    if (
+      !selectedFilePath ||
+      collapseScopeKey === null ||
+      queuedExternalRevealRef.current === scopedExternalRevealKey ||
+      useDiffPanelSessionStore.getState().revealedFileRequestByScopeKey[collapseScopeKey] ===
+        externalRevealKey
+    ) {
       return;
     }
-    const key = JSON.stringify([collapseScopeKey, selectedFilePath, selectedFileRevealRequestId]);
-    if (externalRevealRef.current === key) return;
-    if (revealDiffFile(selectedFilePath)) {
-      externalRevealRef.current = key;
+    if (revealDiffFile(selectedFilePath, rememberExternalReveal)) {
+      queuedExternalRevealRef.current = scopedExternalRevealKey;
     }
-  }, [collapseScopeKey, selectedFilePath, selectedFileRevealRequestId, revealDiffFile]);
+  }, [
+    codeViewReveal,
+    collapseScopeKey,
+    externalRevealKey,
+    rememberExternalReveal,
+    revealDiffFile,
+    scopedExternalRevealKey,
+    selectedFilePath,
+  ]);
 
   // A tracked repository's file is named from the thread's folder; on disk it belongs to the
   // repository's own folder, which may sit outside the thread's.
@@ -2112,7 +2150,7 @@ export default function DiffPanel({
                   data-diff-review-shortcuts
                   tabIndex={0}
                   onKeyDownCapture={(event) => {
-                    codeViewReveal.cancel();
+                    cancelCodeViewReveal();
                     if (
                       event.key.toLowerCase() !== "v" ||
                       event.metaKey ||
@@ -2128,9 +2166,9 @@ export default function DiffPanel({
                     collapseVisibleDiffFile();
                   }}
                   aria-keyshortcuts="Space Shift+Space V"
-                  onWheelCapture={codeViewReveal.cancel}
-                  onTouchStartCapture={codeViewReveal.cancel}
-                  onPointerDownCapture={codeViewReveal.cancel}
+                  onWheelCapture={cancelCodeViewReveal}
+                  onTouchStartCapture={cancelCodeViewReveal}
+                  onPointerDownCapture={cancelCodeViewReveal}
                   onClickCapture={(event) => {
                     const action = getDiffHeaderClickAction(event.nativeEvent);
                     if (action?.type === "open") openDiffFile(action.filePath);
@@ -2242,7 +2280,9 @@ export default function DiffPanel({
                       expansionKey={panelThreadRef ? scopedThreadKey(panelThreadRef) : undefined}
                       selectedPath={selectedFilePath}
                       revealRequestId={selectedFileRevealRequestId}
-                      onSelectFile={revealDiffFile}
+                      onSelectFile={(filePath) => {
+                        revealDiffFile(filePath, rememberExternalReveal);
+                      }}
                       onFileContextMenu={showDiffFileContextMenu}
                     />
                   </FileExplorerPane>
