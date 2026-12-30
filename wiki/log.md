@@ -2,7 +2,7 @@
 
 ## 2026-12-30
 
-- Recorded the [December 30 candidate](upstream-integration.md#december-30-sync) through `5cae0583856` pending merge.
+- Confirmed the [December 30 sync](upstream-integration.md#december-30-sync) through `5cae0583856` on fork main. The remaining gap was 4 commits.
 
 ## 2026-12-29
 
