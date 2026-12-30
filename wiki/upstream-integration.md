@@ -6,23 +6,23 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: codex/gpt-6.3-astra
-  at: 2026-12-30T17:04:44+00:00
+  at: 2026-12-30T17:11:17+00:00
 verified:
   - by: codex/gpt-6.3-astra
-    at: 2026-12-30T17:04:44+00:00
+    at: 2026-12-30T17:11:17+00:00
 snapshot:
-  at: 2026-12-30T17:04:44+00:00
+  at: 2026-12-30T17:11:17+00:00
   fork_main: 152455d5d9840a782234f4bcd11e847a5ccffe4f
-  upstream_main: 9c5672727750820697a419e0ce241fc936628c3b
+  upstream_main: 5cae0583856058b89bbc3bc74d252c7e81a1f4b3
   shared_baseline: cf43364ba64824a38eec3920fb296770a6b19ac6
   last_main_integration: 8041eed14ea8377a6959f8878508eab43b9f3db2
   last_main_upstream: cf43364ba64824a38eec3920fb296770a6b19ac6
-  missing_upstream_on_main: 303
-  branch_integration: 40bbf8cfe6bc4713d81468a43e42a0e3aa6f5e4a
+  missing_upstream_on_main: 304
+  branch_integration: 90b64a1c8ea54ef05f7cafa67bd781a5899b1e9b
   missing_upstream_on_branch: 0
 sources:
   - id: december-30-upstream
-    resource: https://github.com/pingdotgg/t3code/commit/9c5672727750820697a419e0ce241fc936628c3b
+    resource: https://github.com/pingdotgg/t3code/commit/5cae0583856058b89bbc3bc74d252c7e81a1f4b3
     title: December 30 upstream tip
   - id: december-29-upstream
     resource: https://github.com/pingdotgg/t3code/commit/cf43364ba64824a38eec3920fb296770a6b19ac6
@@ -459,7 +459,7 @@ sources:
 
 ## December 30 sync
 
-Fork main `152455d5d9840a782234f4bcd11e847a5ccffe4f` still lacks the candidate merge. Integration `40bbf8cfe6bc4713d81468a43e42a0e3aa6f5e4a` combines fork main `152455d5d9840a782234f4bcd11e847a5ccffe4f` with [303 upstream commits](https://github.com/pingdotgg/t3code/compare/cf43364ba64824a38eec3920fb296770a6b19ac6...9c5672727750820697a419e0ce241fc936628c3b). At verification, fork main lacked 303 commits from upstream `9c5672727750820697a419e0ce241fc936628c3b`. Bulk snooze follows upstream’s visible thread selection. OpenCode reconciles resumed child sessions before their parents while using upstream’s lost-task reporting.[^december-30-upstream]
+Fork main `152455d5d9840a782234f4bcd11e847a5ccffe4f` still lacks the candidate merge. Merges `40bbf8cfe6bc4713d81468a43e42a0e3aa6f5e4a` and `90b64a1c8ea54ef05f7cafa67bd781a5899b1e9b` combine fork main `152455d5d9840a782234f4bcd11e847a5ccffe4f` with [304 upstream commits](https://github.com/pingdotgg/t3code/compare/cf43364ba64824a38eec3920fb296770a6b19ac6...5cae0583856058b89bbc3bc74d252c7e81a1f4b3). At verification, fork main lacked 304 commits from upstream `5cae0583856058b89bbc3bc74d252c7e81a1f4b3`. Bulk snooze follows upstream’s visible thread selection. OpenCode matches recovered tool calls by turn and reconciles resumed child sessions before their parents while using upstream’s lost-task reporting.[^december-30-upstream]
 
 ## December 29 sync
 
@@ -1686,4 +1686,4 @@ git log --reverse --oneline origin/main..upstream/main
 
 [^december-28-upstream]: [December 28 upstream tip](https://github.com/pingdotgg/t3code/commit/66218e3716e309eb5c89dccafb14c2a9ec9e7780).
 
-[^december-30-upstream]: [Upstream source at 9c567272775](https://github.com/pingdotgg/t3code/commit/9c5672727750820697a419e0ce241fc936628c3b).
+[^december-30-upstream]: [Upstream source at 5cae0583856](https://github.com/pingdotgg/t3code/commit/5cae0583856058b89bbc3bc74d252c7e81a1f4b3).

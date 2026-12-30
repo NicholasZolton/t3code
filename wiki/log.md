@@ -2,7 +2,7 @@
 
 ## 2026-12-30
 
-- Recorded the [December 30 candidate](upstream-integration.md#december-30-sync) through `9c567272775` pending merge.
+- Recorded the [December 30 candidate](upstream-integration.md#december-30-sync) through `5cae0583856` pending merge.
 
 ## 2026-12-29
 
