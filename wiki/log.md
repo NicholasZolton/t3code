@@ -2,7 +2,7 @@
 
 ## 2026-12-31
 
-- Recorded the [December 31 candidate](upstream-integration.md#december-31-sync) through `e4fa08354fb` ahead of the fork main merge.
+- Recorded the [December 31 candidate](upstream-integration.md#december-31-sync) through `b7d923e0466` ahead of the fork main merge.
 
 ## 2026-12-30
 
