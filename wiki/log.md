@@ -2,6 +2,8 @@
 
 ## 2026-12-31
 
+- Documented the temporary [Blood lexer pin](upstream-integration.md#blood-syntax-highlighting) and when to remove it.
+
 - Verified the [December 31 sync](upstream-integration.md#december-31-sync) on fork main through `a055b874ce3`. One newer upstream commit remained.
 
 ## 2026-12-30

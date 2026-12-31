@@ -6,7 +6,7 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: codex/gpt-6.3-astra
-  at: 2026-12-31T17:27:43+00:00
+  at: 2026-12-31T23:31:10+00:00
 verified:
   - by: codex/gpt-6.3-astra
     at: 2026-12-31T17:27:43+00:00
@@ -21,6 +21,9 @@ snapshot:
   branch_integration: f1a67515389a5eaa4c04de8af4732119838d4f5a
   missing_upstream_on_branch: 1
 sources:
+  - id: blood-lexer
+    resource: https://github.com/pierrecomputer/pierre/commit/108aa405f0672b690e212526aafc7901909f7263
+    title: Pierre Highlights Blood lexer
   - id: december-31-upstream
     resource: https://github.com/pingdotgg/t3code/commit/a055b874ce39aaa49602affa3c96d2c37a16d7d5
     title: December 31 upstream tip
@@ -459,6 +462,10 @@ sources:
 ---
 
 # Upstream integration
+
+## Blood syntax highlighting
+
+The [workspace override](../pnpm-workspace.yaml) pins the Highlights dependency of Pierre Diffs to a [local build](../apps/web/deps/pierre-highlights-0.7.0+108aa405.tgz) for web and desktop chat. Pierre merged the Blood lexer after publishing 0.7.0.[^blood-lexer] Remove the override and tarball once Diffs ships a version with the lexer. Mobile uses separately generated native lexers and matching language IDs.
 
 ## December 31 sync
 
@@ -1694,3 +1701,5 @@ git log --reverse --oneline origin/main..upstream/main
 [^december-28-upstream]: [December 28 upstream tip](https://github.com/pingdotgg/t3code/commit/66218e3716e309eb5c89dccafb14c2a9ec9e7780).
 
 [^december-30-upstream]: [Upstream source at 5cae0583856](https://github.com/pingdotgg/t3code/commit/5cae0583856058b89bbc3bc74d252c7e81a1f4b3).
+
+[^blood-lexer]: [Pierre Blood lexer merge](https://github.com/pierrecomputer/pierre/commit/108aa405f0672b690e212526aafc7901909f7263).
