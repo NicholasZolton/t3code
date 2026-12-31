@@ -6,20 +6,20 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: codex/gpt-6.3-astra
-  at: 2026-12-31T17:25:45+00:00
+  at: 2026-12-31T17:27:43+00:00
 verified:
   - by: codex/gpt-6.3-astra
-    at: 2026-12-31T17:25:45+00:00
+    at: 2026-12-31T17:27:43+00:00
 snapshot:
-  at: 2026-12-31T17:25:45+00:00
-  fork_main: e0c32bb7b08980259228b26b3b0bb20109b4f2cb
-  upstream_main: a055b874ce39aaa49602affa3c96d2c37a16d7d5
-  shared_baseline: 5cae0583856058b89bbc3bc74d252c7e81a1f4b3
-  last_main_integration: 5d61b27632df02fdcd374e4dbf2d8a4e67b28a99
-  last_main_upstream: 5cae0583856058b89bbc3bc74d252c7e81a1f4b3
-  missing_upstream_on_main: 285
+  at: 2026-12-31T17:27:43+00:00
+  fork_main: 147bba79d9ef5bcc284de817f25ecce08230ff65
+  upstream_main: 1c9911bd22df7d10db366ea01d2758fa50581d6d
+  shared_baseline: a055b874ce39aaa49602affa3c96d2c37a16d7d5
+  last_main_integration: 147bba79d9ef5bcc284de817f25ecce08230ff65
+  last_main_upstream: a055b874ce39aaa49602affa3c96d2c37a16d7d5
+  missing_upstream_on_main: 1
   branch_integration: f1a67515389a5eaa4c04de8af4732119838d4f5a
-  missing_upstream_on_branch: 0
+  missing_upstream_on_branch: 1
 sources:
   - id: december-31-upstream
     resource: https://github.com/pingdotgg/t3code/commit/a055b874ce39aaa49602affa3c96d2c37a16d7d5
@@ -462,7 +462,7 @@ sources:
 
 ## December 31 sync
 
-Candidate `f1a67515389a5eaa4c04de8af4732119838d4f5a` includes initial merge `181cc15ae69adf6a7a54011bb3a533c31b75f160` and combines fork main `e0c32bb7b08980259228b26b3b0bb20109b4f2cb` with all 285 incoming commits through `a055b874ce39aaa49602affa3c96d2c37a16d7d5`. At verification, only the candidate contained this sync. All 759 incoming paths without prior fork changes match upstream. Bulk snooze uses upstream’s deferred menu and saved prompts clear the shared suggestion highlight. The fork keeps checkpoint exclusion reporting alongside parallel Git reads and preserves per-account usage during provider enrichment.[^december-31-upstream]
+[PR #136](https://github.com/NicholasZolton/t3code/pull/136) reached fork main at `147bba79d9ef5bcc284de817f25ecce08230ff65`. Integration `f1a67515389a5eaa4c04de8af4732119838d4f5a` includes initial merge `181cc15ae69adf6a7a54011bb3a533c31b75f160` and combines fork main `e0c32bb7b08980259228b26b3b0bb20109b4f2cb` with all 285 incoming commits through `a055b874ce39aaa49602affa3c96d2c37a16d7d5`. At verification, one [newer upstream change](https://github.com/pingdotgg/t3code/commit/1c9911bd22df7d10db366ea01d2758fa50581d6d) remained outside fork main. All 759 incoming paths without prior fork changes match upstream. Bulk snooze uses upstream’s deferred menu and saved prompts clear the shared suggestion highlight. The fork keeps checkpoint exclusion reporting alongside parallel Git reads and preserves per-account usage during provider enrichment.[^december-31-upstream]
 
 ## December 30 sync
 

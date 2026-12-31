@@ -2,7 +2,7 @@
 
 ## 2026-12-31
 
-- Recorded the [December 31 candidate](upstream-integration.md#december-31-sync) through `a055b874ce3` ahead of the fork main merge.
+- Verified the [December 31 sync](upstream-integration.md#december-31-sync) on fork main through `a055b874ce3`. One newer upstream commit remained.
 
 ## 2026-12-30
 
