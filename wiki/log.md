@@ -1,5 +1,9 @@
 # Wiki update log
 
+## 2026-12-31
+
+- Recorded the [December 31 candidate](upstream-integration.md#december-31-sync) through `e4fa08354fb` ahead of the fork main merge.
+
 ## 2026-12-30
 
 - Confirmed the [December 30 sync](upstream-integration.md#december-30-sync) through `5cae0583856` on fork main. The remaining gap was 4 commits.
