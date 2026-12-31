@@ -6,21 +6,24 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: codex/gpt-6.3-astra
-  at: 2026-12-30T17:48:19+00:00
+  at: 2026-12-31T17:25:45+00:00
 verified:
   - by: codex/gpt-6.3-astra
-    at: 2026-12-30T17:48:19+00:00
+    at: 2026-12-31T17:25:45+00:00
 snapshot:
-  at: 2026-12-30T17:48:19+00:00
-  fork_main: 5d61b27632df02fdcd374e4dbf2d8a4e67b28a99
-  upstream_main: 221bd8d2073a2cd71b2506ea29a1d64ec1ffd074
+  at: 2026-12-31T17:25:45+00:00
+  fork_main: e0c32bb7b08980259228b26b3b0bb20109b4f2cb
+  upstream_main: a055b874ce39aaa49602affa3c96d2c37a16d7d5
   shared_baseline: 5cae0583856058b89bbc3bc74d252c7e81a1f4b3
   last_main_integration: 5d61b27632df02fdcd374e4dbf2d8a4e67b28a99
   last_main_upstream: 5cae0583856058b89bbc3bc74d252c7e81a1f4b3
-  missing_upstream_on_main: 4
-  branch_integration: 90b64a1c8ea54ef05f7cafa67bd781a5899b1e9b
-  missing_upstream_on_branch: 4
+  missing_upstream_on_main: 285
+  branch_integration: f1a67515389a5eaa4c04de8af4732119838d4f5a
+  missing_upstream_on_branch: 0
 sources:
+  - id: december-31-upstream
+    resource: https://github.com/pingdotgg/t3code/commit/a055b874ce39aaa49602affa3c96d2c37a16d7d5
+    title: December 31 upstream tip
   - id: december-30-upstream
     resource: https://github.com/pingdotgg/t3code/commit/5cae0583856058b89bbc3bc74d252c7e81a1f4b3
     title: December 30 upstream tip
@@ -456,6 +459,10 @@ sources:
 ---
 
 # Upstream integration
+
+## December 31 sync
+
+Candidate `f1a67515389a5eaa4c04de8af4732119838d4f5a` includes initial merge `181cc15ae69adf6a7a54011bb3a533c31b75f160` and combines fork main `e0c32bb7b08980259228b26b3b0bb20109b4f2cb` with all 285 incoming commits through `a055b874ce39aaa49602affa3c96d2c37a16d7d5`. At verification, only the candidate contained this sync. All 759 incoming paths without prior fork changes match upstream. Bulk snooze uses upstream’s deferred menu and saved prompts clear the shared suggestion highlight. The fork keeps checkpoint exclusion reporting alongside parallel Git reads and preserves per-account usage during provider enrichment.[^december-31-upstream]
 
 ## December 30 sync
 

@@ -1,3 +1,4 @@
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { resolveThreadAlertKinds } from "@t3tools/client-runtime/state/thread-alert-kinds";
 import type {
   RelayDeviceRegistrationRequest,
@@ -35,6 +36,7 @@ export function makeRelayDeviceRegistrationRequest(
     readonly pushToStartToken?: string;
     readonly notificationsEnabled: boolean;
     readonly preferences: Preferences;
+    readonly liveActivityEnvironmentId?: EnvironmentId | null;
   } & (
     | { readonly platform?: "ios"; readonly iosMajorVersion: number }
     | {
@@ -62,6 +64,12 @@ export function makeRelayDeviceRegistrationRequest(
     ...(input.apsEnvironment ? { apsEnvironment: input.apsEnvironment } : {}),
     ...(input.pushToken ? { pushToken: input.pushToken } : {}),
     ...(input.pushToStartToken ? { pushToStartToken: input.pushToStartToken } : {}),
-    preferences: { ...makeAgentAwarenessPreferences(input), liveActivitiesEnabled },
+    preferences: {
+      ...makeAgentAwarenessPreferences(input),
+      liveActivitiesEnabled,
+      ...(input.platform !== "android" && input.liveActivityEnvironmentId
+        ? { liveActivityEnvironmentId: input.liveActivityEnvironmentId }
+        : {}),
+    },
   };
 }
