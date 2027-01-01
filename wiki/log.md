@@ -1,5 +1,9 @@
 # Wiki update log
 
+## 2027-01-01
+
+- Recorded the [January 1 sync](upstream-integration.md#january-1-sync) candidate through `a001046277e`.
+
 ## 2026-12-31
 
 - Documented the temporary [Blood lexer pin](upstream-integration.md#blood-syntax-highlighting) and when to remove it.

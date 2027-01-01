@@ -6,20 +6,20 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: codex/gpt-6.3-astra
-  at: 2026-12-31T23:31:10+00:00
+  at: 2027-01-01T17:38:23+00:00
 verified:
   - by: codex/gpt-6.3-astra
-    at: 2026-12-31T17:27:43+00:00
+    at: 2027-01-01T17:38:23+00:00
 snapshot:
-  at: 2026-12-31T17:27:43+00:00
-  fork_main: 147bba79d9ef5bcc284de817f25ecce08230ff65
-  upstream_main: 1c9911bd22df7d10db366ea01d2758fa50581d6d
+  at: 2027-01-01T17:38:23+00:00
+  fork_main: d6cbf3e22a2e9ce238429b5d39308d377ead1e1b
+  upstream_main: a001046277e0b6c602a79ca8067e5b04808ba3de
   shared_baseline: a055b874ce39aaa49602affa3c96d2c37a16d7d5
   last_main_integration: 147bba79d9ef5bcc284de817f25ecce08230ff65
   last_main_upstream: a055b874ce39aaa49602affa3c96d2c37a16d7d5
-  missing_upstream_on_main: 1
-  branch_integration: f1a67515389a5eaa4c04de8af4732119838d4f5a
-  missing_upstream_on_branch: 1
+  missing_upstream_on_main: 311
+  branch_integration: 3134226b661251fa02525aac4f0ef1aacc6fc337
+  missing_upstream_on_branch: 0
 sources:
   - id: blood-lexer
     resource: https://github.com/pierrecomputer/pierre/commit/108aa405f0672b690e212526aafc7901909f7263
@@ -466,6 +466,10 @@ sources:
 ## Blood syntax highlighting
 
 The [workspace override](../pnpm-workspace.yaml) pins the Highlights dependency of Pierre Diffs to a [local build](../apps/web/deps/pierre-highlights-0.7.0+108aa405.tgz) for web and desktop chat. Pierre merged the Blood lexer after publishing 0.7.0.[^blood-lexer] Remove the override and tarball once Diffs ships a version with the lexer. Mobile uses separately generated native lexers and matching language IDs.
+
+## January 1 sync
+
+Candidate `3134226b661251fa02525aac4f0ef1aacc6fc337` merges 311 upstream commits through [`a001046277e0b6c602a79ca8067e5b04808ba3de`](https://github.com/pingdotgg/t3code/commit/a001046277e0b6c602a79ca8067e5b04808ba3de) into fork main `d6cbf3e22a2e9ce238429b5d39308d377ead1e1b`. The fork keeps checkpoint exclusion reporting alongside parallel submodule reads, weighted command search with upstream’s inline command rules, and OpenCode’s handling of reused subagents alongside shell completion reports.
 
 ## December 31 sync
 
