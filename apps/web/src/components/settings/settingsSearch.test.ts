@@ -211,7 +211,6 @@ describe("searchSettings", () => {
       "keep-threads-with-pull-requests",
       "linked-environments",
       "agent-feedback",
-      "fold-background-updates",
     ]);
     expect(available.map((item) => item.id).filter((id) => gatedIds.has(id))).toEqual([]);
   });
@@ -407,29 +406,13 @@ describe("searchSettings", () => {
     expect(blockedInAllScope).toEqual([]);
   });
 
-  it("follows settings that left Labs and lists its hidden one only while shown", () => {
+  it("follows settings that left Labs", () => {
     expect(movedSettingsPath("/settings/labs", "boring-sidebar")).toBe("/settings/general");
     expect(movedSettingsPath("/settings/labs", "worktree-fast-checkout")).toBe(
       "/settings/worktrees",
     );
     expect(movedSettingsPath("/settings/labs", "")).toBeNull();
     expect(movedSettingsPath("/settings/labs", "guest-links")).toBeNull();
-
-    const found = (hiddenSettingsVisible: boolean) =>
-      searchSettings(
-        "fold background updates",
-        filterAvailableSettingsSearchItems({
-          hasCloudPublicConfig: false,
-          hasEnvironment: false,
-          hasProviderSettingsEnvironment: false,
-          canManageLocalBackend: false,
-          isWslSettingsRowVisible: false,
-          hasThreadAutoSettlement: false,
-          hiddenSettingsVisible,
-        }),
-      ).map((item) => item.id);
-    expect(found(false)).toEqual([]);
-    expect(found(true)).toEqual(["fold-background-updates"]);
   });
 
   it("opens commit and pull request writing targets from project and checkout scopes", () => {

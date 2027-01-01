@@ -1,3 +1,4 @@
+import { isInlineComposerCommand } from "@t3tools/client-runtime/composer-editor/trigger-continuation";
 import { insertRankedSearchResult, normalizeSearchQuery } from "@t3tools/shared/searchRanking";
 import { scoreSearchFields, SEARCH_SECONDARY_FIELD_WEIGHT } from "@t3tools/shared/weightedSearch";
 
@@ -9,7 +10,6 @@ type SlashSearchItem = Extract<
   { type: "slash-command" | "provider-slash-command" | "skill" }
 >;
 
-/** Only skills, the model picker and /secret work inside a message. */
 export function slashCommandItemsForPromptPosition(
   items: ReadonlyArray<SlashSearchItem>,
   isAtPromptStart: boolean,
@@ -20,7 +20,7 @@ export function slashCommandItemsForPromptPosition(
   return items.filter(
     (item) =>
       item.type === "skill" ||
-      (item.type === "slash-command" && (item.command === "model" || item.command === "secret")),
+      (item.type === "slash-command" && isInlineComposerCommand(item.command)),
   );
 }
 

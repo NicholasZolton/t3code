@@ -37,7 +37,7 @@ import {
 } from "../PullRequestReviewAnnotation";
 import { getReviewPositionAnchor } from "../pullRequestDiff.logic";
 import type { PendingReviewComment } from "../pullRequestReviewStore";
-import { excerptRows, fileDiffRows, rowsToPatch } from "@t3tools/client-runtime/review-guide-tour";
+import { fileDiffExcerpt, rowsToPatch } from "@t3tools/client-runtime/review-guide-tour";
 import type { PullRequestCompletionScope } from "../PullRequestMarkdownTextarea";
 import { excerptLoader } from "./GuideExcerpt.logic";
 import { GuideNoteMarker } from "./GuideNotes";
@@ -84,8 +84,7 @@ type ExcerptSlice = NonNullable<ReturnType<typeof excerptSlice>>;
 
 function excerptSlice(file: FileDiffMetadata | null, excerpt: PullRequestReviewGuideExcerpt, m: M) {
   if (file === null) return null;
-  const rows = fileDiffRows(file);
-  const shown = excerptRows(rows, excerpt);
+  const { rows: shown, total } = fileDiffExcerpt(file, excerpt);
   if (shown.length === 0) return null;
   const parsed = getRenderablePatch(
     rowsToPatch(excerpt.path, resolveFileDiffPreviousPath(file), shown),
@@ -99,7 +98,7 @@ function excerptSlice(file: FileDiffMetadata | null, excerpt: PullRequestReviewG
     additions: new Set(shown.flatMap((row) => (row.newLine === null ? [] : [row.newLine]))),
     deletions: new Set(shown.flatMap((row) => (row.oldLine === null ? [] : [row.oldLine]))),
   };
-  return { fileDiff, rows: shown, shown: shown.length, total: rows.length, drawn };
+  return { fileDiff, rows: shown, shown: shown.length, total, drawn };
 }
 
 export function GuideExcerpt({
