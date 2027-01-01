@@ -6,19 +6,19 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: codex/gpt-6.3-astra
-  at: 2027-01-01T17:03:17+00:00
+  at: 2027-01-01T17:06:33+00:00
 verified:
   - by: codex/gpt-6.3-astra
-    at: 2027-01-01T17:03:17+00:00
+    at: 2027-01-01T17:06:33+00:00
 snapshot:
-  at: 2027-01-01T17:03:17+00:00
+  at: 2027-01-01T17:06:33+00:00
   fork_main: d6cbf3e22a2e9ce238429b5d39308d377ead1e1b
-  upstream_main: 0167fb5b98c3cfacb24a0dc02c4b0fbeb157444d
+  upstream_main: 3167f189774be4ee090182b67bdd43b5382c7188
   shared_baseline: a055b874ce39aaa49602affa3c96d2c37a16d7d5
   last_main_integration: 147bba79d9ef5bcc284de817f25ecce08230ff65
   last_main_upstream: a055b874ce39aaa49602affa3c96d2c37a16d7d5
-  missing_upstream_on_main: 304
-  branch_integration: ee846f5c96ba26aaddd78d656a10f6791602977f
+  missing_upstream_on_main: 305
+  branch_integration: 098d7b8f3578481047ec5f4f5a8ef233936ec437
   missing_upstream_on_branch: 0
 sources:
   - id: blood-lexer
@@ -469,7 +469,7 @@ The [workspace override](../pnpm-workspace.yaml) pins the Highlights dependency 
 
 ## January 1 sync
 
-Candidate `ee846f5c96ba26aaddd78d656a10f6791602977f` merges 304 upstream commits through [`0167fb5b98c3cfacb24a0dc02c4b0fbeb157444d`](https://github.com/pingdotgg/t3code/commit/0167fb5b98c3cfacb24a0dc02c4b0fbeb157444d) into fork main `d6cbf3e22a2e9ce238429b5d39308d377ead1e1b`. The fork keeps checkpoint exclusion reporting alongside parallel submodule reads, weighted command search with upstream’s inline command rules, and OpenCode’s handling of reused subagents alongside shell completion reports.
+Candidate `098d7b8f3578481047ec5f4f5a8ef233936ec437` merges 305 upstream commits through [`3167f189774be4ee090182b67bdd43b5382c7188`](https://github.com/pingdotgg/t3code/commit/3167f189774be4ee090182b67bdd43b5382c7188) into fork main `d6cbf3e22a2e9ce238429b5d39308d377ead1e1b`. The fork keeps checkpoint exclusion reporting alongside parallel submodule reads, weighted command search with upstream’s inline command rules, and OpenCode’s handling of reused subagents alongside shell completion reports.
 
 ## December 31 sync
 
