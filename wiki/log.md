@@ -2,7 +2,7 @@
 
 ## 2027-01-01
 
-- Recorded the [January 1 sync](upstream-integration.md#january-1-sync) candidate through `3167f189774`.
+- Recorded the [January 1 sync](upstream-integration.md#january-1-sync) candidate through `a001046277e`.
 
 ## 2026-12-31
 
