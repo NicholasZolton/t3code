@@ -2,7 +2,7 @@
 
 ## 2027-01-01
 
-- Recorded the [January 1 sync](upstream-integration.md#january-1-sync) candidate through `a001046277e`.
+- Verified the [January 1 sync](upstream-integration.md#january-1-sync) on fork main through `a001046277e` with no remaining gap.
 
 ## 2026-12-31
 
