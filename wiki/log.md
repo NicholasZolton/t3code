@@ -2,7 +2,7 @@
 
 ## 2027-01-02
 
-- Recorded the [January 2 candidate](upstream-integration.md#january-2-sync) through `605f6c7a8bc` pending merge.
+- Verified the [January 2 sync](upstream-integration.md#january-2-sync) through `605f6c7a8bc` on fork main with no remaining gap.
 
 ## 2027-01-01
 
