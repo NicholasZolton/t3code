@@ -2,7 +2,7 @@
 
 ## 2027-01-02
 
-- Verified the [January 2 sync](upstream-integration.md#january-2-sync) through `605f6c7a8bc` on fork main with no remaining gap.
+- Verified the [January 2 sync](upstream-integration.md#january-2-sync) through `605f6c7a8bc` on fork main. Four newer commits remained upstream.
 
 ## 2027-01-01
 

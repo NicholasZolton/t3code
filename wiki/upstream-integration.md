@@ -6,20 +6,20 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: codex/gpt-6.3-astra
-  at: 2027-01-02T17:31:36+00:00
+  at: 2027-01-02T17:32:37+00:00
 verified:
   - by: codex/gpt-6.3-astra
-    at: 2027-01-02T17:31:36+00:00
+    at: 2027-01-02T17:32:37+00:00
 snapshot:
-  at: 2027-01-02T17:31:36+00:00
-  fork_main: 52a2f76295801ce1b7bda1e8d9aef7a05119cc4b
-  upstream_main: 605f6c7a8bc9960f214cdae493e1ccab100815d7
+  at: 2027-01-02T17:32:37+00:00
+  fork_main: 0dd528ece9ce79c214131d9ba4e13ca439bce653
+  upstream_main: e75cd5da1425562d96669ca40b0b7d7de302de5e
   shared_baseline: 605f6c7a8bc9960f214cdae493e1ccab100815d7
   last_main_integration: 52a2f76295801ce1b7bda1e8d9aef7a05119cc4b
   last_main_upstream: 605f6c7a8bc9960f214cdae493e1ccab100815d7
-  missing_upstream_on_main: 0
+  missing_upstream_on_main: 4
   branch_integration: b188d6a651167038ad1b840677e3ebbceacf6d9f
-  missing_upstream_on_branch: 0
+  missing_upstream_on_branch: 4
 sources:
   - id: blood-lexer
     resource: https://github.com/pierrecomputer/pierre/commit/108aa405f0672b690e212526aafc7901909f7263
@@ -469,7 +469,7 @@ The [workspace override](../pnpm-workspace.yaml) pins the Highlights dependency 
 
 ## January 2 sync
 
-[PR #139](https://github.com/NicholasZolton/t3code/pull/139) reached fork main at `52a2f76295801ce1b7bda1e8d9aef7a05119cc4b`. Integration `b188d6a651167038ad1b840677e3ebbceacf6d9f` includes 372 upstream commits through [`605f6c7a8bc9960f214cdae493e1ccab100815d7`](https://github.com/pingdotgg/t3code/commit/605f6c7a8bc9960f214cdae493e1ccab100815d7) on fork base `5c637c97012a8f13625418c36d308f6fde8933d3`. No upstream commits remained outside fork main at verification. The shared Codex usage parser now handles upstream’s UTC retry deadlines. Pinned forwards use upstream’s local port checks, and checkpoints use its unreadable-repository retry while retaining the Jujutsu guard.
+[PR #139](https://github.com/NicholasZolton/t3code/pull/139) reached fork main at `52a2f76295801ce1b7bda1e8d9aef7a05119cc4b`. Integration `b188d6a651167038ad1b840677e3ebbceacf6d9f` includes 372 upstream commits through [`605f6c7a8bc9960f214cdae493e1ccab100815d7`](https://github.com/pingdotgg/t3code/commit/605f6c7a8bc9960f214cdae493e1ccab100815d7) on fork base `5c637c97012a8f13625418c36d308f6fde8933d3`. The post-merge fetch found [four newer commits](https://github.com/pingdotgg/t3code/compare/605f6c7a8bc9960f214cdae493e1ccab100815d7...e75cd5da1425562d96669ca40b0b7d7de302de5e) outside fork main. The shared Codex usage parser now handles upstream’s UTC retry deadlines. Pinned forwards use upstream’s local port checks, and checkpoints use its unreadable-repository retry while retaining the Jujutsu guard.
 
 ## January 1 sync
 
