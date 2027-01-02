@@ -1,5 +1,9 @@
 # Wiki update log
 
+## 2027-01-02
+
+- Recorded the [January 2 candidate](upstream-integration.md#january-2-sync) through `605f6c7a8bc` pending merge.
+
 ## 2027-01-01
 
 - Verified the [January 1 sync](upstream-integration.md#january-1-sync) on fork main through `a001046277e` with no remaining gap.

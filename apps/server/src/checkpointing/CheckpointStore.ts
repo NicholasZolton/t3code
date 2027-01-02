@@ -185,15 +185,8 @@ export const make = Effect.gen(function* () {
   const supportsCheckpoints: CheckpointStore["Service"]["supportsCheckpoints"] = Effect.fn(
     "CheckpointStore.supportsCheckpoints",
   )(function* (cwd: string) {
-    const handle = yield* vcsRegistry.detect({ cwd });
-    if (handle === null) {
-      // The registry treats an unreadable Git repository as absent; checkpoints need its failure.
-      const git = yield* vcsRegistry.get("git");
-      if ((yield* git.detectRepository(cwd)) === null) return false;
-    } else if (handle.driver.checkpoints === undefined) {
-      return false;
-    }
-    return !(yield* isLegacyJjWorkspace(fileSystem, path, cwd));
+    const handle = yield* vcsRegistry.detect({ cwd, requestedKind: "git", failUnreadable: true });
+    return handle !== null && !(yield* isLegacyJjWorkspace(fileSystem, path, cwd));
   });
 
   const captureCheckpoint: CheckpointStore["Service"]["captureCheckpoint"] = Effect.fn(

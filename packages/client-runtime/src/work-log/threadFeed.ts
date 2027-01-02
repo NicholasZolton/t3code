@@ -19,6 +19,7 @@ import {
   isLiveSubagentTurnItem,
   changedWorkflowAgents,
   countLiveSubagentTurnItems,
+  countSubagentTurnItems,
   createSubagentWakeMatcher,
   isMonitorWake,
   waitingOnSubagentsLabel,
@@ -61,6 +62,7 @@ import {
   type WorkLogPresentationEntry,
   type WorkLogToolLifecycleStatus,
   workEntryHiddenByToolCallVisibility,
+  workItemEnd,
 } from "./presentation.ts";
 import type { ToolCallVisibility } from "@t3tools/contracts/settings";
 import {
@@ -1406,17 +1408,11 @@ function maxIsoTimestamp(left: string | null, right: string | null): string | nu
   return Date.parse(right) > Date.parse(left) ? right : left;
 }
 
-// Work cut short by Stop or a restart ends when it stopped, not when it started.
 function feedEntryEnd(entry: ThreadFeedEntry): string {
   if (entry.type === "message") return entry.message.updatedAt;
   if (entry.type !== "activity-group") return entry.createdAt;
   return entry.activities.reduce((end, { createdAt, projectedItem: { item } }) => {
-    const activityEnd =
-      item.type !== "subagent" &&
-      item.completedAt &&
-      (item.status === "interrupted" || item.status === "cancelled")
-        ? DateTime.formatIso(item.completedAt)
-        : createdAt;
+    const activityEnd = item.type === "subagent" ? createdAt : workItemEnd(item, createdAt);
     return maxIsoTimestamp(end, activityEnd) ?? end;
   }, entry.createdAt);
 }
@@ -2511,15 +2507,12 @@ function mobileAgentRows(
   const visible = new Set<ThreadFeedActivity>();
   const running: ThreadFeedActivity[] = [];
   const settled: ThreadFeedActivity[] = [];
-  let total = 0;
-  const active = countLiveSubagentTurnItems(
-    agents.map(({ projectedItem }) => projectedItem.item),
-    display.workflowAgents,
-  );
+  const items = agents.map(({ projectedItem }) => projectedItem.item);
+  const active = countLiveSubagentTurnItems(items, display.workflowAgents);
+  const total = countSubagentTurnItems(items, "total", display.workflowAgents);
   for (const activity of agents) {
     const { item } = activity.projectedItem;
     if (item.type !== "subagent") continue;
-    total += display.workflowAgents?.get(item.subagentId)?.total ?? 1;
     const live = isLiveSubagentTurnItem(item);
     if (
       item.status === "failed" ||
@@ -2545,10 +2538,7 @@ function mobileAgentRows(
           groupId,
           count: routine.length - 2,
           expanded: showAll,
-          summary: subagentGroupSummary(
-            agents.map(({ projectedItem }) => projectedItem.item),
-            resolve,
-          ).label,
+          summary: subagentGroupSummary(items, total, resolve).label,
         }
       : undefined;
   const last = toggle && agents.findLast((activity) => visible.has(activity));
@@ -2985,9 +2975,9 @@ export function deriveThreadFeedPresentation(
       waitingOn > 0 &&
       lastContentRow?.type === "activity-group" &&
       lastContentRow.runId === activeRunId &&
-      lastContentRow.activities.filter(({ projectedItem }) =>
-        isLiveSubagentTurnItem(projectedItem.item),
-      ).length === waitingOn;
+      countLiveSubagentTurnItems(
+        lastContentRow.activities.map(({ projectedItem }) => projectedItem.item),
+      ) === waitingOn;
     if (!waitAlreadyShown || providerStartingLabel !== undefined) {
       const zenPreview = waitingOn > 0 || !zen ? null : liveAnswerPreview(feed);
       result.push(

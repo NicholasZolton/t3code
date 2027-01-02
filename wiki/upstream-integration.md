@@ -6,19 +6,19 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: codex/gpt-6.3-astra
-  at: 2027-01-01T17:39:53+00:00
+  at: 2027-01-02T17:30:26+00:00
 verified:
   - by: codex/gpt-6.3-astra
-    at: 2027-01-01T17:39:53+00:00
+    at: 2027-01-02T17:30:26+00:00
 snapshot:
-  at: 2027-01-01T17:39:53+00:00
-  fork_main: 1314822fbc6ea56e24b26a9f256e11f1eed3bd29
-  upstream_main: a001046277e0b6c602a79ca8067e5b04808ba3de
+  at: 2027-01-02T17:30:26+00:00
+  fork_main: 5c637c97012a8f13625418c36d308f6fde8933d3
+  upstream_main: 605f6c7a8bc9960f214cdae493e1ccab100815d7
   shared_baseline: a001046277e0b6c602a79ca8067e5b04808ba3de
   last_main_integration: 1314822fbc6ea56e24b26a9f256e11f1eed3bd29
   last_main_upstream: a001046277e0b6c602a79ca8067e5b04808ba3de
-  missing_upstream_on_main: 0
-  branch_integration: 3134226b661251fa02525aac4f0ef1aacc6fc337
+  missing_upstream_on_main: 372
+  branch_integration: b188d6a651167038ad1b840677e3ebbceacf6d9f
   missing_upstream_on_branch: 0
 sources:
   - id: blood-lexer
@@ -466,6 +466,10 @@ sources:
 ## Blood syntax highlighting
 
 The [workspace override](../pnpm-workspace.yaml) pins the Highlights dependency of Pierre Diffs to a [local build](../apps/web/deps/pierre-highlights-0.7.0+108aa405.tgz) for web and desktop chat. Pierre merged the Blood lexer after publishing 0.7.0.[^blood-lexer] Remove the override and tarball once Diffs ships a version with the lexer. Mobile uses separately generated native lexers and matching language IDs.
+
+## January 2 sync
+
+Candidate `b188d6a651167038ad1b840677e3ebbceacf6d9f` includes 372 upstream commits through [`605f6c7a8bc9960f214cdae493e1ccab100815d7`](https://github.com/pingdotgg/t3code/commit/605f6c7a8bc9960f214cdae493e1ccab100815d7) on fork base `5c637c97012a8f13625418c36d308f6fde8933d3`. Fork main still lacks those 372 commits. The shared Codex usage parser now handles upstream’s UTC retry deadlines. Pinned forwards use upstream’s local port checks, and checkpoints use its unreadable-repository retry while retaining the Jujutsu guard.
 
 ## January 1 sync
 
