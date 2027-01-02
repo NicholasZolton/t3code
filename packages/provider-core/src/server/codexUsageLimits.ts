@@ -237,6 +237,8 @@ export function codexUsageLimitResetAt(
 
 const CODEX_RESET_TEXT =
   /[Tt]ry again at (?:([A-Z][a-z]{2}) (\d{1,2})(?:st|nd|rd|th), (\d{4}) )?(\d{1,2}):(\d{2}) ([AP]M)\./;
+// The Retry-After deadline Codex adds once it gives up on 429s.
+const CODEX_RETRY_AT_TEXT = /[Tt]ry again at (\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2}) UTC\./;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /** The zone Codex prints reset times in: its own `TZ`, else the server's. */
@@ -249,12 +251,24 @@ export function codexTimeZone(
   );
 }
 
-// Proxies can strip snapshots, leaving only Codex's local reset time; use the failure's date.
+/**
+ * Codex writes a usage limit's reset into its error text in its own local time:
+ * "Try again at 3:37 PM." for today, else "try again at Nov 11th, 2026 3:37 PM.".
+ * It is the only reset left when a proxy such as CLIProxyAPI strips the rate-limit snapshot.
+ * `failedAt` is when Codex reported the failure, which fixes the date of today's form.
+ */
 export function codexMessageResetAt(
   message: string,
   failedAt: DateTime.DateTime,
   zone: DateTime.TimeZone,
 ): string | null {
+  const retryAt = CODEX_RETRY_AT_TEXT.exec(message);
+  if (retryAt) {
+    return Option.match(DateTime.make(`${retryAt[1]}T${retryAt[2]}Z`), {
+      onNone: () => null,
+      onSome: (at) => (DateTime.isGreaterThan(at, failedAt) ? DateTime.formatIso(at) : null),
+    });
+  }
   const match = CODEX_RESET_TEXT.exec(message);
   if (!match) return null;
   const [, month, day, year, hour, minute, meridiem] = match;
@@ -269,7 +283,7 @@ export function codexMessageResetAt(
       hour: (Number(hour) % 12) + (meridiem === "PM" ? 12 : 0),
       minute: Number(minute),
     },
-    // A repeated DST hour takes the later instant so a resume never fires early.
+    // The repeated hour at a DST fall-back takes its later instant so a resume never fires early.
     { timeZone: zone, adjustForTimeZone: true, disambiguation: "later" },
   );
   if (Option.isNone(reset)) return null;

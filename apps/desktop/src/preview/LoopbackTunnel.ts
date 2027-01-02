@@ -574,10 +574,10 @@ const make = Effect.gen(function* () {
     });
   });
 
-  // `localhost` also names ::1, and a server here on ::1 or :: does not collide with the
-  // forward's 127.0.0.1 bind, so it would keep answering `localhost` in place of the forward.
-  const servedOverIpv6 = (port: number) =>
-    Effect.forEach(["::1", "::"], (host) => net.canListenOnHost(port, host)).pipe(
+  // A server here can share the port with the forward's 127.0.0.1 bind: on ::1 or :: it keeps
+  // answering `localhost`, and macOS and Windows let the forward take 127.0.0.1 from 0.0.0.0.
+  const servedHere = (port: number) =>
+    Effect.forEach(["::1", "::", "0.0.0.0"], (host) => net.canListenOnHost(port, host)).pipe(
       Effect.map((free) => free.includes(false)),
     );
 
@@ -636,7 +636,7 @@ const make = Effect.gen(function* () {
       if (yield* sharesLoopback(environmentId)) {
         return yield* new LoopbackTunnelSameMachineError({ environmentId, port: remotePort });
       }
-      const ipv6Busy = yield* servedOverIpv6(remotePort);
+      const portBusy = yield* servedHere(remotePort);
       const scope = yield* Scope.fork(listenerScope);
       const bind = (port: number, target: Scope.Scope = scope) =>
         NodeSocketServer.make({ port, host: "127.0.0.1" }).pipe(Scope.provide(target));
@@ -660,8 +660,8 @@ const make = Effect.gen(function* () {
         });
       });
       const server = yield* Effect.gen(function* () {
-        if (pinned) return yield* bindPinnedPort(remotePort, ipv6Busy, bind);
-        return yield* (ipv6Busy ? bindEphemeral : bind(remotePort)).pipe(
+        if (pinned) return yield* bindPinnedPort(remotePort, portBusy, bind);
+        return yield* (portBusy ? bindEphemeral : bind(remotePort)).pipe(
           Effect.catch(() => bindEphemeral),
         );
       }).pipe(
