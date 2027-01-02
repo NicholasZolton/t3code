@@ -6,19 +6,19 @@ tags: [upstream, fork, integration]
 status: stable
 generated:
   by: codex/gpt-6.3-astra
-  at: 2027-01-02T17:05:21+00:00
+  at: 2027-01-02T17:30:26+00:00
 verified:
   - by: codex/gpt-6.3-astra
-    at: 2027-01-02T17:05:21+00:00
+    at: 2027-01-02T17:30:26+00:00
 snapshot:
-  at: 2027-01-02T17:05:21+00:00
+  at: 2027-01-02T17:30:26+00:00
   fork_main: 5c637c97012a8f13625418c36d308f6fde8933d3
-  upstream_main: 7a63e5940f72375f4c564493cafb7c63e91b57af
+  upstream_main: 605f6c7a8bc9960f214cdae493e1ccab100815d7
   shared_baseline: a001046277e0b6c602a79ca8067e5b04808ba3de
   last_main_integration: 1314822fbc6ea56e24b26a9f256e11f1eed3bd29
   last_main_upstream: a001046277e0b6c602a79ca8067e5b04808ba3de
-  missing_upstream_on_main: 370
-  branch_integration: 6d9b5ad8c6d278ac847b9d789d1c27b853561389
+  missing_upstream_on_main: 372
+  branch_integration: b188d6a651167038ad1b840677e3ebbceacf6d9f
   missing_upstream_on_branch: 0
 sources:
   - id: blood-lexer
@@ -469,7 +469,7 @@ The [workspace override](../pnpm-workspace.yaml) pins the Highlights dependency 
 
 ## January 2 sync
 
-Candidate `6d9b5ad8c6d278ac847b9d789d1c27b853561389` merges 370 commits through [`7a63e5940f72375f4c564493cafb7c63e91b57af`](https://github.com/pingdotgg/t3code/commit/7a63e5940f72375f4c564493cafb7c63e91b57af) into fork main `5c637c97012a8f13625418c36d308f6fde8933d3`. The candidate contains the full upstream tip. Fork main still lacks those 370 commits. The shared Codex usage parser now handles upstream’s UTC retry deadlines. Pinned forwards use upstream’s local port checks, and checkpoints use its unreadable-repository retry while retaining the Jujutsu guard.
+Candidate `b188d6a651167038ad1b840677e3ebbceacf6d9f` includes 372 upstream commits through [`605f6c7a8bc9960f214cdae493e1ccab100815d7`](https://github.com/pingdotgg/t3code/commit/605f6c7a8bc9960f214cdae493e1ccab100815d7) on fork base `5c637c97012a8f13625418c36d308f6fde8933d3`. Fork main still lacks those 372 commits. The shared Codex usage parser now handles upstream’s UTC retry deadlines. Pinned forwards use upstream’s local port checks, and checkpoints use its unreadable-repository retry while retaining the Jujutsu guard.
 
 ## January 1 sync
 

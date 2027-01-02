@@ -2,7 +2,7 @@
 
 ## 2027-01-02
 
-- Recorded the [January 2 candidate](upstream-integration.md#january-2-sync) through `7a63e5940f7` pending merge.
+- Recorded the [January 2 candidate](upstream-integration.md#january-2-sync) through `605f6c7a8bc` pending merge.
 
 ## 2027-01-01
 
